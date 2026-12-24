@@ -5,9 +5,12 @@ its page has been played from start to end in a browser and looks right.
 
 ## The conversation
 
-- 12 to 15 turns between Lena and Jonas, A2: Präsens, Perfekt, modals, simple
-  weil/dass clauses, Akkusativ and Dativ. No Passiv, no Genitiv, Präteritum only
-  for war/hatte, Konjunktiv II only in "hätte gern", "wäre", "könnten Sie".
+- One conversation and one cartoon a day, 12 to 15 turns between Lena and Jonas.
+- The level starts at A2.2 and rises to B1 over the days; put it in "level".
+  A2.2: Präsens, Perfekt, modals, reflexive verbs, weil/dass/wenn clauses,
+  Akkusativ and Dativ, Präteritum of sein, haben and modals, polite Konjunktiv II.
+  Then bring in, one or two a day: obwohl, damit, um zu, indirect questions,
+  relative clauses, würde/könnte/sollte. No Passiv and no Genitiv before B1.
 - Something goes wrong or needs deciding, there is a turn nobody expects, and it
   ends properly. They react to each other ("Echt?", "Ach so!", "Doch!") instead of
   taking turns to state facts. No line is there only to teach a word.
@@ -26,14 +29,21 @@ its page has been played from start to end in a browser and looks right.
 - Cue every movement off a word, `at(line, word)`, never off a number of seconds.
   Lines count from 1 and words from 0.
 - They look at whoever speaks or at the thing being handled. The listener reacts.
-- Put a new place in `engine/places/` so later days can use it again. The train is
-  still inside its own scene.js. Keep the train's level of light, texture and depth.
+- Put a new place in `engine/places/` so later days can use it again: `livingroom.js`
+  is there, with its tree and snow. The train is still inside its own scene.js. Keep the train's level of light, texture and depth.
 - Gradient and clip ids must be unique on the page. No SVG filters on anything that
   moves: they make playback stutter.
 - Three or four noun labels, placed so they cover no face and stay inside the shot.
+- `ambience` only knows the train rumble and plays it for any value: leave it unset
+  elsewhere. A pose returns each hand as [x, y, forearm angle].
 - Give each story one visual that explains its misunderstanding, like the two tickets.
 
 ## Before publishing
+
+`node tools/check.mjs <date>` takes the pictures and plays the day; it must say "All
+checks passed". `--at 4:6,9:2` pictures single words. `--silent` works without voices,
+for drawing only. The voices need `speech.platform.bing.com` to be allowed in the
+environment's network settings.
 
 Look at screenshots of at least one moment in every line, plus the front page and a
 390 pixel wide phone. Look for: labels or cards over faces, hands that miss what

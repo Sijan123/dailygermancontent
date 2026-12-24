@@ -81,7 +81,8 @@ async def say(text, path, voice, rate=RATE, pitch="+0Hz"):
     for attempt in range(4):
         audio, marks = b"", []
         try:
-            stream = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+            stream = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary",
+                                          proxy=os.environ.get("HTTPS_PROXY"))   # it does not look itself
             async for chunk in stream.stream():
                 if chunk["type"] == "audio":
                     audio += chunk["data"]

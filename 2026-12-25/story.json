@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-25",
+ "title": "Größe siebenundvierzig",
+ "titleEn": "Size forty-seven",
+ "level": "A2.2",
+ "topic": "Weihnachten",
+ "lines": [
+  {
+   "s": "Jonas",
+   "de": "Jetzt bist du dran! Das hier ist für dich.",
+   "en": "Your turn now! This one's for you."
+  },
+  {
+   "s": "Lena",
+   "de": "Oh, das fühlt sich ja ganz weich an! Ist das vielleicht ein Schal?",
+   "en": "Ooh, that feels really soft! Is it a scarf, by any chance?"
+  },
+  {
+   "s": "Jonas",
+   "de": "Das verrate ich dir nicht. Mach es doch einfach auf!",
+   "en": "I'm not telling you. Just open it!"
+  },
+  {
+   "s": "Lena",
+   "de": "Ähm, das sind Socken. Graue Socken in Größe siebenundvierzig?",
+   "en": "Um, these are socks. Grey socks in size forty-seven?"
+  },
+  {
+   "s": "Jonas",
+   "de": "Was? Nein! Das sind doch die Socken für meinen Vater!",
+   "en": "What? No! Those are the socks for my dad!"
+  },
+  {
+   "s": "Lena",
+   "de": "Ach so! Und ich habe schon gedacht, dass du meine Füße zu groß findest.",
+   "en": "Oh, I see! And there I was thinking you found my feet too big."
+  },
+  {
+   "s": "Jonas",
+   "de": "Quatsch! Ich habe die Pakete verwechselt, weil sie genau gleich aussehen.",
+   "en": "Don't be silly! I mixed up the parcels because they look exactly the same."
+  },
+  {
+   "s": "Lena",
+   "de": "Und wo ist dann das Geschenk für mich?",
+   "en": "So where's the present for me, then?"
+  },
+  {
+   "s": "Jonas",
+   "de": "Bei meinem Vater in Bremen. Ich habe dir eine rosa Mütze gekauft, weil du im Winter immer frierst.",
+   "en": "At my dad's, in Bremen. I bought you a pink hat, because you're always cold in winter."
+  },
+  {
+   "s": "Lena",
+   "de": "Echt? Ruf ihn schnell an! Vielleicht hat er das Paket noch nicht aufgemacht.",
+   "en": "Really? Call him, quick! Maybe he hasn't opened the parcel yet."
+  },
+  {
+   "s": "Jonas",
+   "de": "Zu spät. Er hat mir gerade ein Foto geschickt.",
+   "en": "Too late. He's just sent me a photo."
+  },
+  {
+   "s": "Lena",
+   "de": "Zeig mal! Ich glaube es nicht, er trägt die Mütze schon! Und was schreibt er dazu?",
+   "en": "Let me see! I don't believe it, he's already wearing the hat! And what does he say about it?"
+  },
+  {
+   "s": "Jonas",
+   "de": "Er schreibt: Danke, mein Junge! Ich bin so froh, dass es diesmal keine Socken sind!",
+   "en": "He says: Thank you, my boy! I'm so glad it's not socks this time!"
+  },
+  {
+   "s": "Lena",
+   "de": "Dann darf er sie behalten, wenn er sich so freut. Und ich behalte die Socken, weil sie so schön warm sind!",
+   "en": "Then he can keep it, if it makes him that happy. And I'm keeping the socks, because they're so nice and warm!"
+  },
+  {
+   "s": "Jonas",
+   "de": "Einverstanden. Und nächste Woche kaufen wir zusammen eine Mütze für dich. Versprochen!",
+   "en": "Deal. And next week we'll go and buy a hat for you together. Promise!"
+  }
+ ],
+ "delivery": {
+  "5": {
+   "rate": "+2%",
+   "pitch": "+8Hz"
+  },
+  "12": {
+   "pitch": "+5Hz"
+  }
+ }
+}

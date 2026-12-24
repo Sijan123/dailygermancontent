@@ -82,10 +82,10 @@ en.addEventListener("click", () => {
 </html>
 """ % (spoken(s["date"]), e(s["level"]), e(s["title"]), e(s["titleEn"]), lines, FOOT))
 
-write("index.html", HEAD % ("Deutsch jeden Tag", "Jeden Tag ein kurzes Gespräch auf Deutsch, Niveau A2.", "") + """<body>
+write("index.html", HEAD % ("Deutsch jeden Tag", "Jeden Tag ein kurzes Gespräch auf Deutsch, Niveau A2 bis B1.", "") + """<body>
 <main>
 <h1>Deutsch jeden Tag</h1>
-<p class="sub">Kurze Gespräche zum Anschauen und Mitlesen, Niveau A2.</p>
+<p class="sub">Kurze Gespräche zum Anschauen und Mitlesen, Niveau A2 bis B1.</p>
 <ul class="days">
 %s
 </ul>

@@ -1,6 +1,6 @@
 # Deutsch jeden Tag
 
-One short A2 conversation a day, played as a cartoon drawn live in the page. No
+One short conversation a day, upper A2 moving towards B1, played as a cartoon drawn live in the page. No
 build step and no video files: GitHub Pages serves the repo as it is.
 
 ```

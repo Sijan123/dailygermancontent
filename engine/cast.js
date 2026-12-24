@@ -198,7 +198,8 @@ export function puppet(root, fig) {
    * p: x y sit lean tilt turn lookX lookY brow frown smile eyes
    *    handN handF (relative to the neck, towards the partner is +x) gripN gripF
    *    mouth [open wide round]
-   * Returns where the hands ended up, in scene coordinates.
+   * Returns where the hands ended up, in scene coordinates, and the angle of
+   * each forearm in degrees, before mirroring: { N: [x, y, angle], F: ... }.
    */
   return function pose(p) {
     const place = (extra) => "translate(" + f(p.x) + "," + f(p.y) + ") scale(" + fig.dir + ",1)" + (extra || "");
@@ -292,7 +293,7 @@ export function puppet(root, fig) {
       const flat = grip === "open" ? .55 : 1;      // an open hand lies flatter than the arm
       set("hand" + s, "transform", "translate(" + f(hx) + "," + f(hy) + ") rotate(" + f((ang * 180 / Math.PI) * flat) + ")");
       ["open", "point", "hold"].forEach((g) => { k[g + s].style.display = g === grip ? "" : "none"; });
-      out[s] = [p.x + fig.dir * hx, p.y + hy];
+      out[s] = [p.x + fig.dir * hx, p.y + hy, ang * 180 / Math.PI];
     });
     return out;
   };

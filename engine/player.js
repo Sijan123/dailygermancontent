@@ -111,15 +111,23 @@ let current = null;
  */
 export function mountLive(root, conversation, scene, timings, soundOn = true) {
   const T = buildTimeline(conversation, timings, scene);
+  /* A longer story comes in parts: { from: line, de, en }. Each opens with its title,
+     shown in the silence before its first line. */
+  const parts = (conversation.parts || []).map((p) => {
+    const i = T.segments.findIndex((s) => s.n === p.from), start = T.segments[i].start, before = i ? T.segments[i - 1].end : 0;
+    return Object.assign({ start: Math.max(before + (i ? .25 : .05), start - 2.4), until: start - .2 }, p);
+  });
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   root.innerHTML =
     '<div class="live" tabindex="-1">' +
       '<div class="live-stage"><svg viewBox="0 0 1280 720" role="img" aria-label="' + escapeHtml(conversation.title) + '">' + scene.draw() + '</svg>' +
+        (parts.length ? '<div class="live-part" data-r="part" aria-hidden="true"></div>' : "") +
         '<button type="button" class="live-big" data-a="play" aria-label="Szene abspielen">' + ICON.play + '</button></div>' +
       '<div class="live-caption" data-r="caption"></div>' +
       '<div class="live-seek"><div class="live-marks" aria-hidden="true">' +
         T.segments.map((s) => '<i data-who="' + s.who + '" style="left:' + (s.start / T.duration * 100).toFixed(2) + '%;width:' + ((s.end - s.start) / T.duration * 100).toFixed(2) + '%"></i>').join("") +
+        parts.slice(1).map((p) => '<u style="left:' + (p.start / T.duration * 100).toFixed(2) + '%"></u>').join("") +
         '<b data-r="done"></b></div>' +
         '<input type="range" data-r="seek" min="0" max="' + T.duration.toFixed(2) + '" step="0.05" value="0" aria-label="Position"></div>' +
       '<div class="live-bar">' +
@@ -130,7 +138,9 @@ export function mountLive(root, conversation, scene, timings, soundOn = true) {
         '<span class="live-time" data-r="time"></span>' +
         '<button type="button" class="live-speed" data-a="speed" data-r="speed" title="Tempo" aria-label="Tempo ändern"></button>' +
         '<button type="button" data-a="full" title="Vollbild" aria-label="Vollbild">' + ICON.full + '</button>' +
-      '</div></div>';
+      '</div>' +
+      (parts.length ? '<div class="live-parts">' + parts.map((p, i) => '<button type="button" data-a="part" data-i="' + i + '"><small>Teil ' + (i + 1) + '</small>' + escapeHtml(p.de) + '</button>').join("") + '</div>' : "") +
+    '</div>';
 
   const box = root.firstElementChild;
   const r = {};
@@ -198,8 +208,21 @@ export function mountLive(root, conversation, scene, timings, soundOn = true) {
     });
   }
 
+  function chapter() {
+    if (!parts.length) return;
+    const now = parts.reduce((hit, p, i) => (t >= p.start - .02 ? i : hit), 0), p = parts[now];
+    const seen = t < .05 ? 0 : Math.max(0, Math.min(1, (t - p.start) / .3, (p.until - t) / .35));
+    r.part.style.opacity = seen.toFixed(2);
+    if (r.part.dataset.now !== String(now)) {
+      r.part.dataset.now = now;
+      r.part.innerHTML = '<div><small>Teil ' + (now + 1) + '</small><strong>' + escapeHtml(p.de) + '</strong><span class="gloss">' + escapeHtml(p.en) + '</span></div>';
+      box.querySelectorAll('[data-a="part"]').forEach((b, i) => { if (i === now) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    }
+  }
+
   function paint() {
     render(t);
+    chapter();
     caption(t >= T.duration - .01);
     box.dataset.fresh = String(t < .05 || t >= T.duration - .01);
     r.done.style.width = (t / T.duration * 100).toFixed(2) + "%";
@@ -302,6 +325,7 @@ export function mountLive(root, conversation, scene, timings, soundOn = true) {
     prev: () => jump(-1),
     next: () => jump(1),
     again: () => { seek(lineBefore(t).start); play(); },
+    part: (b) => { seek(parts[Number(b.dataset.i)].start); play(); },
     speed: () => { speed = (speed + 1) % SPEEDS.length; voice.playbackRate = voice.defaultPlaybackRate = SPEEDS[speed]; buttons(); },
     full: () => {
       if (document.fullscreenElement) document.exitFullscreen();
@@ -310,7 +334,7 @@ export function mountLive(root, conversation, scene, timings, soundOn = true) {
   };
   box.addEventListener("click", (event) => {
     const b = event.target.closest("[data-a]");
-    if (b) actions[b.dataset.a]();
+    if (b) actions[b.dataset.a](b);
     else if (event.target.closest(".live-stage")) actions.play();
   });
   r.seek.addEventListener("input", () => seek(Number(r.seek.value)));

@@ -9,7 +9,7 @@ import { toon, toonPuppet, fox, foxPuppet, FOX_ASLEEP } from "../../engine/toons
 import { track } from "../../engine/timeline.js";
 import * as place from "../../engine/places/cabin.js";
 
-export const gaps = { 1: 1.2, 2: .7, 3: .6, 4: .5, 5: 1.3, 6: .7, 7: .7, 8: 1.1, 9: .7, 10: .7, 11: .7, 12: 1.4, 13: .7, 14: .6, 15: .8, 16: 1.3, 17: .8 };
+export const gaps = { 1: 2.6, 2: .7, 3: .6, 4: .5, 5: 2.7, 6: .7, 7: .7, 8: 2.7, 9: .7, 10: .7, 11: .7, 12: 1.4, 13: 2.7, 14: .6, 15: .8, 16: 1.3, 17: .8 };
 export const tail = 3.6;
 export const extras = [];
 export const words = [

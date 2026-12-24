@@ -2,6 +2,28 @@
  "title": "Die Kartenzeichnerin und der Fuchs",
  "titleEn": "The map drawer and the fox",
  "level": "A2.2",
+ "parts": [
+  {
+   "from": 1,
+   "de": "Ein Gast am Wald",
+   "en": "A visitor by the forest"
+  },
+  {
+   "from": 5,
+   "de": "Jeden Tag ein bisschen näher",
+   "en": "A little closer every day"
+  },
+  {
+   "from": 8,
+   "de": "Alles ist weiß",
+   "en": "Everything is white"
+  },
+  {
+   "from": 13,
+   "de": "Der Weg nach Hause",
+   "en": "The way home"
+  }
+ ],
  "voices": {
   "Ida": "Amala"
  },

@@ -17,12 +17,18 @@ date in Germany (`TZ=Europe/Berlin date +%F`).
 - Any story you like: be inventive. A quiet wonder (a fox comes a little closer every
   day), an adventure, something funny. New people and a new world every time. Nobody
   from another day's cartoon and not Lena or Jonas, and no link to the conversation.
-- 14 to 18 short lines, 75 to 100 seconds, for all ages. "Erzähler" tells it; the people
-  say little, but what they say matters. Give each a voice in "voices".
+- A bit longer, told part by part: three to five parts, 24 to 32 short lines, two and a half
+  to three and a half minutes, for all ages. Every part has its own small goal and stops at
+  a moment that makes you want the next one. The whole story ends the same day.
+- `"parts": [{ "from": 1, "de": "…", "en": "…" }, …]` in story.json gives the title cards and
+  the buttons under the picture. Leave 2.6 in `gaps` before the first line of each part.
+  The fox has parts, but is shorter than new stories should be.
+- "Erzähler" tells it; the people say little, but what they say matters. Give each a voice
+  in "voices".
 - One idea that repeats and grows (days, dots, doors), then a turn, then the pay-off comes
   from what we have already seen. Repetition is also what teaches: "Jeden Tag ein bisschen
   näher". The same level of German as the conversation, main clauses first.
-- Three or four places, and a camera that cuts between them. `engine/toons.js` draws whole
+- Three to five places, about one for each part, and a camera that cuts between them. `engine/toons.js` draws whole
   people from a look you pass in, and a fox: add other animals there. A place goes in
   `engine/places/`. `cabin.js` has an autumn and winter outside, night woods, a warm room.
 - Show it, do not only say it: things leave prints, breath steams, hands do the work.

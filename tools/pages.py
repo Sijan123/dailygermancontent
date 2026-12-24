@@ -101,8 +101,10 @@ TALK = """<h2 class="part"><small>%s</small>%s</h2>
 
 
 def as_text(story):
-    return "\n".join('<li data-who="%s"><b>%s</b><p>%s</p><span class="gloss" lang="en">%s</span></li>'
-                     % (e(x["s"]), e(x["s"]), e(x["de"]), e(x["en"])) for x in story["lines"])
+    parts = {p["from"]: (n, p["de"]) for n, p in enumerate(story.get("parts", []), 1)}
+    head = lambda n: '<li class="chapter"><small>Teil %d</small>%s</li>\n' % (parts[n][0], e(parts[n][1])) if n in parts else ""
+    return "\n".join(head(n) + '<li data-who="%s"><b>%s</b><p>%s</p><span class="gloss" lang="en">%s</span></li>'
+                     % (e(x["s"]), e(x["s"]), e(x["de"]), e(x["en"])) for n, x in enumerate(story["lines"], 1))
 
 
 def part(date, name):

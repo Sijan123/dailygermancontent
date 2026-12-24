@@ -160,7 +160,13 @@ async function check(part) {
         if (!(peak > .1 && peak < 1) || x.some(Number.isNaN)) bad.push("sound " + k + " is broken, peak " + peak);
       });
     }
-    return { bad, duration: T.duration, list: T.segments.map((s) => ({ n: s.n, src: s.src, start: s.start, end: s.end, words: s.words })) };
+    const parts = (story.parts || []).map((p) => {
+      const i = T.segments.findIndex((s) => s.n === p.from), quiet = i < 0 ? 0 : T.segments[i].start - (i ? T.segments[i - 1].end : 0);
+      if (quiet < 2.4) bad.push("part at line " + p.from + ": only " + quiet.toFixed(1) + " s before it, its title needs 2.4");
+      return i < 0 ? 0 : T.segments[i].start - 1.2;
+    });
+    if (parts.length && story.parts[0].from !== 1) bad.push("the first part must start at line 1");
+    return { bad, parts, duration: T.duration, list: T.segments.map((s) => ({ n: s.n, src: s.src, start: s.start, end: s.end, words: s.words })) };
   }, part.dir.slice(day.length + 1));
   problems.push(...segments.bad.map((b) => part.name + b));
   const twice = await page.evaluate(() => {
@@ -208,7 +214,7 @@ async function check(part) {
         return ["at-" + m.replace(":", "-"), m.includes(":") ? s.words[w].start + .3 : a];
       })
     : segments.list.map((s) => [s.n ? "line-" + String(s.n).padStart(2, "0") : "extra-" + s.src.replace(/\W+/g, "-"), s.start + (s.end - s.start) * .6]);
-  if (!moments) shots.unshift(["start", 0]), shots.push(["end", segments.duration - .5]);
+  if (!moments) shots.unshift(["start", 0]), shots.push(["end", segments.duration - .5], ...segments.parts.map((t, i) => ["part-" + (i + 1), t]));
   for (const [name, t] of shots) {
     await seek(page, part, t);
     await page.locator(part.root + " .live-stage").screenshot({ path: join(out, part.name + name + ".png") });

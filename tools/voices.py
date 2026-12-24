@@ -19,9 +19,11 @@ import edge_tts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# German-only voices. The multilingual ones guess the language of every clip and
+# spelled out short words such as "Ach so!" letter by letter.
 VOICES = {
-    "Lena": "en-US-EmmaMultilingualNeural",
-    "Jonas": "en-US-BrianMultilingualNeural",
+    "Lena": "de-DE-KatjaNeural",
+    "Jonas": "de-DE-ConradNeural",
     "Durchsage": "de-DE-TanjaNeural",
 }
 RATE = "-6%"            # a touch under natural pace, for A2 listeners

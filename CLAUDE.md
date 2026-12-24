@@ -51,5 +51,9 @@ Look at screenshots of at least one moment in every line, plus the front page an
 they hold, arms folded strangely, things floating, cropped signs. Then play it through:
 no console errors, every clip heard, every word timed, it reaches the end.
 
+Voices must be German ones (`de-DE-…`, not multilingual). The clips of 2026-12-24 were
+made with the old voices, which spell out "Ach so!": make them again once the speech
+service works, run the check, and remove this sentence.
+
 If the voices cannot be made or a check fails, do not publish that day. A missing
 day is better than a broken one. Never publish a page without sound.

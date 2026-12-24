@@ -1,11 +1,34 @@
 # Making a day
 
-Read README.md, then `2026-12-24/` as the worked example. A day is finished when
+Read README.md, then `2026-12-25/` as the worked example. A day is finished when
 its page has been played from start to end in a browser and looks right.
+
+## Every day has two parts
+
+1. **The cartoon**, in `<date>/cartoon/`: a small tale told by a narrator.
+2. **The conversation** between Lena and Jonas, in `<date>/`.
+
+## The cartoon
+
+- Any story you like: be inventive. A quiet wonder (a fox comes a little closer every
+  day), an adventure, something funny. New people and a new world every time. Nobody
+  from another day's cartoon and not Lena or Jonas, and no link to the conversation.
+- 14 to 18 short lines, 75 to 100 seconds, for all ages. "Erzähler" tells it; the people
+  say little, but what they say matters. Give each a voice in "voices".
+- One idea that repeats and grows (days, dots, doors), then a turn, then the pay-off comes
+  from what we have already seen. Repetition is also what teaches: "Jeden Tag ein bisschen
+  näher". The same level of German as the conversation, main clauses first.
+- Three or four places, and a camera that cuts between them. `engine/toons.js` draws whole
+  people from a look you pass in, and a fox: add other animals there. A place goes in
+  `engine/places/`. `cabin.js` has an autumn and winter outside, night woods, a warm room.
+- Show it, do not only say it: things leave prints, breath steams, hands do the work.
+- Sound: export `sounds(T)`; see `engine/sounds.js` and add makers there. Beds at .05 to .4,
+  cues at .2 to .5, each on the word or movement it belongs to. Every place has its own bed.
+- A waving hand is the far one, so it does not cross the face. Nobody stands on anybody.
 
 ## The conversation
 
-- One conversation and one cartoon a day, 12 to 15 turns between Lena and Jonas.
+- 12 to 15 turns between Lena and Jonas.
 - The level starts at A2.2 and rises to B1 over the days; put it in "level".
   A2.2: Präsens, Perfekt, modals, reflexive verbs, weil/dass/wenn clauses,
   Akkusativ and Dativ, Präteritum of sein, haben and modals, polite Konjunktiv II.
@@ -47,7 +70,8 @@ its page has been played from start to end in a browser and looks right.
 ## Before publishing
 
 `node tools/check.mjs <date>` takes the pictures and plays the day; it must say "All
-checks passed". `--at 4:6,9:2` pictures single words. `--silent` works without voices,
+checks passed". `--part cartoon` or `--part
+scene` does one half, `--at 4:6,9:2` pictures single words. `--silent` works without voices,
 for drawing only. The voices need `speech.platform.bing.com` to be allowed in the
 environment's network settings.
 

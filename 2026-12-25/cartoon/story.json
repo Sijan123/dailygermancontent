@@ -1,0 +1,103 @@
+{
+ "title": "Die Kartenzeichnerin und der Fuchs",
+ "titleEn": "The map drawer and the fox",
+ "level": "A2.2",
+ "voices": {
+  "Ida": "Amala"
+ },
+ "lines": [
+  {
+   "s": "Erzähler",
+   "de": "Ida zeichnet Karten. Sie wohnt allein in einem kleinen Haus am Wald.",
+   "en": "Ida draws maps. She lives alone in a little house by the forest."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Am Montag sieht sie einen Fuchs. Er sitzt ganz weit weg, unter den Bäumen.",
+   "en": "On Monday she sees a fox. He's sitting far, far away, under the trees."
+  },
+  {
+   "s": "Ida",
+   "de": "Hallo, du! Hast du Hunger?",
+   "en": "Hello, you! Are you hungry?"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Der Fuchs läuft weg. Ida zeichnet einen kleinen Punkt auf ihre Karte.",
+   "en": "The fox runs away. Ida draws a little dot on her map."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Am Dienstag sitzt der Fuchs am Bach. Am Mittwoch sitzt er schon am Zaun.",
+   "en": "On Tuesday the fox is sitting by the stream. By Wednesday he's already at the fence."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Jeden Tag kommt er ein bisschen näher, und jeden Tag zeichnet Ida einen neuen Punkt.",
+   "en": "Every day he comes a little closer, and every day Ida draws a new dot."
+  },
+  {
+   "s": "Ida",
+   "de": "Du musst keine Angst haben. Ich habe Zeit.",
+   "en": "You don't have to be afraid. I've got time."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Aber am Donnerstag kommt der Fuchs nicht. Es schneit den ganzen Tag.",
+   "en": "But on Thursday the fox doesn't come. It snows all day."
+  },
+  {
+   "s": "Ida",
+   "de": "Wo bist du denn? Ich suche dich!",
+   "en": "Where are you? I'm coming to look for you!"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Ida geht in den Wald. Der Schnee ist so hoch, dass sie den Weg nicht mehr sieht.",
+   "en": "Ida goes into the forest. The snow is so deep that she can't see the path any more."
+  },
+  {
+   "s": "Ida",
+   "de": "Jetzt ist alles weiß. Meine Karte hilft mir nicht. Wo ist mein Haus?",
+   "en": "Now everything is white. My map is no help. Where's my house?"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Da sieht sie zwei Augen im Dunkeln. Es ist der Fuchs!",
+   "en": "Then she sees two eyes in the dark. It's the fox!"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Er läuft langsam voraus: zum Bach, zum Zaun und dann bis zur Tür.",
+   "en": "He walks slowly ahead: to the stream, to the fence and then right up to the door."
+  },
+  {
+   "s": "Ida",
+   "de": "Das sind ja meine Punkte! Du hast mir den Weg gezeigt!",
+   "en": "But those are my dots! You've shown me the way!"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Ida macht die Tür auf und wartet. Der Fuchs bleibt kurz stehen. Dann geht er hinein.",
+   "en": "Ida opens the door and waits. The fox stops for a moment. Then he goes in."
+  },
+  {
+   "s": "Erzähler",
+   "de": "An diesem Abend zeichnet Ida den letzten Punkt. Er liegt mitten in ihrem Haus.",
+   "en": "That evening Ida draws the last dot. It's right in the middle of her house."
+  },
+  {
+   "s": "Ida",
+   "de": "Willkommen zu Hause.",
+   "en": "Welcome home."
+  }
+ ],
+ "delivery": {
+  "7": {
+   "rate": "-12%"
+  },
+  "17": {
+   "rate": "-14%"
+  }
+ }
+}

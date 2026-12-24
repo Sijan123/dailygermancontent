@@ -8,6 +8,7 @@
  */
 
 import { buildTimeline, mouthAt } from "./timeline.js";
+import { effects } from "./sounds.js";
 
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 const SPEEDS = [1, 0.85, 0.7];
@@ -26,7 +27,7 @@ function lifeOf(segments, calm) {
   return function life(who, tracks, t) {
     const p = {};
     Object.keys(tracks).forEach((key) => { p[key] = tracks[key](t); });
-    const ph = phase[who];
+    const ph = phase[who] == null ? who.length * .7 : phase[who];
     const said = segments.find((s) => s.who === who && t >= s.start - .1 && t <= s.end + .1);
     p.mouth = mouthAt(said, t);
     const beat = Math.floor((t + ph) / 3.1);
@@ -53,19 +54,23 @@ function label(l, age, zoom, lasts) {
     '<text y="' + (y + 9) + '" font-size="26" font-weight="600" text-anchor="middle" fill="#1f2a3c" font-family="IBM Plex Sans,sans-serif">' + escapeHtml(l.text) + '</text></g>';
 }
 
-/** Train rumble and the two notes before an announcement, made on the spot. */
-function soundscape(kind) {
+/** A scene's sound effects, the train rumble and the two notes before an announcement, made on the spot. */
+function soundscape(kind, wanted) {
+  const extra = wanted ? effects(wanted) : null;
   let ctx = null, bed = null, out = null;
   let on = true;
   const Ctx = window.AudioContext || window.webkitAudioContext;
   return {
     start() {
-      if (!Ctx || !kind) return;
+      if (!Ctx || (!kind && !extra)) return;
       if (!ctx) {
         ctx = new Ctx();
         out = ctx.createGain();
         out.gain.value = on ? 1 : 0;
         out.connect(ctx.destination);
+        if (extra) extra.attach(ctx, out);
+      }
+      if (kind === "train" && !bed) {
         const buffer = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
         const data = buffer.getChannelData(0);
         for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
@@ -77,9 +82,10 @@ function soundscape(kind) {
         noise.start();
       }
       ctx.resume();
-      bed.gain.setTargetAtTime(0.11, ctx.currentTime, .4);
+      if (bed) bed.gain.setTargetAtTime(0.11, ctx.currentTime, .4);
     },
-    stop() { if (bed) bed.gain.setTargetAtTime(0, ctx.currentTime, .12); },
+    tick(before, t) { if (extra) extra.tick(before, t); },
+    stop() { if (extra && ctx) extra.stop(); if (bed) bed.gain.setTargetAtTime(0, ctx.currentTime, .12); },
     chime() {
       if (!ctx) return;
       [[659.3, 0], [523.3, .42]].forEach(([hz, wait]) => {
@@ -95,6 +101,9 @@ function soundscape(kind) {
     close() { if (ctx) ctx.close(); ctx = null; bed = null; }
   };
 }
+
+// Two scenes can share a page: only one plays, and the keys belong to the last one used.
+let current = null;
 
 /**
  * Put a scene into `root`. Returns { pause, setSound, destroy }.
@@ -127,7 +136,7 @@ export function mountLive(root, conversation, scene, timings, soundOn = true) {
   const r = {};
   box.querySelectorAll("[data-r]").forEach((e) => { r[e.dataset.r] = e; });
   const render = scene.stage(box.querySelector("svg"), T, { calm, life: lifeOf(T.segments, calm), label });
-  const sounds = soundscape(scene.ambience);
+  const sounds = soundscape(scene.ambience, scene.sounds ? scene.sounds(T) : null);
   const chimes = scene.extras.filter((x) => x.chime).map((x, i) => T.extra(i).start - x.chime);
 
   /* One element for every line: phones only let an element play by itself once a
@@ -226,6 +235,7 @@ export function mountLive(root, conversation, scene, timings, soundOn = true) {
 
     const due = T.segments.find((s) => s !== spoken && t >= s.start && before < s.start);
     if (due) { t = due.start; speak(due, 0); }
+    sounds.tick(before, t);
     if (chimes.some((c) => before < c && t >= c)) sounds.chime();
 
     if (t >= T.duration) { t = T.duration; paint(); pause(); return; }
@@ -235,6 +245,8 @@ export function mountLive(root, conversation, scene, timings, soundOn = true) {
 
   function play() {
     if (playing) return;
+    if (current && current !== pause) current();
+    current = pause;
     if (t >= T.duration - .01) t = 0;
     playing = true;
     last = performance.now();
@@ -304,7 +316,9 @@ export function mountLive(root, conversation, scene, timings, soundOn = true) {
   r.seek.addEventListener("input", () => seek(Number(r.seek.value)));
   if (!box.requestFullscreen) box.querySelector('[data-a="full"]').hidden = true;
 
+  if (!current) current = pause;
   function keys(event) {
+    if (current !== pause) return;
     if (!box.offsetParent && document.fullscreenElement !== box) return;
     if (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(event.target.tagName)) return;
     const action = { " ": "play", ArrowLeft: "prev", ArrowRight: "next", r: "again" }[event.key];

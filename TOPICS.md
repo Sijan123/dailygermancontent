@@ -1,5 +1,19 @@
 # What to write about
 
+The rules and the four weeks below are for the **conversation**. The **cartoon** is free;
+some seeds, to use once each or to leave for something better:
+
+- A lighthouse keeper answers a light far out at sea, and one night it comes to visit.
+- A baker's bread sings when it is warm. Then one loaf stays silent.
+- A boy grows a tree in a flat, one floor higher each month, and meets every neighbour.
+- A night bus driver has the same last passenger every night: a hedgehog with a ticket.
+- A clockmaker repairs everything except the clock that shows the wrong time on purpose.
+- A girl posts letters to the moon. On the seventh night there is an answer.
+- An old boat wants to fly, and the whole village blows.
+- Two gardeners on both sides of a wall plant towards each other without knowing it.
+- A snowman asks for directions to the summer.
+- A museum guard dances with the pictures, until one of them leads.
+
 ## How a topic is chosen
 
 1. **Needed soon and often.** Time, shopping, health, work, home, travel, people.

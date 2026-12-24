@@ -1,0 +1,157 @@
+/*
+ * Sound effects, worked out sample by sample, so there are no files and no
+ * licences. Every maker returns a Float32Array for a sample rate.
+ *
+ * A scene names what it wants, in times of its own:
+ *   export const sounds = (T) => ({
+ *     beds: [["wind", from, to, volume], ...],      // runs underneath, fades in and out
+ *     cues: [["door", time, volume], ...] });       // happens once
+ * Keep beds near .1 to .4 and cues near .3 to .8: the voice must stay in front.
+ */
+
+const TAU = Math.PI * 2;
+const random = (seed) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+/** Noise through a resonant filter whose middle and width may change over time. */
+function hiss(sr, seconds, seed, freq, q, level) {
+  const n = Math.floor(sr * seconds), out = new Float32Array(n), r = random(seed);
+  let low = 0, band = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / sr, g = 2 * Math.sin(Math.PI * Math.min(.22, (typeof freq === "function" ? freq(t) : freq) / sr));
+    low += g * band;
+    const high = (r() * 2 - 1) - low - band / q;
+    band += g * high;
+    out[i] = band * (typeof level === "function" ? level(t) : level);
+  }
+  return out;
+}
+const add = (into, what, sr, at = 0, gain = 1) => { const o = Math.floor(at * sr); for (let i = 0; i < what.length && o + i < into.length; i++) into[o + i] += what[i] * gain; return into; };
+/** Fold the end over the beginning, so that a bed loops without a seam. */
+function loop(sr, x, over = .6) {
+  const k = Math.floor(sr * over), out = x.slice(0, x.length - k);
+  for (let i = 0; i < k; i++) { const p = i / k; out[i] = x[i] * Math.sqrt(p) + x[x.length - k + i] * Math.sqrt(1 - p); }
+  return out;
+}
+/** Take the hiss off the top. */
+function soft(sr, x, cut) { const k = 1 - Math.exp(-TAU * cut / sr); let a = 0, b = 0; for (let i = 0; i < x.length; i++) { a += k * (x[i] - a); b += k * (a - b); x[i] = b; } return x; }
+/** Bring the loudest sample to `peak`, so that volumes mean the same for all. */
+function level(x, peak) { let m = 1e-9; for (const v of x) m = Math.max(m, Math.abs(v)); for (let i = 0; i < x.length; i++) x[i] *= peak / m; return x; }
+
+/** A sung note that slides, with a few overtones. */
+function voice(sr, seconds, pitch, loud, tones = [1]) {
+  const out = new Float32Array(Math.floor(sr * seconds));
+  let ph = 0;
+  for (let i = 0; i < out.length; i++) { const t = i / sr; ph += TAU * pitch(t) / sr; let v = 0; tones.forEach((a, k) => { v += a * Math.sin(ph * (k + 1)); }); out[i] = v * loud(t); }
+  return out;
+}
+const bump = (t, len, attack = .15) => (t < 0 || t > len ? 0 : t < len * attack ? t / (len * attack) : Math.pow(Math.max(0, 1 - (t - len * attack) / (len * (1 - attack))), 1.6));
+
+export const BEDS = {
+  /* gusts, with a thin whistle on top */
+  wind(sr) {
+    const gust = (t) => .5 + .28 * Math.sin(t * .9) + .2 * Math.sin(t * 2.1 + 1);
+    const x = hiss(sr, 9, 11, (t) => 260 + 240 * gust(t), 1.3, gust);
+    return level(loop(sr, add(soft(sr, x, 800), hiss(sr, 9, 5, (t) => 820 + 380 * gust(t), 9, (t) => .1 * gust(t) ** 2), sr)), .5);
+  },
+  birds(sr) {
+    const x = hiss(sr, 11, 21, 900, .6, .012), r = random(9);
+    for (let at = .3; at < 9.4; at += .8 + r() * 1.7) {
+      const kind = r(), base = 2500 + r() * 1700, gain = .35 + r() * .65;
+      if (kind < .45) for (let k = 0; k < 3 + Math.floor(r() * 3); k++) add(x, voice(sr, .09, (t) => base * (1.15 - t * 3.2), (t) => bump(t, .085)), sr, at + k * .125, gain * .5);
+      else if (kind < .75) { add(x, voice(sr, .2, (t) => base * .85 + 420 * Math.sin(t * 26), (t) => bump(t, .19)), sr, at, gain * .45); add(x, voice(sr, .24, (t) => base * .68 - t * 500, (t) => bump(t, .22)), sr, at + .26, gain * .45); }
+      else add(x, voice(sr, .5, (t) => base + 300 * Math.sin(t * 120), (t) => bump(t, .48, .3)), sr, at, gain * .28);
+    }
+    return level(loop(sr, x), .5);
+  },
+  /* running water: a soft rush full of small round drops */
+  brook(sr) {
+    const x = hiss(sr, 8, 31, 1500, .5, .1), r = random(4);
+    add(x, hiss(sr, 8, 32, 420, .8, .12), sr);
+    for (let i = 0; i < 420; i++) { const f0 = 420 + r() * 1300, len = .025 + r() * .05; add(x, voice(sr, len, (t) => f0 * (1 + t * 9), (t) => bump(t, len, .1)), sr, r() * 7.9, .03 + r() * .1); }
+    return level(loop(sr, x), .5);
+  },
+  fire(sr) {
+    const x = hiss(sr, 8, 41, 130, .8, (t) => .5 + .2 * Math.sin(t * 5) * Math.sin(t * 1.7)), r = random(12);
+    for (let i = 0; i < 95; i++) { const len = .004 + r() ** 3 * .03; add(x, hiss(sr, len, 50 + i, 900 + r() * 2600, 1.2, (t) => (1 - t / len) ** 2), sr, r() * 7.8, .3 + r() ** 3 * 2.4); }
+    return level(loop(sr, x), .5);
+  }
+};
+
+export const CUES = {
+  /* a boot in deep snow: many tiny cracks under a dull press */
+  snow(sr) {
+    const x = hiss(sr, .3, 61, 300, .9, (t) => .8 * bump(t, .26, .25)), r = random(62);
+    for (let i = 0; i < 46; i++) { const p = r(); add(x, hiss(sr, .008, 70 + i, 1400 + r() * 2400, 1.4, (t) => 1 - t / .008), sr, .015 + p * .2, .25 + r() * .8 * (1 - p)); }
+    return level(x, .7);
+  },
+  grass(sr) { return level(add(hiss(sr, .22, 81, 2300, .7, (t) => bump(t, .2, .3)), hiss(sr, .1, 82, 170, 1, (t) => 2 * bump(t, .09)), sr), .6); },
+  paws(sr) { const x = new Float32Array(Math.floor(sr * .34)); [0, .09, .2].forEach((at, i) => add(x, hiss(sr, .06, 90 + i, 900, .8, (t) => bump(t, .05)), sr, at, 1 - i * .2)); return level(x, .5); },
+  /* pencil on paper: strokes back and forth */
+  pencil(sr) { return level(hiss(sr, 1.1, 101, (t) => 3100 + 700 * Math.sin(t * 19), 1.1, (t) => Math.max(0, Math.sin(t * 19)) ** .6 * (.6 + .4 * Math.sin(t * 7)) * bump(t, 1.08, .08) ** .3), .5); },
+  paper(sr) { const x = new Float32Array(Math.floor(sr * .5)), r = random(7); for (let i = 0; i < 70; i++) { const p = r(); add(x, hiss(sr, .012, 200 + i, 1800 + r() * 3600, .9, (t) => 1 - t / .012), sr, p * .42, (.2 + r()) * Math.sin(p * Math.PI)); } return level(x, .55); },
+  /* a small wooden mallet note, for a dot on the map */
+  dot(sr) { return level(voice(sr, .7, () => 784, (t) => Math.exp(-t * 9), [1, .05, .18, .04]), .5); },
+  page(sr) { return level(hiss(sr, .42, 121, (t) => 700 + 3400 * t, .8, (t) => bump(t, .4, .55)), .45); },
+  /* latch, then hinges that stick and slip */
+  door(sr) {
+    const x = new Float32Array(Math.floor(sr * 1.15));
+    [0, .07].forEach((at, i) => { add(x, hiss(sr, .03, 131 + i, 1700, 2, (t) => (1 - t / .03) ** 2), sr, at, 1.3); add(x, voice(sr, .07, () => 190, (t) => Math.exp(-t * 60)), sr, at, .5); });
+    let ph = 0;
+    for (let i = 0; i < sr * .8; i++) { const t = i / sr; ph += (52 + 46 * Math.sin(t * 3.4) + 9 * Math.sin(t * 31)) / sr; const p = ph % 1; x[Math.floor(sr * .22) + i] += (Math.exp(-p * 14) * Math.sin(p * 46) + Math.exp(-p * 20) * Math.sin(p * 83) * .6) * .42 * bump(t, .8, .3); }
+    return level(x, .6);
+  },
+  /* one short, thin yap */
+  yap(sr) {
+    const tone = voice(sr, .2, (t) => 560 + 520 * Math.sin(Math.min(1, t / .16) * Math.PI), (t) => bump(t, .18, .12), [1, .7, .5, .3, .2, .1]);
+    return level(add(tone, hiss(sr, .18, 151, 1500, .8, (t) => .7 * bump(t, .16, .1)), sr), .5);
+  },
+  /* breathing in and out, asleep */
+  purr(sr) { return level(soft(sr, hiss(sr, 1.5, 161, 420, .9, (t) => (t < .7 ? bump(t, .7, .5) : .7 * bump(t - .8, .7, .5))), 900), .35); }
+};
+
+/** No clicks: a cue starts and ends in silence. */
+export function cue(name, sr) {
+  const x = CUES[name](sr), k = Math.floor(sr * .003), e = Math.floor(sr * .03);
+  for (let i = 0; i < k; i++) x[i] *= i / k;
+  for (let i = 0; i < e; i++) x[x.length - 1 - i] *= i / e;
+  return x;
+}
+
+/** Plays a scene's sounds through one gain node. */
+export function effects(wanted) {
+  const beds = wanted.beds || [], cues = wanted.cues || [], made = {};
+  let ctx = null, out = null;
+  const buffer = (key, make) => {
+    if (!made[key]) { const x = make(ctx.sampleRate); made[key] = ctx.createBuffer(1, x.length, ctx.sampleRate); made[key].copyToChannel(x, 0); }
+    return made[key];
+  };
+  const running = beds.map(() => null);
+  return {
+    attach(context, node) { ctx = context; out = node; },
+    /** Called on every frame while playing. */
+    tick(before, t) {
+      if (!ctx) return;
+      beds.forEach(([name, from, to, volume], i) => {
+        const on = t >= from && t < to;
+        if (on && !running[i]) {
+          const s = ctx.createBufferSource(), g = ctx.createGain();
+          s.buffer = buffer("bed " + name, BEDS[name]); s.loop = true; g.gain.value = 0;
+          s.connect(g).connect(out); s.start(0, (i * 1.7) % s.buffer.duration);
+          g.gain.setTargetAtTime(volume, ctx.currentTime, .35);
+          running[i] = { s, g };
+        } else if (!on && running[i]) { this.end(i); }
+      });
+      cues.forEach(([name, at, volume]) => {
+        if (before < at && t >= at) {
+          const s = ctx.createBufferSource(), g = ctx.createGain();
+          s.buffer = buffer(name, (sr) => cue(name, sr)); g.gain.value = volume;
+          // no two steps sound quite the same
+          s.playbackRate.value = .92 + ((at * 7.3) % 1) * .16;
+          s.connect(g).connect(out); s.start();
+        }
+      });
+    },
+    end(i) { const { s, g } = running[i]; g.gain.setTargetAtTime(0, ctx.currentTime, .2); s.stop(ctx.currentTime + 1.2); running[i] = null; },
+    stop() { running.forEach((x, i) => { if (x) this.end(i); }); }
+  };
+}

@@ -40,6 +40,7 @@ export function buildTimeline(conversation, timings, scene) {
   // set by the page, so that a new recording is not played from the browser's cache
   const fresh = conversation.version ? "?v=" + conversation.version : "";
   let t = 0;
+  const base = conversation.base || "";      // the folder the clips are in, seen from the page
   const add = (seg, words, gap) => {
     const start = t + gap;
     const end = start + words[words.length - 1][1];
@@ -55,11 +56,11 @@ export function buildTimeline(conversation, timings, scene) {
   conversation.lines.forEach((line, i) => {
     const n = i + 1;
     add({ kind: "line", n, who: line.s, de: line.de, en: line.en,
-          src: "audio/" + String(n).padStart(2, "0") + ".mp3" + fresh },
+          src: base + "audio/" + String(n).padStart(2, "0") + ".mp3" + fresh },
         timings.LINES[i], scene.gaps[n] == null ? 0.35 : scene.gaps[n]);
     scene.extras.filter((x) => x.after === n).forEach((x) => {
       add({ kind: "extra", who: x.who, de: x.de, en: x.en,
-            src: "audio/" + x.clip + ".mp3" + fresh },
+            src: base + "audio/" + x.clip + ".mp3" + fresh },
           timings.EXTRAS[x.clip], x.gap);
     });
   });

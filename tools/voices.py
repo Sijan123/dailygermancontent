@@ -5,7 +5,8 @@ Voices and word timings for one day's story.
     pip install edge-tts
     python tools/voices.py 2026-12-24
 
-Reads <date>/story.json, writes <date>/audio/*.mp3 and <date>/timings.js. The
+Reads <date>/story.json, writes <date>/audio/*.mp3 and <date>/timings.js, and
+the same inside <date>/cartoon/ if there is one. The
 text is sent to Microsoft's speech service through edge-tts, an unofficial
 client, so keep real people's names out of the stories.
 """
@@ -25,6 +26,7 @@ VOICES = {
     "Lena": "de-DE-KatjaNeural",
     "Jonas": "de-DE-ConradNeural",
     "Durchsage": "de-DE-TanjaNeural",
+    "Erzähler": "de-DE-KillianNeural",   # tells the cartoon
 }
 RATE = "-6%"            # a touch under natural pace, for A2 listeners
 
@@ -111,11 +113,14 @@ async def build(date):
     how = story.get("delivery", {})
     clips = [("%02d" % n, x["s"], x["de"], str(n)) for n, x in enumerate(story["lines"], 1)]
     clips += [(name, x["who"], x["de"], name) for name, x in story.get("extras", {}).items()]
+    # people who are only in this story: "voices": {"Ida": "Amala"}, one of Amala, Katja,
+    # Tanja, Conrad, Killian; raise the pitch under "delivery" for a child
+    voice_of = lambda who: "de-DE-%sNeural" % story["voices"][who] if who in story.get("voices", {}) else VOICES[who]
     gate = asyncio.Semaphore(5)
 
     async def one(name, who, text, key):
         async with gate:
-            return await say(text, os.path.join(folder, "audio", name + ".mp3"), VOICES[who], **how.get(key, {}))
+            return await say(text, os.path.join(folder, "audio", name + ".mp3"), voice_of(who), **how.get(key, {}))
 
     timed = await asyncio.gather(*[one(*c) for c in clips])
     n = len(story["lines"])
@@ -130,3 +135,5 @@ if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit("Usage: python tools/voices.py 2026-12-24")
     asyncio.run(build(sys.argv[1]))
+    if os.path.exists(os.path.join(ROOT, sys.argv[1], "cartoon", "story.json")):
+        asyncio.run(build(sys.argv[1] + "/cartoon"))

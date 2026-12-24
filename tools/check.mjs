@@ -4,6 +4,7 @@
  *
  *     node tools/check.mjs 2026-12-24
  *     node tools/check.mjs 2026-12-25 --silent             pictures only, before the voices exist
+ *     node tools/check.mjs 2026-12-25 --part cartoon       only the cartoon; the conversation is "scene"
  *     node tools/check.mjs 2026-12-24 --at 4:6,9:2,31.5    these moments instead: line:word or seconds
  *
  * Serves the repo as GitHub Pages does, under /dailygermancontent/, and saves
@@ -31,6 +32,9 @@ if (!/^\d{4}-\d\d-\d\d$/.test(day || "")) {
 }
 
 const problems = [], notes = [];
+/* A day is a conversation in <date>/ and, from 2026-12-25 on, a cartoon in <date>/cartoon/. */
+const PARTS = [{ name: "", dir: day + "/", root: "#scene" }, { name: "cartoon-", dir: day + "/cartoon/", root: "#cartoon" }]
+  .filter((p) => existsSync(join(ROOT, p.dir, "story.json")) && (!args.includes("--part") || p.root === "#" + args[args.indexOf("--part") + 1]));
 const story = JSON.parse(readFileSync(join(ROOT, day, "story.json"), "utf8"));
 
 /* ---- timings and clips for --silent ---- */
@@ -122,7 +126,7 @@ async function open(path, options) {
   return page;
 }
 const ready = (page) => page.waitForSelector(".live svg", { timeout: 15000 }).then(() => true, () => { problems.push("the scene never appeared"); return false; });
-const seek = (page, t) => page.$eval('.live [data-r="seek"]', (e, v) => { e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); }, t);
+const seek = (page, part, t) => page.$eval(part.root + ' [data-r="seek"]', (e, v) => { e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); }, t);
 async function wide(page, name) {
   const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (over > 0) problems.push(name + ": " + over + " px wider than the screen");
@@ -130,11 +134,14 @@ async function wide(page, name) {
 
 /* ---- pictures ---- */
 
-const page = await open(day + "/", { viewport: { width: 1312, height: 1000 } });
-if (await ready(page)) {
-  const segments = await page.evaluate(async (d) => {
+async function check(part) {
+  const page = await open(day + "/", { viewport: { width: 1312, height: 1000 } });
+  await ready(page);
+  if (!(await page.waitForSelector(part.root + " .live svg", { timeout: 15000 }).catch(() => null))) return problems.push(part.root + " never appeared");
+  const segments = await page.evaluate(async (dir) => {
+    const from = (f) => new URL(dir + f, document.baseURI).href;
     const [{ buildTimeline }, scene, timings, story] = await Promise.all([
-      import("../engine/timeline.js"), import("./scene.js"), import("./timings.js"), fetch("story.json").then((r) => r.json())]);
+      import(new URL("../engine/timeline.js", document.baseURI).href), import(from("scene.js")), import(from("timings.js")), fetch(from("story.json")).then((r) => r.json())]);
     const bad = [];
     story.lines.forEach((l, i) => {
       const w = timings.LINES[i] || [];
@@ -143,9 +150,18 @@ if (await ready(page)) {
     });
     if (timings.LINES.length !== story.lines.length) bad.push(timings.LINES.length + " timed lines for " + story.lines.length);
     const T = buildTimeline(story, timings, scene);
+    if (scene.sounds) {
+      const { BEDS, CUES, cue } = await import(new URL("../engine/sounds.js", document.baseURI).href), s = scene.sounds(T);
+      s.beds.forEach(([k, a, b, v]) => { if (!BEDS[k] || !(b > a) || !(v > 0 && v < 1)) bad.push("sound bed " + [k, a, b, v]); });
+      s.cues.forEach(([k, a, v]) => { if (!CUES[k] || !(a >= 0 && a <= T.duration) || !(v > 0 && v <= 1)) bad.push("sound " + [k, a, v]); });
+      new Set([...s.beds, ...s.cues].map((x) => x[0])).forEach((k) => {
+        const x = BEDS[k] ? BEDS[k](44100) : cue(k, 44100), peak = x.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+        if (!(peak > .1 && peak < 1) || x.some(Number.isNaN)) bad.push("sound " + k + " is broken, peak " + peak);
+      });
+    }
     return { bad, duration: T.duration, list: T.segments.map((s) => ({ n: s.n, src: s.src, start: s.start, end: s.end, words: s.words })) };
-  }, day);
-  problems.push(...segments.bad);
+  }, part.name ? "cartoon/" : "");
+  problems.push(...segments.bad.map((b) => part.name + b));
   const twice = await page.evaluate(() => {
     const ids = [...document.querySelectorAll("[id]")].map((e) => e.id);
     return ids.filter((id, i) => ids.indexOf(id) !== i);
@@ -158,8 +174,8 @@ if (await ready(page)) {
 
   /* Arms, ten times a second: no elbow folded into a sharp V, and no two idle
      hands of one person left lying on each other. */
-  problems.push(...await page.evaluate((T) => {
-    const seek = document.querySelector('.live [data-r="seek"]'), worst = new Map(), since = {};
+  if (!part.name) problems.push(...await page.evaluate((T) => {
+    const seek = document.querySelector('#scene [data-r="seek"]'), worst = new Map(), since = {};
     const where = (t) => { const s = T.list.filter((x) => x.start <= t).pop(); return s ? "line " + s.n + " at " + t.toFixed(1) + " s" : t.toFixed(1) + " s"; };
     const note = (key, bad, t, text) => { const old = worst.get(key); if (!old || bad > old[0]) worst.set(key, [bad, text + ", " + where(t)]); };
     for (let t = 0; t < T.duration; t += .1) {
@@ -193,44 +209,50 @@ if (await ready(page)) {
     : segments.list.map((s) => [s.n ? "line-" + String(s.n).padStart(2, "0") : "extra-" + s.src.replace(/\W+/g, "-"), s.start + (s.end - s.start) * .6]);
   if (!moments) shots.unshift(["start", 0]), shots.push(["end", segments.duration - .5]);
   for (const [name, t] of shots) {
-    await seek(page, t);
-    await page.locator(".live-stage").screenshot({ path: join(out, name + ".png") });
+    await seek(page, part, t);
+    await page.locator(part.root + " .live-stage").screenshot({ path: join(out, part.name + name + ".png") });
   }
   await page.context().close();
+  if (moments) return;
 
-  if (!moments) {
-    const front = await open("", { viewport: { width: 1000, height: 700 } });
-    if (!(await front.$('a[href="' + day + '/"]'))) problems.push("the front page has no link to " + day);
-    await wide(front, "front page");
-    await front.screenshot({ path: join(out, "front.png"), fullPage: true });
-    await front.context().close();
+  /* ---- the performance ---- */
+  const play = await open(day + "/", { viewport: { width: 1000, height: 900 } });
+  await ready(play);
+  await play.waitForSelector(part.root + " .live-big", { timeout: 15000 });
+  await play.waitForTimeout(500);
+  await play.click(part.root + " .live-big");
+  const limit = segments.duration * 1.5 + 20;
+  const ended = await play.waitForSelector(part.root + " .live-words", { timeout: limit * 1000 }).then(() => true, () => false);
+  if (!ended) problems.push(part.name + "did not reach the end within " + limit.toFixed(0) + " s, stopped at " + await play.textContent(part.root + ' [data-r="time"]'));
+  const heard = await play.evaluate(() => window.__heard);
+  segments.list.forEach((s) => {
+    const src = part.dir + s.src, h = heard[origin + BASE + src], last = s.end - s.start;
+    if (!h) problems.push(src + " was never played");
+    else if (h.from > .3 || h.to < last - .3) problems.push(src + " played only " + h.from.toFixed(1) + "-" + h.to.toFixed(1) + " of " + last.toFixed(1) + " s");
+  });
+  console.log("%s: %s clips, %s s", part.dir, segments.list.length, segments.duration.toFixed(1));
+  await play.context().close();
 
-    const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
-    const small = await open(day + "/", phone);
-    await ready(small);
-    await seek(small, segments.list[3].start + 1.5);
-    await wide(small, "phone");
-    await small.screenshot({ path: join(out, "phone.png"), fullPage: true });
-    await small.context().close();
-
-    /* ---- the performance ---- */
-    const play = await open(day + "/", { viewport: { width: 1000, height: 900 } });
-    await ready(play);
-    await play.waitForTimeout(500);
-    await play.click(".live-big");
-    const limit = segments.duration * 1.5 + 20;
-    const ended = await play.waitForSelector(".live-words", { timeout: limit * 1000 }).then(() => true, () => false);
-    if (!ended) problems.push("did not reach the end within " + limit.toFixed(0) + " s, stopped at " + await play.textContent('[data-r="time"]'));
-    const heard = await play.evaluate(() => window.__heard);
-    segments.list.forEach((s) => {
-      const h = heard[origin + BASE + day + "/" + s.src], last = s.end - s.start;
-      if (!h) problems.push(s.src + " was never played");
-      else if (h.from > .3 || h.to < last - .3) problems.push(s.src + " played only " + h.from.toFixed(1) + "-" + h.to.toFixed(1) + " of " + last.toFixed(1) + " s");
-    });
-    console.log("%s: %s clips, %s s", day, segments.list.length, segments.duration.toFixed(1));
-    await play.context().close();
-  }
 }
+
+async function pages() {
+  const front = await open("", { viewport: { width: 1000, height: 700 } });
+  if (!(await front.$('a[href="' + day + '/"]'))) problems.push("the front page has no link to " + day);
+  await wide(front, "front page");
+  await front.screenshot({ path: join(out, "front.png"), fullPage: true });
+  await front.context().close();
+
+  const small = await open(day + "/", { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await ready(small);
+  await small.waitForTimeout(500);
+  for (const part of PARTS) { await seek(small, part, 14); }
+  await wide(small, "phone");
+  await small.screenshot({ path: join(out, "phone.png"), fullPage: true });
+  await small.context().close();
+}
+
+// side by side, so that two scenes take no longer than one
+await Promise.all([...PARTS.map(check), ...(moments ? [] : [pages()])]);
 await browser.close();
 server.close();
 

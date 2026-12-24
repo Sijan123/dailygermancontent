@@ -27,6 +27,11 @@ its page has been played from start to end in a browser and looks right.
 - The picture is 1280x720. Figures have their origin at the base of the neck and
   face right; `dir: -1` faces left. Seated neck height is about y 345, standing 215.
   Hands are measured from the neck, with +x towards the partner.
+- Hands and elbows are the first thing people notice. Give two hands air between them:
+  resting about [66, 226] and [140, 200], talking about [56, 104] and [210, 90]. Never
+  bring both to the same spot. An object is held at the fingertips; a hand inside
+  something gets the grip "none". The checker measures elbows and hands, but look at
+  both close up in every line as well: four separate fingers, thumb from the wrist.
 - Cue every movement off a word, `at(line, word)`, never off a number of seconds.
   Lines count from 1 and words from 0.
 - They look at whoever speaks or at the thing being handled. The listener reacts.
@@ -51,9 +56,11 @@ Look at screenshots of at least one moment in every line, plus the front page an
 they hold, arms folded strangely, things floating, cropped signs. Then play it through:
 no console errors, every clip heard, every word timed, it reaches the end.
 
-Voices must be German ones (`de-DE-…`, not multilingual). The clips of 2026-12-24 were
-made with the old voices, which spell out "Ach so!": make them again once the speech
-service works, run the check, and remove this sentence.
+Voices must be German ones (`de-DE-…`, not multilingual). They spell
+nothing out; the multilingual ones read "Ach so!" as single letters.
+
+Run `python tools/pages.py` last, after any change to any file, engine included: it puts
+a version code on every address, so that browsers do not show an old copy.
 
 If the voices cannot be made or a check fails, do not publish that day. A missing
 day is better than a broken one. Never publish a page without sound.

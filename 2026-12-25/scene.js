@@ -100,7 +100,7 @@ export function stage(svg, T, api) {
   const at = T.at, end = T.end, f = (x) => x.toFixed(2);
 
   /* Hands, measured from the neck; +x is towards the other person. */
-  const REST = [118, 214], RESTF = [140, 208];
+  const REST = [66, 226], RESTF = [140, 200];
   const got = at(1, 7) + .15;                       // she has hold of the parcel
   const untie = end(3) + .35, unwrap = untie + .75, lift = unwrap + .75;
   const down = at(6, 3), buzz = end(10) + .35;      // socks put down; the phone hums
@@ -119,8 +119,8 @@ export function stage(svg, T, api) {
     frown: track(0, [[at(4, 3), .4, .3], [at(5), -.5, .15], [at(5, 2), .2, .3], [at(7), .3, .2], [at(7, 3), -.9, .3], [at(9), -.6, .4], [at(9, 9), -.2, .3], [at(11), -.8, .3], [at(13), 0, .4]]),
     smile: track(.6, [[at(2), .7, .4], [at(3), .9, .3], [at(4), .5, .3], [at(4, 3), -.1, .3], [at(5), -.4, .13], [at(6, 6), .4, .4], [at(7), .5, .2], [at(7, 3), -.3, .3], [at(9), -.1, .4], [at(9, 10), .4, .4], [buzz + .1, 0, .3], [at(11, 2), -.1, .3], [at(12, 6), .4, .4], [at(13, 2), .6, .3], [at(13, 12), .9, .3], [at(14), .7, .5], [wear + .2, 1.1, .3], [at(15, 11), 1.1, .3]]),
     eyes: track(.9, [[at(5), 1.35, .13], [at(5, 3), 1, .4], [at(6, 6), .85, .4], [at(11), 1, .3], [at(13, 12), 1.25, .2], [at(14), .9, .5], [wear + .3, .75, .3], [at(15), .9, .3], [end(15) + .3, .7, .4]]),
-    handN: track([82, 190], [[at(1, 4), [150, 208], .5], [got + .1, [120, 190], .4], [end(1) + .5, REST, .8], [at(3), [70, 90], .3], [at(3, 5), [165, 130], .3], [untie, REST, .5], [at(5), [120, 90], .2], [at(5, 3), [190, 120], .3], [at(5, 7), [30, 128], .3], [at(6), REST, .5], [at(7), [150, 60], .2], [at(7, 2), [44, 118], .3], [at(7, 6), REST, .4], [at(9, 10), [96, 40], .4], [at(9, 12), [118, -6], .3], [at(10), REST, .5], [buzz + .4, [156, 226], .4], [buzz + .85, [118, 142], .45], [at(12, 0), [216, 96], .5], [at(13) - .1, [118, 142], .5], [at(14), [150, 224], .6], [at(14, 3), REST, .5], [at(15), [150, 120], .4], [at(15, 2), REST, .5], [at(15, 11), [34, 124], .3], [end(15) + .7, REST, .7]]),
-    handF: track([186, 176], [[at(1, 4), [240, 186], .5], [got + .1, [180, 180], .4], [end(1) + .5, RESTF, .8], [at(5), [180, 80], .2], [at(5, 3), RESTF, .5], [at(7), [200, 60], .2], [at(7, 2), RESTF, .4], [at(9, 10), [170, 60], .4], [at(9, 12), [178, 10], .3], [at(10), RESTF, .5], [at(13, 12), [190, 110], .3], [at(14), RESTF, .5], [at(15, 4), [200, 130], .4], [at(15, 10), RESTF, .5]])
+    handN: track([82, 190], [[at(1, 4), [150, 208], .5], [got + .1, [120, 190], .4], [end(1) + .5, REST, .8], [at(3), [70, 90], .3], [at(3, 5), [165, 130], .3], [untie, REST, .5], [at(5), [52, 112], .2], [at(5, 3), [176, 126], .3], [at(5, 7), [30, 128], .3], [at(6), REST, .5], [at(7), [56, 104], .2], [at(7, 2), [40, 128], .3], [at(7, 6), REST, .4], [at(9, 10), [46, 104], .4], [at(9, 12), [54, 82], .3], [at(10), REST, .5], [buzz + .4, [156, 226], .4], [buzz + .85, [118, 142], .45], [at(12, 0), [216, 96], .5], [at(13) - .1, [118, 142], .5], [at(14), [88, 228], .6], [at(14, 3), REST, .5], [at(15), [150, 120], .4], [at(15, 2), REST, .5], [at(15, 11), [34, 124], .3], [end(15) + .7, REST, .7]]),
+    handF: track([186, 176], [[at(1, 4), [240, 186], .5], [got + .1, [180, 180], .4], [end(1) + .5, RESTF, .8], [at(5), [208, 92], .2], [at(5, 3), RESTF, .5], [at(7), [212, 84], .2], [at(7, 2), RESTF, .4], [at(9, 10), [204, 84], .4], [at(9, 12), [208, 60], .3], [at(10), RESTF, .5], [at(13, 12), [190, 110], .3], [at(14), RESTF, .5], [at(15, 4), [200, 130], .4], [at(15, 10), RESTF, .5]])
   };
 
   const her = {
@@ -134,8 +134,8 @@ export function stage(svg, T, api) {
     frown: track(0, [[lift + .2, .5, .3], [at(4, 3), -.2, .3], [at(4, 7), .4, .3], [at(5), -.3, .2], [at(8), -.4, .3], [at(10), 0, .2], [at(10, 5), -.5, .3], [at(12), 0, .3]]),
     smile: track(.6, [[at(1, 4), .9, .4], [at(2, 8), .7, .3], [at(3), .9, .3], [lift + .2, .1, .3], [at(4), -.1, .3], [at(5), 0, .2], [at(6), .6, .3], [at(6, 6), .9, .4], [at(7, 4), .4, .4], [at(8), .1, .3], [at(9, 10), .8, .4], [at(10), .1, .2], [at(11), -.1, .4], [at(12, 2), .5, .3], [at(12, 6), .9, .3], [at(13, 12), 1.2, .3], [at(14), .8, .5], [wear, 1.1, .2]]),
     eyes: track(.9, [[at(2), 1.05, .2], [untie, .85, .3], [at(4, 3), 1.15, .2], [at(4, 8), .9, .3], [at(5), 1.2, .15], [at(6, 6), .8, .4], [at(8), .95, .3], [at(10), 1.3, .15], [at(10, 5), .95, .4], [at(12, 2), 1.35, .15], [at(12, 7), 1, .4], [at(13, 12), .6, .3], [at(14), .9, .4], [at(14, 17), .65, .3], [at(15), .85, .3], [end(15) + .4, .7, .4]]),
-    handN: track(REST, [[at(1, 5), [178, 104], .5], [got + .1, [70, 176], .6], [at(2), [82, 168], .3], [at(2, 4), [70, 180], .3], [untie, [110, 130], .3], [untie + .3, [60, 104], .3], [unwrap, [120, 160], .25], [unwrap + .25, [40, 176], .4], [lift, [100, 150], .3], [lift + .35, [100, 44], .5], [at(5), [100, 62], .4], [down, [160, 180], .5], [down + .5, [150, 60], .4], [at(6, 10), [120, 160], .4], [at(7), REST, .5], [at(8), [130, 120], .4], [end(8), REST, .5], [at(10), [150, 110], .2], [at(10, 1), [180, 130], .3], [at(10, 5), REST, .5], [at(12), [190, 120], .4], [at(12, 2), [130, 60], .3], [at(12, 7), REST, .5], [at(13, 12), [20, 90], .35], [at(14), REST, .5], [take - .3, [170, 214], .4], [take + .15, [100, 44], .5], [wear, [104, 10], .01], [at(14, 16), [92, -4], .3], [at(14, 18), [112, 14], .3], [end(14) + .2, [110, 60], .5], [at(15, 11), [112, -4], .4]]),
-    handF: track(RESTF, [[at(1, 4), [230, 106], .5], [got + .1, [168, 172], .6], [at(2), [172, 164], .3], [at(2, 4), [166, 176], .3], [untie, [150, 128], .3], [untie + .3, [205, 108], .3], [unwrap, [150, 160], .25], [unwrap + .25, [200, 172], .4], [lift, [160, 150], .3], [lift + .35, [190, 40], .5], [at(5), [188, 58], .4], [down, [200, 178], .5], [down + .5, RESTF, .5], [at(12), [220, 110], .4], [at(12, 2), RESTF, .5], [take - .3, [200, 206], .4], [take + .15, [190, 40], .5], [wear, [196, 10], .01], [at(14, 16), [186, -2], .3], [at(14, 18), [198, 16], .3], [end(14) + .2, [176, 74], .5]])
+    handN: track(REST, [[at(1, 5), [178, 104], .5], [got + .1, [70, 176], .6], [at(2), [82, 168], .3], [at(2, 4), [70, 180], .3], [untie, [110, 130], .3], [untie + .3, [60, 104], .3], [unwrap, [120, 160], .25], [unwrap + .25, [40, 176], .4], [lift, [100, 150], .3], [lift + .35, [66, 78], .5], [at(5), [66, 92], .4], [down, [160, 180], .5], [down + .5, [150, 60], .4], [at(6, 10), [84, 142], .4], [at(7), REST, .5], [at(8), [130, 120], .4], [end(8), REST, .5], [at(10), [150, 110], .2], [at(10, 1), [180, 130], .3], [at(10, 5), REST, .5], [at(12), [104, 150], .4], [at(12, 2), [130, 60], .3], [at(12, 7), REST, .5], [at(13, 12), [20, 90], .35], [at(14), REST, .5], [take - .3, [170, 214], .4], [take + .15, [66, 78], .5], [wear, [70, 60], .01], [at(14, 16), [60, 46], .3], [at(14, 18), [74, 62], .3], [end(14) + .2, [70, 100], .5], [at(15, 11), [72, 34], .4]]),
+    handF: track(RESTF, [[at(1, 4), [230, 106], .5], [got + .1, [168, 172], .6], [at(2), [172, 164], .3], [at(2, 4), [166, 176], .3], [untie, [150, 128], .3], [untie + .3, [205, 108], .3], [unwrap, [150, 160], .25], [unwrap + .25, [200, 172], .4], [lift, [160, 150], .3], [lift + .35, [212, 52], .5], [at(5), [210, 66], .4], [down, [200, 178], .5], [down + .5, RESTF, .5], [at(12), [220, 110], .4], [at(12, 2), RESTF, .5], [take - .3, [200, 206], .4], [take + .15, [212, 52], .5], [wear, [212, 34], .01], [at(14, 16), [204, 20], .3], [at(14, 18), [214, 38], .3], [end(14) + .2, [206, 96], .5]])
   };
 
   const camera = track([640, 350, 1.04], [
@@ -165,6 +165,8 @@ export function stage(svg, T, api) {
   const alive = room.alive(n, api.calm);
   const show = (key, on) => { n[key].style.display = on ? "" : "none"; };
   const move = (key, x, y, extra) => n[key].setAttribute("transform", "translate(" + f(x) + "," + f(y) + ")" + (extra || ""));
+  // from the fingertips, not from the wrist
+  const hang = (key, [hx, hy, deg]) => move(key, hx - Math.cos(deg * Math.PI / 180) * 30, hy + Math.sin(deg * Math.PI / 180) * 30 + 10);
   const between = (t, a, b) => t >= a && t < b;
 
   return function render(t) {
@@ -180,10 +182,10 @@ export function stage(svg, T, api) {
     const sockHeld = between(t, lift, down + .45) || between(t, take + .1, wear), worn = t >= wear;
     if (!api.calm && t > at(15, 11)) b.handN[1] += Math.sin((t - at(15, 11)) * 9) * 9 * Math.max(0, 1 - (t - at(15, 11)) / 3);
     const phoneHeld = between(t, buzz + .8, at(14) + .5);
-    a.gripN = t < got + .15 || phoneHeld ? "hold" : between(t, at(3, 5), untie) || between(t, at(5, 3), at(5, 7)) ? "point" : "open";
+    a.gripN = t < got + .4 || phoneHeld ? "hold" : between(t, at(3, 5), untie) || between(t, at(5, 3), at(5, 7)) ? "point" : "open";
     a.gripF = t < got + .15 ? "hold" : "open";
-    b.gripN = between(t, got, untie + .5) || sockHeld ? "hold" : between(t, at(10), at(10, 5)) ? "point" : "open";
-    b.gripF = between(t, got, untie + .5) || sockHeld ? "hold" : "open";
+    b.gripN = worn ? "none" : between(t, got, untie + .5) || sockHeld ? "hold" : between(t, at(10), at(10, 5)) ? "point" : "open";
+    b.gripF = worn ? "none" : between(t, got, untie + .5) || sockHeld ? "hold" : "open";
     const ha = poseHim(a), hb = poseHer(b);
     const mid = (h) => [(h.N[0] + h.F[0]) / 2, (h.N[1] + h.F[1]) / 2];
 
@@ -195,8 +197,8 @@ export function stage(svg, T, api) {
     move("parcel", px, py - 14);
     show("opened", between(t, unwrap, lift + .15)); move("opened", 782, 510);
     const [qx, qy] = paper(t); show("paper", t >= lift + .15); move("paper", qx, qy);
-    show("sockN", sockHeld); move("sockN", hb.N[0], hb.N[1] - 8);
-    show("sockF", sockHeld); move("sockF", hb.F[0], hb.F[1] - 8);
+    show("sockN", sockHeld); hang("sockN", hb.N);
+    show("sockF", sockHeld); hang("sockF", hb.F);
     show("folded", between(t, down + .45, take + .1)); move("folded", 716, 588);
     [["mittenN", hb.N], ["mittenF", hb.F]].forEach(([key, h]) => { show(key, worn); move(key, h[0], h[1], " scale(-1,1) rotate(" + f(h[2]) + ")"); });
     const hum = between(t, buzz, buzz + .9) ? Math.sin(t * 70) * 2 : 0;

@@ -37,6 +37,8 @@ export function track(initial, keys) {
 /** Lay the clips end to end. `gaps[n]` is the silence before line n (one-based). */
 export function buildTimeline(conversation, timings, scene) {
   const segments = [];
+  // set by the page, so that a new recording is not played from the browser's cache
+  const fresh = conversation.version ? "?v=" + conversation.version : "";
   let t = 0;
   const add = (seg, words, gap) => {
     const start = t + gap;
@@ -53,11 +55,11 @@ export function buildTimeline(conversation, timings, scene) {
   conversation.lines.forEach((line, i) => {
     const n = i + 1;
     add({ kind: "line", n, who: line.s, de: line.de, en: line.en,
-          src: "audio/" + String(n).padStart(2, "0") + ".mp3" },
+          src: "audio/" + String(n).padStart(2, "0") + ".mp3" + fresh },
         timings.LINES[i], scene.gaps[n] == null ? 0.35 : scene.gaps[n]);
     scene.extras.filter((x) => x.after === n).forEach((x) => {
       add({ kind: "extra", who: x.who, de: x.de, en: x.en,
-            src: "audio/" + x.clip + ".mp3" },
+            src: "audio/" + x.clip + ".mp3" + fresh },
           timings.EXTRAS[x.clip], x.gap);
     });
   });

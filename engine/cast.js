@@ -51,20 +51,40 @@ function strands(lock, c) {
   return '<g fill="none" stroke-linecap="round">' + out + '</g>';
 }
 
+/** One finger as a tapering shape: base, bend and tip, thick at the base. */
+function finger(c, [ax, ay, bx, by, tx, ty, w0, w1]) {
+  const left = [], right = [], mid = [], n = (v) => v.toFixed(1);
+  for (let i = 0; i <= 8; i++) {
+    const p = i / 8, q = 1 - p, w = lerp(w0, w1, p) / 2;
+    const x = q * q * ax + 2 * q * p * bx + p * p * tx, y = q * q * ay + 2 * q * p * by + p * p * ty;
+    const dx = q * (bx - ax) + p * (tx - bx), dy = q * (by - ay) + p * (ty - by), d = Math.hypot(dx, dy) || 1;
+    left.push([x + dy / d * w, y - dx / d * w]); right.unshift([x - dy / d * w, y + dx / d * w]); mid.push([x + dy / d * w * .3, y - dx / d * w * .3]);
+  }
+  const line = (list) => list.map(([x, y]) => n(x) + "," + n(y)).join("L"), r = n(w1 / 2);
+  return '<path d="M' + line(left) + "A" + r + "," + r + " 0 0 1 " + line(right) + '" fill="' + c.skin + '" stroke="' + c.shade + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+    '<path d="M' + line(mid.slice(2, 8)) + '" fill="none" stroke="' + c.lit + '" stroke-width="' + n(w1 * .32) + '" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>';
+}
+
+/*
+ * Right-pointing hands, wrist at -10 and thumb on top. Rules that keep them
+ * looking like hands: four fingers of different lengths with air between the
+ * tips, and a thumb that leaves from the wrist, never from beside the fingers.
+ */
 function hands(c, id) {
   const skin = "url(#" + id + "Hand)";
-  // each finger is a dark line with a lighter one on it, which leaves an edge between them
-  const fingers = (list) => list.map(([d, w]) =>
-    '<path d="' + d + '" fill="none" stroke="' + c.shade + '" stroke-width="' + (w + 1.6) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<path d="' + d + '" fill="none" stroke="' + c.skin + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<path d="' + d + '" transform="translate(0,-1.6)" fill="none" stroke="' + c.lit + '" stroke-width="' + w * .35 + '" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>').join("");
-  const palm = '<path d="M-10,-11C2,-15 14,-15 24,-11C29,-6 29,8 23,13C12,16 0,14 -10,11Z" fill="' + skin + '"/>';
-  return '' +
-    '<g data-k="open">' + fingers([["M18,9L32,11L41,10", 6.2], ["M20,4L36,5L46,4", 7], ["M20,-2L38,-3L49,-3", 7.2], ["M18,-8L35,-10L45,-10", 7]]) + palm +
-      fingers([["M4,-9L16,-18L27,-19", 7.4]]) + '</g>' +
-    '<g data-k="point">' + fingers([["M18,10L28,10L24,13", 6.4], ["M20,5L31,5L26,8", 7], ["M20,-1L33,-1L27,3", 7.2], ["M18,-8L38,-9L53,-8", 7]]) + palm +
-      fingers([["M6,-6L20,-3L27,0", 7.4]]) + '</g>' +
-    '<g data-k="hold">' + palm + fingers([["M12,11L24,11L25,8", 6.6], ["M12,5L28,5L29,2", 7.2], ["M12,-1L30,-2L30,-5", 7.4], ["M10,-8L27,-9L27,-11", 7.2]]) + '</g>';
+  const PALM = "M-14,-10C-4,-12 8,-14 20,-12C27,-9 28,8 22,13C10,16 -4,13 -14,10Z";
+  const crease = (d) => '<path d="' + d + '" fill="none" stroke="' + c.shade + '" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>';
+  // the back of the hand covers the roots of the fingers, so nothing looks stuck on
+  const build = (fingers, thumb, marks, thumbUnder) => {
+    const t = finger(c, thumb);
+    return '<path d="' + PALM + '" fill="' + c.skin + '" stroke="' + c.shade + '" stroke-width="3"/>' + (thumbUnder ? t : "") + fingers.map((q) => finger(c, q)).join("") +
+      '<path d="' + PALM + '" fill="' + skin + '"/>' + (thumbUnder ? "" : t + '<ellipse cx="' + thumb[0] + '" cy="' + (thumb[1] + 2) + '" rx="8" ry="5.5" fill="' + c.skin + '"/>') + crease(marks);
+  };
+  return '<g transform="scale(1.18)">' +
+    '<g data-k="open">' + build([[15, 10, 28, 14, 39, 17, 8, 6.4], [17, 4.5, 35, 7, 49, 8, 9, 7.2], [18, -2, 38, -3, 53, -3.5, 9.2, 7.4], [16, -8, 34, -12, 48, -14.5, 9, 7]], [0, -5, 9, -19, 22, -26, 12, 8], "M20,1L25,1M19,6L24,7M20,-5L25,-6", true) + '</g>' +
+    '<g data-k="rest">' + build([[14, 9, 25, 13, 29, 21, 8.4, 6.6], [16, 4, 33, 7, 38, 18, 9.2, 7.2], [17, -2, 38, -1, 44, 12, 9.4, 7.4], [15, -8, 36, -10, 46, 2, 9.2, 7]], [2, 6, 12, 18, 21, 21, 9.5, 6.4], "M18,-5L23,-5M19,0L24,1M18,5L22,7", true) + '</g>' +
+    '<g data-k="point">' + build([[15, 9, 31, 13, 21, 17, 7.6, 6.4], [17, 4, 38, 9, 25, 13, 8.2, 6.8], [18, -1, 41, 1, 28, 7, 8.4, 7], [16, -8, 36, -10, 57, -10, 8, 5.4]], [2, -5, 16, -6, 29, 0, 9.5, 6.6], "M19,-6L24,-7") + '</g>' +
+    '<g data-k="hold">' + build([[13, 10, 31, 14, 22, 17, 7.6, 6.2], [15, 4, 37, 8, 27, 11.5, 8.2, 6.6], [16, -2, 39, 1, 30, 5, 8.4, 6.8], [14, -7, 37, -7, 30, -1.5, 8.2, 6.6]], [0, -7, 12, -19, 29, -17, 10, 6.6], "M16,-3L20,-3M16,3L20,3") + '</g></g>';
 }
 
 function eye(id, side, x) {
@@ -105,7 +125,7 @@ export function figure(name, dir) {
       '<path data-k="sleeve' + side + '" fill="none" stroke="' + (side === "F" ? c.topFar : c.top) + '" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<path data-k="light' + side + '" fill="none" stroke="' + c.topLit + '" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>' +
       '<path data-k="fold' + side + '" fill="none" stroke="' + c.topDark + '" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>' +
-      '<path data-k="cuff' + side + '" fill="none" stroke="' + c.topDark + '" stroke-width="41"/>' +
+      '<path data-k="cuff' + side + '" fill="none" stroke="' + c.topDark + '" stroke-width="44"/>' +
     '</g>';
 
   let ribs = "";
@@ -267,16 +287,25 @@ export function puppet(root, fig) {
       const a = (p.lean * Math.PI) / 180;
       const sx = sx0 * Math.cos(a) - (sy0 - 270) * Math.sin(a);
       const sy = 270 + sx0 * Math.sin(a) + (sy0 - 270) * Math.cos(a);
-      const [UPPER, FORE] = REACH[s];
+      let [UPPER, FORE] = REACH[s];
       let [hx, hy] = p["hand" + s];
       const d = Math.hypot(hx - sx, hy - sy), max = UPPER + FORE - 3;
       if (d > max) { hx = sx + ((hx - sx) * max) / d; hy = sy + ((hy - sy) * max) / d; }
+      /* A hand near the body means an arm pointing partly at us, so it is drawn
+         shorter. At full length the elbow would fold into a sharp V. */
+      const near = Math.max(.7, Math.min(1, Math.hypot(hx - sx, hy - sy) / .82 / (UPPER + FORE)));
+      UPPER *= near; FORE *= near;
       const [ex, ey] = elbow(sx, sy, hx, hy, UPPER, FORE);
       const ang = Math.atan2(hy - ey, hx - ex);
       const wx = hx - Math.cos(ang) * 10, wy = hy - Math.sin(ang) * 10;
       set("arm" + s, "transform", place());
-      const cx = lerp(ex, wx, .84), cy = lerp(ey, wy, .84);
-      const sleeve = "M" + f(sx) + "," + f(sy) + "L" + f(ex) + "," + f(ey) + "L" + f(cx) + "," + f(cy);
+      // along the forearm, so many units back from the wrist
+      const back = (d) => [wx - Math.cos(ang) * d, wy - Math.sin(ang) * d];
+      const [cx, cy] = back(29), [c0x, c0y] = back(20), [c1x, c1y] = back(3);
+      // cloth goes round an elbow in a curve
+      const soft = 30 / UPPER, soft2 = 30 / FORE;
+      const sleeve = "M" + f(sx) + "," + f(sy) + "L" + f(lerp(ex, sx, soft)) + "," + f(lerp(ey, sy, soft)) + "Q" + f(ex) + "," + f(ey) + " " +
+        f(lerp(ex, wx, soft2)) + "," + f(lerp(ey, wy, soft2)) + "L" + f(cx) + "," + f(cy);
       set("edge" + s, "d", sleeve);
       set("sleeve" + s, "d", sleeve);
       set("sleeve" + s, "transform", "translate(2,-2.5)");
@@ -288,11 +317,13 @@ export function puppet(root, fig) {
         const px = o < 0 ? lerp(ex, sx, -o) : lerp(ex, wx, o), py = o < 0 ? lerp(ey, sy, -o) : lerp(ey, wy, o);
         return "M" + f(px + ux * 17) + "," + f(py + uy * 17) + "Q" + f(px + ux * 6 + 3) + "," + f(py + uy * 6) + " " + f(px - ux * 3) + "," + f(py - uy * 3);
       }).join(""));
-      set("cuff" + s, "d", "M" + f(lerp(ex, wx, .86)) + "," + f(lerp(ey, wy, .86)) + "L" + f(lerp(ex, wx, .97)) + "," + f(lerp(ey, wy, .97)));
-      const grip = p["grip" + s] || "open";
-      const flat = grip === "open" ? .55 : 1;      // an open hand lies flatter than the arm
+      set("cuff" + s, "d", "M" + f(c0x) + "," + f(c0y) + "L" + f(c1x) + "," + f(c1y));
+      let grip = p["grip" + s] || "open";
+      if (grip === "open" && hy > 188) grip = "rest";     // an idle hand on the lap curls
+      const flat = grip === "open" ? .55 : grip === "rest" ? .35 : 1;      // and lies flatter than the arm
       set("hand" + s, "transform", "translate(" + f(hx) + "," + f(hy) + ") rotate(" + f((ang * 180 / Math.PI) * flat) + ")");
-      ["open", "point", "hold"].forEach((g) => { k[g + s].style.display = g === grip ? "" : "none"; });
+      // "none" is for a hand inside something
+      ["open", "rest", "point", "hold"].forEach((g) => { k[g + s].style.display = g === grip ? "" : "none"; });
       out[s] = [p.x + fig.dir * hx, p.y + hy, ang * 180 / Math.PI];
     });
     return out;

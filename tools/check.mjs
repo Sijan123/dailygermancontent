@@ -110,7 +110,7 @@ async function open(path, options) {
       const audio = new Real(...a);
       const note = () => {
         if (audio.muted || !audio.volume) return;
-        const src = names.get(audio.src) || audio.src, h = heard[src] || (heard[src] = { from: Infinity, to: 0 });
+        const src = (names.get(audio.src) || audio.src).split("?")[0], h = heard[src] || (heard[src] = { from: Infinity, to: 0 });
         h.from = Math.min(h.from, audio.currentTime); h.to = Math.max(h.to, audio.currentTime);
       };
       ["playing", "timeupdate", "pause", "ended"].forEach((e) => audio.addEventListener(e, note));
@@ -150,7 +150,38 @@ if (await ready(page)) {
     const ids = [...document.querySelectorAll("[id]")].map((e) => e.id);
     return ids.filter((id, i) => ids.indexOf(id) !== i);
   });
+  // the bare story.json is this script's own request
+  const stale = await page.evaluate(() => performance.getEntriesByType("resource").map((r) => r.name)
+    .filter((u) => u.startsWith(location.origin) && /\.(js|css|json|mp3)$/.test(u) && !u.endsWith("/story.json")));
+  if (stale.length) problems.push("no version code, run tools/pages.py: " + stale.join(", "));
   if (twice.length) problems.push("ids used twice: " + twice.join(", "));
+
+  /* Arms, ten times a second: no elbow folded into a sharp V, and no two idle
+     hands of one person left lying on each other. */
+  problems.push(...await page.evaluate((T) => {
+    const seek = document.querySelector('.live [data-r="seek"]'), worst = new Map(), since = {};
+    const where = (t) => { const s = T.list.filter((x) => x.start <= t).pop(); return s ? "line " + s.n + " at " + t.toFixed(1) + " s" : t.toFixed(1) + " s"; };
+    const note = (key, bad, t, text) => { const old = worst.get(key); if (!old || bad > old[0]) worst.set(key, [bad, text + ", " + where(t)]); };
+    for (let t = 0; t < T.duration; t += .1) {
+      seek.value = t; seek.dispatchEvent(new Event("input", { bubbles: true }));
+      for (const who of ["Jonas", "Lena"]) {
+        const part = (k) => document.querySelector('[data-f="' + who + '"] [data-k="' + k + '"]');
+        const line = T.list.filter((x) => x.start <= t).pop()?.n, at = [], busy = [];
+        for (const s of ["N", "F"]) {
+          const q = part("sleeve" + s).getAttribute("d").match(/-?[\d.]+/g).map(Number);
+          const [sx, sy, , , ex, ey] = q, [wx, wy] = q.slice(-2);
+          const a = Math.abs(Math.atan2(sy - ey, sx - ex) - Math.atan2(wy - ey, wx - ex)) * 180 / Math.PI, bend = Math.min(a, 360 - a);
+          if (bend < 62) note(who + s + line, 90 - bend, t, who + "'s elbow is folded to " + bend.toFixed(0) + " degrees");
+          at.push(part("hand" + s).getAttribute("transform").match(/-?[\d.]+/g).map(Number));
+          busy.push(["open", "rest", "point"].every((g) => part("hand" + s).querySelector('[data-k="' + g + '"]').style.display === "none"));
+        }
+        const gap = Math.hypot(at[0][0] - at[1][0], at[0][1] - at[1][1]);
+        since[who] = gap < 45 && !busy[0] && !busy[1] ? (since[who] || 0) + 1 : 0;      // passing each other is fine
+        if (since[who] > 5) note(who + line, 45 - gap, t, who + "'s hands lie on each other");
+      }
+    }
+    return [...worst.values()].map((x) => x[1]);
+  }, segments));
 
   // the picture at its own size, so that small faults show
   await page.addStyleTag({ content: "main{max-width:1312px!important}.live-stage{width:1280px}.live-big{display:none!important}" });

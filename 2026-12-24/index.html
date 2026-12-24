@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Im falschen Zug · Deutsch jeden Tag</title>
+<meta name="description" content="On the wrong train">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d8a'/%3E%3Cpath d='M12 9v14l12-7z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../engine/style.css">
+</head>
+<body>
+<main>
+<div class="top"><a href="../">← Alle Geschichten</a><button type="button" id="en" aria-pressed="true">Englisch an</button></div>
+<p class="date">Donnerstag, 24. Dezember 2026 · A2</p>
+<h1>Im falschen Zug</h1>
+<p class="sub gloss" lang="en">On the wrong train</p>
+<div id="scene"><noscript>Die Szene braucht JavaScript. Der Text steht unten.</noscript></div>
+<h2>Zum Nachlesen</h2>
+<ol class="text">
+<li data-who="Jonas"><b>Jonas</b><p>Entschuldigung, ich glaube, Sie sitzen auf meinem Platz.</p><span class="gloss" lang="en">Excuse me, I think you&#x27;re sitting in my seat.</span></li>
+<li data-who="Lena"><b>Lena</b><p>Oh, wirklich? Moment, ich schaue mal nach. Nein, hier steht: Platz zweiundvierzig.</p><span class="gloss" lang="en">Oh, really? One moment, let me check. No, it says here: seat forty-two.</span></li>
+<li data-who="Jonas"><b>Jonas</b><p>Komisch. Ich habe auch Platz zweiundvierzig.</p><span class="gloss" lang="en">That&#x27;s odd. I&#x27;ve got seat forty-two as well.</span></li>
+<li data-who="Lena"><b>Lena</b><p>Darf ich mal sehen? Ach so! Sie haben Wagen neun. Das hier ist Wagen sieben.</p><span class="gloss" lang="en">Can I have a look? Oh, I see! You&#x27;re in coach nine. This is coach seven.</span></li>
+<li data-who="Jonas"><b>Jonas</b><p>Oh nein, wie peinlich! Tut mir leid.</p><span class="gloss" lang="en">Oh no, how embarrassing! I&#x27;m sorry.</span></li>
+<li data-who="Lena"><b>Lena</b><p>Kein Problem. Der Platz hier ist noch frei. Setzen Sie sich doch!</p><span class="gloss" lang="en">No problem. This seat here is still free. Do sit down!</span></li>
+<li data-who="Jonas"><b>Jonas</b><p>Danke, das ist nett. Mein Koffer ist so schwer.</p><span class="gloss" lang="en">Thanks, that&#x27;s kind of you. My suitcase is so heavy.</span></li>
+<li data-who="Lena"><b>Lena</b><p>Wohin fahren Sie denn?</p><span class="gloss" lang="en">So where are you going?</span></li>
+<li data-who="Jonas"><b>Jonas</b><p>Nach Hamburg. Meine Schwester heiratet morgen.</p><span class="gloss" lang="en">To Hamburg. My sister&#x27;s getting married tomorrow.</span></li>
+<li data-who="Lena"><b>Lena</b><p>Nach Hamburg? Ähm, dieser Zug fährt nach München.</p><span class="gloss" lang="en">To Hamburg? Um, this train is going to Munich.</span></li>
+<li data-who="Jonas"><b>Jonas</b><p>Was? Nach München? Das ist nicht Ihr Ernst!</p><span class="gloss" lang="en">What? To Munich? You can&#x27;t be serious!</span></li>
+<li data-who="Lena"><b>Lena</b><p>Doch, leider. Haben Sie die Anzeige nicht gesehen?</p><span class="gloss" lang="en">I am, I&#x27;m afraid. Didn&#x27;t you see the display?</span></li>
+<li data-who="Jonas"><b>Jonas</b><p>Nein, ich habe die ganze Zeit telefoniert. Was mache ich denn jetzt?</p><span class="gloss" lang="en">No, I was on the phone the whole time. What do I do now?</span></li>
+<li data-who="Lena"><b>Lena</b><p>Hören Sie? Steigen Sie in Nürnberg aus. Von dort fährt ein Zug direkt nach Hamburg. Möchten Sie ein Stück Schokolade?</p><span class="gloss" lang="en">Did you hear that? Get off in Nuremberg. There&#x27;s a train from there straight to Hamburg. Would you like a piece of chocolate?</span></li>
+<li data-who="Jonas"><b>Jonas</b><p>Ja, gern! Die brauche ich jetzt wirklich.</p><span class="gloss" lang="en">Yes, please! I really need it now.</span></li>
+</ol>
+<footer>Lena und Jonas sind erfunden. Die Stimmen sind computergeneriert.</footer>
+</main>
+<script type="module">
+import { mountLive } from "../engine/player.js";
+import * as scene from "./scene.js";
+import * as timings from "./timings.js";
+const story = await (await fetch("story.json")).json();
+mountLive(document.getElementById("scene"), story, scene, timings);
+const en = document.getElementById("en");
+en.addEventListener("click", () => {
+  const off = document.body.dataset.en !== "off";
+  document.body.dataset.en = off ? "off" : "on";
+  en.textContent = off ? "Englisch aus" : "Englisch an";
+  en.setAttribute("aria-pressed", String(!off));
+});
+</script>
+</body>
+</html>

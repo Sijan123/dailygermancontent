@@ -1,0 +1,102 @@
+{
+ "date": "2026-12-24",
+ "title": "Im falschen Zug",
+ "titleEn": "On the wrong train",
+ "level": "A2",
+ "topic": "Unterwegs",
+ "lines": [
+  {
+   "s": "Jonas",
+   "de": "Entschuldigung, ich glaube, Sie sitzen auf meinem Platz.",
+   "en": "Excuse me, I think you're sitting in my seat."
+  },
+  {
+   "s": "Lena",
+   "de": "Oh, wirklich? Moment, ich schaue mal nach. Nein, hier steht: Platz zweiundvierzig.",
+   "en": "Oh, really? One moment, let me check. No, it says here: seat forty-two."
+  },
+  {
+   "s": "Jonas",
+   "de": "Komisch. Ich habe auch Platz zweiundvierzig.",
+   "en": "That's odd. I've got seat forty-two as well."
+  },
+  {
+   "s": "Lena",
+   "de": "Darf ich mal sehen? Ach so! Sie haben Wagen neun. Das hier ist Wagen sieben.",
+   "en": "Can I have a look? Oh, I see! You're in coach nine. This is coach seven."
+  },
+  {
+   "s": "Jonas",
+   "de": "Oh nein, wie peinlich! Tut mir leid.",
+   "en": "Oh no, how embarrassing! I'm sorry."
+  },
+  {
+   "s": "Lena",
+   "de": "Kein Problem. Der Platz hier ist noch frei. Setzen Sie sich doch!",
+   "en": "No problem. This seat here is still free. Do sit down!"
+  },
+  {
+   "s": "Jonas",
+   "de": "Danke, das ist nett. Mein Koffer ist so schwer.",
+   "en": "Thanks, that's kind of you. My suitcase is so heavy."
+  },
+  {
+   "s": "Lena",
+   "de": "Wohin fahren Sie denn?",
+   "en": "So where are you going?"
+  },
+  {
+   "s": "Jonas",
+   "de": "Nach Hamburg. Meine Schwester heiratet morgen.",
+   "en": "To Hamburg. My sister's getting married tomorrow."
+  },
+  {
+   "s": "Lena",
+   "de": "Nach Hamburg? Ähm, dieser Zug fährt nach München.",
+   "en": "To Hamburg? Um, this train is going to Munich."
+  },
+  {
+   "s": "Jonas",
+   "de": "Was? Nach München? Das ist nicht Ihr Ernst!",
+   "en": "What? To Munich? You can't be serious!"
+  },
+  {
+   "s": "Lena",
+   "de": "Doch, leider. Haben Sie die Anzeige nicht gesehen?",
+   "en": "I am, I'm afraid. Didn't you see the display?"
+  },
+  {
+   "s": "Jonas",
+   "de": "Nein, ich habe die ganze Zeit telefoniert. Was mache ich denn jetzt?",
+   "en": "No, I was on the phone the whole time. What do I do now?"
+  },
+  {
+   "s": "Lena",
+   "de": "Hören Sie? Steigen Sie in Nürnberg aus. Von dort fährt ein Zug direkt nach Hamburg. Möchten Sie ein Stück Schokolade?",
+   "en": "Did you hear that? Get off in Nuremberg. There's a train from there straight to Hamburg. Would you like a piece of chocolate?"
+  },
+  {
+   "s": "Jonas",
+   "de": "Ja, gern! Die brauche ich jetzt wirklich.",
+   "en": "Yes, please! I really need it now."
+  }
+ ],
+ "extras": {
+  "ansage": {
+   "who": "Durchsage",
+   "de": "Meine Damen und Herren, in wenigen Minuten erreichen wir Nürnberg."
+  }
+ },
+ "delivery": {
+  "5": {
+   "pitch": "+4Hz"
+  },
+  "11": {
+   "rate": "+4%",
+   "pitch": "+8Hz"
+  },
+  "ansage": {
+   "rate": "-4%"
+  }
+ }
+}

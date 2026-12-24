@@ -1,12 +1,16 @@
 # Making a day
 
-Read README.md, then `2026-12-25/` as the worked example. A day is finished when
+Read README.md, then `2026-12-24/` as the worked example. A day is finished when
 its page has been played from start to end in a browser and looks right.
 
 ## Every day has two parts
 
+The daily run starts early in the morning and makes the day that is just beginning, by the
+date in Germany (`TZ=Europe/Berlin date +%F`).
+
 1. **The cartoon**, in `<date>/cartoon/`: a small tale told by a narrator.
-2. **The conversation** between Lena and Jonas, in `<date>/`.
+2. **The conversation** between Lena and Jonas, in `<date>/`. (`<date>/second/` may hold
+   another one; 2026-12-24 has it, other days do not need it.)
 
 ## The cartoon
 

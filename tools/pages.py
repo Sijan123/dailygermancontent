@@ -80,12 +80,19 @@ MODULES = [os.path.relpath(p, ROOT).replace(os.sep, "/") for p in sorted(glob.gl
 stories.sort(key=lambda s: s["date"], reverse=True)
 e = html.escape
 
-TALE_JS = """const taleScene = await import("./cartoon/scene.js"), taleTimings = await import("./cartoon/timings.js");
-const tale = await (await fetch("cartoon/story.json?v=%s")).json();
-tale.version = "%s";
-tale.base = "cartoon/";
-mountLive(document.getElementById("cartoon"), tale, taleScene, taleTimings);
+PART_JS = """{
+  const [scene, timings, story] = await Promise.all([import("./%(p)s/scene.js"), import("./%(p)s/timings.js"), fetch("%(p)s/story.json?v=%(v)s").then((r) => r.json())]);
+  mountLive(document.getElementById("%(p)s"), Object.assign(story, { version: "%(v)s", base: "%(p)s/" }), scene, timings);
+}
 """
+# closed until somebody wants to read along
+READ = """<details class="read"><summary>Zum Nachlesen</summary>
+<ol class="text">
+%s
+</ol>
+</details>"""
+TALK = """<h2 class="part"><small>%s</small>%s</h2>
+<p class="sub gloss" lang="en">%s</p>"""
 
 
 def as_text(story):
@@ -93,41 +100,37 @@ def as_text(story):
                      % (e(x["s"]), e(x["s"]), e(x["de"]), e(x["en"])) for x in story["lines"])
 
 
-def cartoon(date):
-    path = os.path.join(ROOT, date, "cartoon", "story.json")
+def part(date, name):
+    path = os.path.join(ROOT, date, name, "story.json")
     if not os.path.exists(path):
         return None
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
+def all_of(s):
+    return [x for x in (part(s["date"], "cartoon"), s, part(s["date"], "second")) if x]
+
+
 for s in stories:
-    lines = as_text(s)
-    tale = cartoon(s["date"])
-    v = hashlib.sha256((ENGINE + SELF + code(s["date"] + "/*.js", s["date"] + "/story.json", s["date"] + "/audio/*", s["date"] + "/cartoon/**")).encode()).hexdigest()[:10]
+    tale, second = part(s["date"], "cartoon"), part(s["date"], "second")
+    v = hashlib.sha256((ENGINE + SELF + code(s["date"] + "/*.js", s["date"] + "/story.json", s["date"] + "/audio/*", s["date"] + "/cartoon/**", s["date"] + "/second/**")).encode()).hexdigest()[:10]
     top = '<h1>%s</h1>\n<p class="sub gloss" lang="en">%s</p>' % (e(s["title"]), e(s["titleEn"]))
     if tale:
-        top = """<h1>%s</h1>
-<p class="sub gloss" lang="en">%s</p>
-<div id="cartoon"></div>
-<h2>Zum Nachlesen</h2>
-<ol class="text">
-%s
-</ol>
-<h2 class="part"><small>Das Gespräch</small>%s</h2>
-<p class="sub gloss" lang="en">%s</p>""" % (e(tale["title"]), e(tale["titleEn"]), as_text(tale), e(s["title"]), e(s["titleEn"]))
+        top = '<h1>%s</h1>\n<p class="sub gloss" lang="en">%s</p>\n<div id="cartoon"></div>\n%s\n%s' % (
+            e(tale["title"]), e(tale["titleEn"]), READ % as_text(tale), TALK % ("Das Gespräch", e(s["title"]), e(s["titleEn"])))
+    more = TALK % ("Noch ein Gespräch", e(second["title"]), e(second["titleEn"])) + '\n<div id="second"></div>\n' + READ % as_text(second) if second else ""
+    players = "".join(PART_JS % {"p": p, "v": v} for p, there in (("cartoon", tale), ("second", second)) if there)
     # reaches the imports inside the modules too
-    imports = json.dumps({"imports": dict([("../" + m, "../" + m + "?v=" + ENGINE) for m in MODULES] + [("./" + m, "./" + m + "?v=" + v) for m in ("scene.js", "timings.js", "cartoon/scene.js", "cartoon/timings.js")])})
+    imports = json.dumps({"imports": dict([("../" + m, "../" + m + "?v=" + ENGINE) for m in MODULES] + [("./" + m, "./" + m + "?v=" + v) for m in ("scene.js", "timings.js", "cartoon/scene.js", "cartoon/timings.js", "second/scene.js", "second/timings.js") if os.path.exists(os.path.join(ROOT, s["date"], m))])})
     write(s["date"] + "/index.html", HEAD % (e((tale or s)["title"]) + " · Deutsch jeden Tag", e((tale or s)["titleEn"]), "../", ENGINE, v) + """<body>
 <main>
 <div class="top"><a href="../">← Alle Geschichten</a><button type="button" id="en" aria-pressed="true">Englisch an</button></div>
 <p class="date">%s · %s</p>
 %s
 <div id="scene"><noscript>Die Szene braucht JavaScript. Der Text steht unten.</noscript></div>
-<h2>Zum Nachlesen</h2>
-<ol class="text">
 %s
-</ol>
+%s
 %s
 </main>
 <script type="importmap">%s</script>
@@ -148,10 +151,10 @@ en.addEventListener("click", () => {
 </script>
 %s</body>
 </html>
-""" % (spoken(s["date"]), e(s["level"]), top, lines, FOOT, imports, v, v, TALE_JS % (v, v) if tale else "", FRESH))
+""" % (spoken(s["date"]), e(s["level"]), top, READ % as_text(s), more, FOOT, imports, v, v, players, FRESH))
 
 items = "\n".join('<li><a href="%s/"><time datetime="%s">%s</time><span><strong>%s</strong><br><span class="gloss" lang="en">%s</span></span></a></li>'
-                  % (s["date"], s["date"], spoken(s["date"]), " · ".join(e(x["title"]) for x in (cartoon(s["date"]), s) if x), " · ".join(e(x["titleEn"]) for x in (cartoon(s["date"]), s) if x)) for s in stories)
+                  % (s["date"], s["date"], spoken(s["date"]), " · ".join(e(x["title"]) for x in all_of(s)), " · ".join(e(x["titleEn"]) for x in all_of(s))) for s in stories)
 front = hashlib.sha256((ENGINE + SELF + items).encode()).hexdigest()[:10]
 write("index.html", HEAD % ("Deutsch jeden Tag", "Jeden Tag ein kurzes Gespräch auf Deutsch, Niveau A2 bis B1.", "", ENGINE, front) + """<body>
 <main>

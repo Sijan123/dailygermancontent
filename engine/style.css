@@ -20,6 +20,9 @@ body[data-en="off"] .gloss{display:none!important}
 .text li[data-who="Jonas"] b{color:var(--accent)}
 .text li[data-who="Lena"] b{color:var(--t-familie)}
 .text li[data-who="Erzähler"] b{color:var(--ink-faint)}
+.read{margin:18px 0 0}.read summary{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px;border:1px solid var(--border);border-radius:9px;background:var(--surface);font-weight:600;cursor:pointer;list-style:none}
+.read summary::-webkit-details-marker{display:none}.read summary::before{content:"";width:8px;height:8px;border-right:2.5px solid;border-bottom:2.5px solid;transform:rotate(-45deg);transition:transform .15s}.read[open] summary::before{transform:rotate(45deg)}
+.read summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.read[open] summary{margin-bottom:12px}
 h2.part{margin-top:44px;font-size:1.5rem}h2.part small{display:block;font:500 .85rem/1.4 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink-soft)}h3{margin:26px 0 8px;font-size:1rem}
 .text p{margin:0;font-weight:500}.text .gloss{grid-column:2;font-size:.94rem}
 .days{list-style:none;padding:0;margin:0}

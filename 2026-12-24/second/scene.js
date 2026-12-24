@@ -5,9 +5,9 @@
  * Jonas's father, and he is already wearing her hat.
  */
 
-import { figure, puppet } from "../engine/cast.js";
-import { track } from "../engine/timeline.js";
-import * as room from "../engine/places/livingroom.js";
+import { figure, puppet } from "../../engine/cast.js";
+import { track } from "../../engine/timeline.js";
+import * as room from "../../engine/places/livingroom.js";
 
 export const gaps = { 1: 1.3, 2: 1.0, 3: .4, 4: 2.7, 5: .35, 6: .5, 7: .3, 8: .5, 9: .35, 10: .45, 11: 2.2, 12: .5, 13: .5, 14: 1.1, 15: .5 };
 export const tail = 3.4;

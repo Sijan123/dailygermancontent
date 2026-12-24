@@ -6,7 +6,7 @@ Voices and word timings for one day's story.
     python tools/voices.py 2026-12-24
 
 Reads <date>/story.json, writes <date>/audio/*.mp3 and <date>/timings.js, and
-the same inside <date>/cartoon/ if there is one. The
+the same inside <date>/cartoon/ and <date>/second/ if they are there. The
 text is sent to Microsoft's speech service through edge-tts, an unofficial
 client, so keep real people's names out of the stories.
 """
@@ -135,5 +135,6 @@ if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit("Usage: python tools/voices.py 2026-12-24")
     asyncio.run(build(sys.argv[1]))
-    if os.path.exists(os.path.join(ROOT, sys.argv[1], "cartoon", "story.json")):
-        asyncio.run(build(sys.argv[1] + "/cartoon"))
+    for part in ("cartoon", "second"):
+        if os.path.exists(os.path.join(ROOT, sys.argv[1], part, "story.json")):
+            asyncio.run(build(sys.argv[1] + "/" + part))

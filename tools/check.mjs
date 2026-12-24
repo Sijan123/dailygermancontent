@@ -4,7 +4,7 @@
  *
  *     node tools/check.mjs 2026-12-24
  *     node tools/check.mjs 2026-12-25 --silent             pictures only, before the voices exist
- *     node tools/check.mjs 2026-12-25 --part cartoon       only the cartoon; the conversation is "scene"
+ *     node tools/check.mjs 2026-12-24 --part cartoon       only the cartoon; the others are "scene" and "second"
  *     node tools/check.mjs 2026-12-24 --at 4:6,9:2,31.5    these moments instead: line:word or seconds
  *
  * Serves the repo as GitHub Pages does, under /dailygermancontent/, and saves
@@ -32,8 +32,9 @@ if (!/^\d{4}-\d\d-\d\d$/.test(day || "")) {
 }
 
 const problems = [], notes = [];
-/* A day is a conversation in <date>/ and, from 2026-12-25 on, a cartoon in <date>/cartoon/. */
-const PARTS = [{ name: "", dir: day + "/", root: "#scene" }, { name: "cartoon-", dir: day + "/cartoon/", root: "#cartoon" }]
+/* A day is a cartoon in <date>/cartoon/, a conversation in <date>/ and perhaps a second one. */
+const PARTS = [{ name: "", dir: day + "/", root: "#scene" }, { name: "cartoon-", dir: day + "/cartoon/", root: "#cartoon" },
+  { name: "second-", dir: day + "/second/", root: "#second" }]
   .filter((p) => existsSync(join(ROOT, p.dir, "story.json")) && (!args.includes("--part") || p.root === "#" + args[args.indexOf("--part") + 1]));
 const story = JSON.parse(readFileSync(join(ROOT, day, "story.json"), "utf8"));
 
@@ -160,7 +161,7 @@ async function check(part) {
       });
     }
     return { bad, duration: T.duration, list: T.segments.map((s) => ({ n: s.n, src: s.src, start: s.start, end: s.end, words: s.words })) };
-  }, part.name ? "cartoon/" : "");
+  }, part.dir.slice(day.length + 1));
   problems.push(...segments.bad.map((b) => part.name + b));
   const twice = await page.evaluate(() => {
     const ids = [...document.querySelectorAll("[id]")].map((e) => e.id);
@@ -174,14 +175,14 @@ async function check(part) {
 
   /* Arms, ten times a second: no elbow folded into a sharp V, and no two idle
      hands of one person left lying on each other. */
-  if (!part.name) problems.push(...await page.evaluate((T) => {
-    const seek = document.querySelector('#scene [data-r="seek"]'), worst = new Map(), since = {};
+  if (part.root !== "#cartoon") problems.push(...await page.evaluate(([T, root]) => {
+    const seek = document.querySelector(root + ' [data-r="seek"]'), worst = new Map(), since = {};
     const where = (t) => { const s = T.list.filter((x) => x.start <= t).pop(); return s ? "line " + s.n + " at " + t.toFixed(1) + " s" : t.toFixed(1) + " s"; };
     const note = (key, bad, t, text) => { const old = worst.get(key); if (!old || bad > old[0]) worst.set(key, [bad, text + ", " + where(t)]); };
     for (let t = 0; t < T.duration; t += .1) {
       seek.value = t; seek.dispatchEvent(new Event("input", { bubbles: true }));
       for (const who of ["Jonas", "Lena"]) {
-        const part = (k) => document.querySelector('[data-f="' + who + '"] [data-k="' + k + '"]');
+        const part = (k) => document.querySelector(root + ' [data-f="' + who + '"] [data-k="' + k + '"]');
         const line = T.list.filter((x) => x.start <= t).pop()?.n, at = [], busy = [];
         for (const s of ["N", "F"]) {
           const q = part("sleeve" + s).getAttribute("d").match(/-?[\d.]+/g).map(Number);
@@ -197,7 +198,7 @@ async function check(part) {
       }
     }
     return [...worst.values()].map((x) => x[1]);
-  }, segments));
+  }, [segments, part.root]));
 
   // the picture at its own size, so that small faults show
   await page.addStyleTag({ content: "main{max-width:1312px!important}.live-stage{width:1280px}.live-big{display:none!important}" });

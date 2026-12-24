@@ -35,6 +35,7 @@ last day, write the next four weeks the same way, first repeating what is weakes
 
 | Day | Situation | It goes wrong because | Main structure |
 |---|---|---|---|
+| 25.12. | Christmas lunch at her place | He thinks the presents come today; Germans opened them last night | schon / noch nicht, Perfekt |
 | 26.12. | Empty fridge, shops shut | He forgot the second Christmas holiday | wenn |
 | 27.12. | Meeting at the cinema | "halb acht" is 7:30, not 8:30 | times, um/ab/bis |
 | 28.12. | At the doctor's | "das Rezept": prescription or recipe | sollen, seit + Dativ |

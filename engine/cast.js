@@ -87,21 +87,22 @@ function hands(c, id) {
     '<g data-k="hold">' + build([[13, 10, 31, 14, 22, 17, 7.6, 6.2], [15, 4, 37, 8, 27, 11.5, 8.2, 6.6], [16, -2, 39, 1, 30, 5, 8.4, 6.8], [14, -7, 37, -7, 30, -1.5, 8.2, 6.6]], [0, -7, 12, -19, 29, -17, 10, 6.6], "M16,-3L20,-3M16,3L20,3") + '</g></g>';
 }
 
-function eye(id, side, x) {
+function eye(id, side, x, look) {
   return '<g transform="translate(' + x + ',-13)">' +
     '<ellipse cy="-3" rx="16" ry="11" fill="url(#' + id + 'Socket)"/>' +
     '<clipPath id="' + id + side + '"><path data-k="lid' + side + '"/></clipPath>' +
     '<g clip-path="url(#' + id + side + ')"><rect x="-14" y="-14" width="28" height="28" fill="#f1e9e1"/>' +
       '<g data-k="iris' + side + '"><circle r="5.9" fill="#26130b"/><circle r="4.9" fill="#5b3520"/><path d="M-4,1.5A4.4,4.4 0 0 0 4,1.5L0,0Z" fill="#94603a" opacity=".8"/><circle r="2.5" fill="#0a0504"/><circle cx="1.9" cy="-2.1" r="1.35" fill="#fff"/></g>' +
       '<path data-k="under' + side + '" fill="none" stroke="#2a1712" stroke-width="5" opacity=".28"/></g>' +
-    '<path data-k="crease' + side + '" fill="none" stroke="' + LOOKS[id.slice(2)].shade + '" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>' +
-    '<path data-k="lash' + side + '" fill="none" stroke="#1a0f0c" stroke-width="' + (LOOKS[id.slice(2)].jacket ? 2.1 : 3) + '" stroke-linecap="round"/>' +
-    '<path data-k="low' + side + '" fill="none" stroke="' + LOOKS[id.slice(2)].shade + '" stroke-width="1.2" stroke-linecap="round" opacity=".8"/></g>';
+    '<path data-k="crease' + side + '" fill="none" stroke="' + look.shade + '" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>' +
+    '<path data-k="lash' + side + '" fill="none" stroke="#1a0f0c" stroke-width="' + (look.jacket ? 2.1 : 3) + '" stroke-linecap="round"/>' +
+    '<path data-k="low' + side + '" fill="none" stroke="' + look.shade + '" stroke-width="1.2" stroke-linecap="round" opacity=".8"/></g>';
 }
 
+let figures = 0;
 export function figure(name, dir) {
   const c = LOOKS[name];
-  const id = "lv" + name;
+  const id = "lv" + name + (figures += 1);     // two scenes on one page must not share clips
   const ref = (g) => 'url(#' + id + g + ')';
   const stop = (o, col, a) => '<stop offset="' + o + '" stop-color="' + col + '"' + (a == null ? "" : ' stop-opacity="' + a + '"') + '/>';
   const defs = '<defs>' +
@@ -162,7 +163,7 @@ export function figure(name, dir) {
       '<g data-k="features">' +
         '<ellipse cx="-22" cy="17" rx="20" ry="15" fill="' + ref("Blush") + '"/><ellipse cx="32" cy="17" rx="14" ry="14" fill="' + ref("Blush") + '"/>' +
         '<ellipse cx="28" cy="7" rx="14" ry="9" fill="' + ref("Glow") + '"/><ellipse cx="8" cy="-50" rx="30" ry="18" fill="' + ref("Glow") + '" opacity=".7"/>' +
-        eye(id, "N", -17) + eye(id, "F", 24) +
+        eye(id, "N", -17, c) + eye(id, "F", 24, c) +
         '<path data-k="browN" fill="' + c.hair + '" opacity=".88"/><path data-k="browF" fill="' + c.hair + '" opacity=".88"/>' +
         '<g data-k="nose"><path d="M4,-20C7,-6 5,6 1,13C1,20 7,20 11,18C11,8 11,-6 9,-20Z" fill="' + c.shade + '" opacity=".33"/>' +
           '<path d="M11,-14C13,-4 15,4 15,10" fill="none" stroke="' + c.lit + '" stroke-width="4" stroke-linecap="round" opacity=".8"/><ellipse cx="14" cy="11" rx="4" ry="3" fill="#ffe9cf" opacity=".5"/>' +

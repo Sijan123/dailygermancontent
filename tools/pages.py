@@ -50,6 +50,11 @@ try {
 """
 
 
+# English is off until somebody turns it on; the browser remembers that
+BODY = """<body data-en="off">
+<script>try { if (localStorage.getItem("english") === "on") document.body.dataset.en = "on"; } catch {}</script>"""
+
+
 def code(*patterns):
     """A short code that changes whenever one of the files does."""
     h = hashlib.sha256()
@@ -123,9 +128,9 @@ for s in stories:
     players = "".join(PART_JS % {"p": p, "v": v} for p, there in (("cartoon", tale), ("second", second)) if there)
     # reaches the imports inside the modules too
     imports = json.dumps({"imports": dict([("../" + m, "../" + m + "?v=" + ENGINE) for m in MODULES] + [("./" + m, "./" + m + "?v=" + v) for m in ("scene.js", "timings.js", "cartoon/scene.js", "cartoon/timings.js", "second/scene.js", "second/timings.js") if os.path.exists(os.path.join(ROOT, s["date"], m))])})
-    write(s["date"] + "/index.html", HEAD % (e((tale or s)["title"]) + " · Deutsch jeden Tag", e((tale or s)["titleEn"]), "../", ENGINE, v) + """<body>
+    write(s["date"] + "/index.html", HEAD % (e((tale or s)["title"]) + " · Deutsch jeden Tag", e((tale or s)["titleEn"]), "../", ENGINE, v) + """%s
 <main>
-<div class="top"><a href="../">← Alle Geschichten</a><button type="button" id="en" aria-pressed="true">Englisch an</button></div>
+<div class="top"><a href="../">← Alle Geschichten</a><button type="button" id="en" aria-pressed="false">Englisch aus</button></div>
 <p class="date">%s · %s</p>
 %s
 <div id="scene"><noscript>Die Szene braucht JavaScript. Der Text steht unten.</noscript></div>
@@ -142,21 +147,26 @@ const story = await (await fetch("story.json?v=%s")).json();
 story.version = "%s";
 mountLive(document.getElementById("scene"), story, scene, timings);
 %sconst en = document.getElementById("en");
+const label = () => {
+  const on = document.body.dataset.en === "on";
+  en.textContent = on ? "Englisch an" : "Englisch aus";
+  en.setAttribute("aria-pressed", String(on));
+};
+label();
 en.addEventListener("click", () => {
-  const off = document.body.dataset.en !== "off";
-  document.body.dataset.en = off ? "off" : "on";
-  en.textContent = off ? "Englisch aus" : "Englisch an";
-  en.setAttribute("aria-pressed", String(!off));
+  document.body.dataset.en = document.body.dataset.en === "on" ? "off" : "on";
+  try { localStorage.setItem("english", document.body.dataset.en); } catch { /* not remembered, then */ }
+  label();
 });
 </script>
 %s</body>
 </html>
-""" % (spoken(s["date"]), e(s["level"]), top, READ % as_text(s), more, FOOT, imports, v, v, players, FRESH))
+""" % (BODY, spoken(s["date"]), e(s["level"]), top, READ % as_text(s), more, FOOT, imports, v, v, players, FRESH))
 
 items = "\n".join('<li><a href="%s/"><time datetime="%s">%s</time><span><strong>%s</strong><br><span class="gloss" lang="en">%s</span></span></a></li>'
                   % (s["date"], s["date"], spoken(s["date"]), " · ".join(e(x["title"]) for x in all_of(s)), " · ".join(e(x["titleEn"]) for x in all_of(s))) for s in stories)
 front = hashlib.sha256((ENGINE + SELF + items).encode()).hexdigest()[:10]
-write("index.html", HEAD % ("Deutsch jeden Tag", "Jeden Tag ein kurzes Gespräch auf Deutsch, Niveau A2 bis B1.", "", ENGINE, front) + """<body>
+write("index.html", HEAD % ("Deutsch jeden Tag", "Jeden Tag ein kurzes Gespräch auf Deutsch, Niveau A2 bis B1.", "", ENGINE, front) + """%s
 <main>
 <h1>Deutsch jeden Tag</h1>
 <p class="sub">Kurze Gespräche zum Anschauen und Mitlesen, Niveau A2 bis B1.</p>
@@ -167,5 +177,5 @@ write("index.html", HEAD % ("Deutsch jeden Tag", "Jeden Tag ein kurzes Gespräch
 </main>
 %s</body>
 </html>
-""" % (items, FOOT, FRESH))
+""" % (BODY, items, FOOT, FRESH))
 print("%d stories" % len(stories))

@@ -9,11 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../engine/style.css?v=80e51da656">
-<meta name="version" content="15c87ef33c">
+<meta name="version" content="d299769f0e">
 </head>
-<body>
+<body data-en="off">
+<script>try { if (localStorage.getItem("english") === "on") document.body.dataset.en = "on"; } catch {}</script>
 <main>
-<div class="top"><a href="../">← Alle Geschichten</a><button type="button" id="en" aria-pressed="true">Englisch an</button></div>
+<div class="top"><a href="../">← Alle Geschichten</a><button type="button" id="en" aria-pressed="false">Englisch aus</button></div>
 <p class="date">Donnerstag, 24. Dezember 2026 · A2</p>
 <h1>Die Kartenzeichnerin und der Fuchs</h1>
 <p class="sub gloss" lang="en">The map drawer and the fox</p>
@@ -85,28 +86,33 @@
 </details>
 <footer>Alle Figuren sind erfunden. Die Stimmen sind computergeneriert.</footer>
 </main>
-<script type="importmap">{"imports": {"../engine/cast.js": "../engine/cast.js?v=80e51da656", "../engine/places/cabin.js": "../engine/places/cabin.js?v=80e51da656", "../engine/places/livingroom.js": "../engine/places/livingroom.js?v=80e51da656", "../engine/player.js": "../engine/player.js?v=80e51da656", "../engine/sounds.js": "../engine/sounds.js?v=80e51da656", "../engine/timeline.js": "../engine/timeline.js?v=80e51da656", "../engine/toons.js": "../engine/toons.js?v=80e51da656", "./scene.js": "./scene.js?v=15c87ef33c", "./timings.js": "./timings.js?v=15c87ef33c", "./cartoon/scene.js": "./cartoon/scene.js?v=15c87ef33c", "./cartoon/timings.js": "./cartoon/timings.js?v=15c87ef33c", "./second/scene.js": "./second/scene.js?v=15c87ef33c", "./second/timings.js": "./second/timings.js?v=15c87ef33c"}}</script>
+<script type="importmap">{"imports": {"../engine/cast.js": "../engine/cast.js?v=80e51da656", "../engine/places/cabin.js": "../engine/places/cabin.js?v=80e51da656", "../engine/places/livingroom.js": "../engine/places/livingroom.js?v=80e51da656", "../engine/player.js": "../engine/player.js?v=80e51da656", "../engine/sounds.js": "../engine/sounds.js?v=80e51da656", "../engine/timeline.js": "../engine/timeline.js?v=80e51da656", "../engine/toons.js": "../engine/toons.js?v=80e51da656", "./scene.js": "./scene.js?v=d299769f0e", "./timings.js": "./timings.js?v=d299769f0e", "./cartoon/scene.js": "./cartoon/scene.js?v=d299769f0e", "./cartoon/timings.js": "./cartoon/timings.js?v=d299769f0e", "./second/scene.js": "./second/scene.js?v=d299769f0e", "./second/timings.js": "./second/timings.js?v=d299769f0e"}}</script>
 <script type="module">
 import { mountLive } from "../engine/player.js";
 import * as scene from "./scene.js";
 import * as timings from "./timings.js";
-const story = await (await fetch("story.json?v=15c87ef33c")).json();
-story.version = "15c87ef33c";
+const story = await (await fetch("story.json?v=d299769f0e")).json();
+story.version = "d299769f0e";
 mountLive(document.getElementById("scene"), story, scene, timings);
 {
-  const [scene, timings, story] = await Promise.all([import("./cartoon/scene.js"), import("./cartoon/timings.js"), fetch("cartoon/story.json?v=15c87ef33c").then((r) => r.json())]);
-  mountLive(document.getElementById("cartoon"), Object.assign(story, { version: "15c87ef33c", base: "cartoon/" }), scene, timings);
+  const [scene, timings, story] = await Promise.all([import("./cartoon/scene.js"), import("./cartoon/timings.js"), fetch("cartoon/story.json?v=d299769f0e").then((r) => r.json())]);
+  mountLive(document.getElementById("cartoon"), Object.assign(story, { version: "d299769f0e", base: "cartoon/" }), scene, timings);
 }
 {
-  const [scene, timings, story] = await Promise.all([import("./second/scene.js"), import("./second/timings.js"), fetch("second/story.json?v=15c87ef33c").then((r) => r.json())]);
-  mountLive(document.getElementById("second"), Object.assign(story, { version: "15c87ef33c", base: "second/" }), scene, timings);
+  const [scene, timings, story] = await Promise.all([import("./second/scene.js"), import("./second/timings.js"), fetch("second/story.json?v=d299769f0e").then((r) => r.json())]);
+  mountLive(document.getElementById("second"), Object.assign(story, { version: "d299769f0e", base: "second/" }), scene, timings);
 }
 const en = document.getElementById("en");
+const label = () => {
+  const on = document.body.dataset.en === "on";
+  en.textContent = on ? "Englisch an" : "Englisch aus";
+  en.setAttribute("aria-pressed", String(on));
+};
+label();
 en.addEventListener("click", () => {
-  const off = document.body.dataset.en !== "off";
-  document.body.dataset.en = off ? "off" : "on";
-  en.textContent = off ? "Englisch aus" : "Englisch an";
-  en.setAttribute("aria-pressed", String(!off));
+  document.body.dataset.en = document.body.dataset.en === "on" ? "off" : "on";
+  try { localStorage.setItem("english", document.body.dataset.en); } catch { /* not remembered, then */ }
+  label();
 });
 </script>
 <script type="module">

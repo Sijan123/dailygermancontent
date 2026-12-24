@@ -4,6 +4,7 @@ Voices and word timings for one day's story.
 
     pip install edge-tts
     python tools/voices.py 2026-12-24
+    python tools/voices.py --test          does each speech service answer?
 
 Reads <date>/story.json, writes <date>/audio/*.mp3 and <date>/timings.js, and
 the same inside <date>/cartoon/ and <date>/second/ if they are there. The
@@ -12,9 +13,11 @@ client, so keep real people's names out of the stories.
 """
 
 import asyncio
+import html
 import json
 import os
 import sys
+import urllib.parse
 
 import edge_tts
 
@@ -80,8 +83,34 @@ def match_words(text, marks):
     return words
 
 
-async def say(text, path, voice, rate=RATE, pitch="+0Hz"):
-    """Write one clip and return [[start, end], ...], one per printed word."""
+def azure(text, voice, rate, pitch):
+    """The same voices from an Azure account: AZURE_SPEECH_KEY and AZURE_SPEECH_REGION."""
+    import azure.cognitiveservices.speech as sdk     # pip install azure-cognitiveservices-speech
+
+    config = sdk.SpeechConfig(subscription=os.environ["AZURE_SPEECH_KEY"].strip(), region=os.environ["AZURE_SPEECH_REGION"].strip())
+    config.set_speech_synthesis_output_format(sdk.SpeechSynthesisOutputFormat.Audio24Khz48KBitRateMonoMp3)
+    proxy = urllib.parse.urlsplit(os.environ.get("HTTPS_PROXY", ""))
+    if proxy.hostname:
+        config.set_proxy(proxy.hostname, proxy.port or 80, proxy.username or "", proxy.password or "")
+    marks = []
+
+    def word(event):
+        if event.boundary_type == sdk.SpeechSynthesisBoundaryType.Word:
+            start = event.audio_offset / 1e7
+            marks.append((event.text, start, start + event.duration.total_seconds()))
+
+    speaker = sdk.SpeechSynthesizer(speech_config=config, audio_config=None)
+    speaker.synthesis_word_boundary.connect(word)
+    result = speaker.speak_ssml_async(
+        '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="de-DE"><voice name="%s"><prosody rate="%s" pitch="%s">%s</prosody></voice></speak>'
+        % (voice, rate, pitch, html.escape(text))).get()
+    if result.reason != sdk.ResultReason.SynthesizingAudioCompleted:
+        raise RuntimeError("Azure: " + str(result.cancellation_details.error_details))
+    return result.audio_data, marks
+
+
+async def edge(text, voice, rate, pitch):
+    """Microsoft's free Read Aloud voices, through an unofficial client."""
     for attempt in range(4):
         audio, marks = b"", []
         try:
@@ -98,6 +127,23 @@ async def say(text, path, voice, rate=RATE, pitch="+0Hz"):
             if attempt == 3:        # now and then the service returns nothing
                 raise
             await asyncio.sleep(1 + attempt)
+    return audio, marks
+
+
+async def speak(text, voice, rate, pitch):
+    """The free service, and Azure when that fails and there is a key for it."""
+    try:
+        return await edge(text, voice, rate, pitch)
+    except Exception as error:
+        if not (os.environ.get("AZURE_SPEECH_KEY") and os.environ.get("AZURE_SPEECH_REGION")):
+            raise
+        print("free voices failed (%s), using Azure" % type(error).__name__)
+        return await asyncio.to_thread(azure, text, voice, rate, pitch)
+
+
+async def say(text, path, voice, rate=RATE, pitch="+0Hz"):
+    """Write one clip and return [[start, end], ...], one per printed word."""
+    audio, marks = await speak(text, voice, rate, pitch)
     marks, audio = tighten(marks, audio)
     words = match_words(text, marks)
     with open(path, "wb") as f:
@@ -131,7 +177,30 @@ async def build(date):
     print("%s: %d clips, %.1f s of speech" % (date, len(clips), sum(w[-1][1] for w in timed)))
 
 
+async def test():
+    """One sentence from each service, nothing written."""
+    text = "Ach so! Komisch, das ist nur ein Test."
+    bad = 0
+    for name, there in (("free voices", True), ("Azure", os.environ.get("AZURE_SPEECH_KEY") and os.environ.get("AZURE_SPEECH_REGION"))):
+        if not there:
+            print("%s: not set up (AZURE_SPEECH_KEY and AZURE_SPEECH_REGION)" % name)
+            continue
+        try:
+            if name == "Azure":
+                audio, marks = await asyncio.to_thread(azure, text, VOICES["Lena"], RATE, "+0Hz")
+            else:
+                audio, marks = await edge(text, VOICES["Lena"], RATE, "+0Hz")
+            marks, audio = tighten(marks, audio)
+            print("%s: works, %d words, %d bytes" % (name, len(match_words(text, marks)), len(audio)))
+        except Exception as error:
+            bad = 1
+            print("%s: FAILED, %s: %s" % (name, type(error).__name__, str(error)[:300]))
+    return bad
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--test"]:
+        sys.exit(asyncio.run(test()))
     if len(sys.argv) != 2:
         sys.exit("Usage: python tools/voices.py 2026-12-24")
     asyncio.run(build(sys.argv[1]))

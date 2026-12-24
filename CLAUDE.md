@@ -84,6 +84,11 @@ Look at screenshots of at least one moment in every line, plus the front page an
 they hold, arms folded strangely, things floating, cropped signs. Then play it through:
 no console errors, every clip heard, every word timed, it reaches the end.
 
+`python tools/voices.py --test` shows which speech service answers. If the free one fails,
+voices.py uses Azure by itself when AZURE_SPEECH_KEY and AZURE_SPEECH_REGION are set
+(`pip install azure-cognitiveservices-speech`, host `<region>.tts.speech.microsoft.com`). Never
+print the key or write it into a file.
+
 Voices must be German ones (`de-DE-…`, not multilingual). They spell
 nothing out; the multilingual ones read "Ach so!" as single letters.
 

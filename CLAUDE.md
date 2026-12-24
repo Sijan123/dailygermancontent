@@ -11,6 +11,7 @@ its page has been played from start to end in a browser and looks right.
   Akkusativ and Dativ, Präteritum of sein, haben and modals, polite Konjunktiv II.
   Then bring in, one or two a day: obwohl, damit, um zu, indirect questions,
   relative clauses, würde/könnte/sollte. No Passiv and no Genitiv before B1.
+- Take the day's situation and structure from `TOPICS.md`, and follow its six rules.
 - Something goes wrong or needs deciding, there is a turn nobody expects, and it
   ends properly. They react to each other ("Echt?", "Ach so!", "Doch!") instead of
   taking turns to state facts. No line is there only to teach a word.

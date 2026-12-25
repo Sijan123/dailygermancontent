@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-25",
+ "title": "Das ist für später!",
+ "titleEn": "That's for later!",
+ "level": "A2.2",
+ "lines": [
+  {
+   "s": "Jonas",
+   "de": "Frohe Weihnachten, Lena! Jetzt packen wir die Geschenke aus!",
+   "en": "Merry Christmas, Lena! Now let's unwrap the presents!"
+  },
+  {
+   "s": "Lena",
+   "de": "Jetzt? Meine Familie hat die Geschenke schon gestern Abend ausgepackt.",
+   "en": "Now? My family already unwrapped the presents last night."
+  },
+  {
+   "s": "Jonas",
+   "de": "Echt? Bei uns war das immer am ersten Weihnachtstag, weil meine Mutter aus England kommt.",
+   "en": "Really? We always did it on Christmas Day, because my mum's from England."
+  },
+  {
+   "s": "Lena",
+   "de": "Ach so! Und du hast deine Geschenke noch nicht aufgemacht?",
+   "en": "Oh, I see! And you haven't opened your presents yet?"
+  },
+  {
+   "s": "Jonas",
+   "de": "Nein, noch nicht. Und das Geschenk von dir habe ich extra mitgebracht!",
+   "en": "No, not yet. And I've brought the present from you along specially!"
+  },
+  {
+   "s": "Lena",
+   "de": "Von mir? Aber ich habe dir doch noch gar nichts geschenkt!",
+   "en": "From me? But I haven't given you anything yet!"
+  },
+  {
+   "s": "Jonas",
+   "de": "Doch! Du hast mir heute Morgen dieses Paket gegeben und gesagt: Das ist für später!",
+   "en": "Yes, you have! You gave me this parcel this morning and said: That's for later!"
+  },
+  {
+   "s": "Lena",
+   "de": "Oh nein! Jonas, wo hat das Paket denn gestanden?",
+   "en": "Oh no! Jonas, where has that parcel been standing?"
+  },
+  {
+   "s": "Jonas",
+   "de": "Unter meinem Weihnachtsbaum, direkt neben der Heizung. Warum ist es eigentlich so nass?",
+   "en": "Under my Christmas tree, right next to the radiator. Why is it so wet, actually?"
+  },
+  {
+   "s": "Lena",
+   "de": "Weil da Vanilleeis drin ist! Das ist unser Nachtisch. Mein Kühlfach ist voll!",
+   "en": "Because there's vanilla ice cream in it! That's our dessert. My freezer's full!"
+  },
+  {
+   "s": "Jonas",
+   "de": "Eis? Und ich habe extra eine rote Schleife gekauft!",
+   "en": "Ice cream? And I went and bought a red bow for it!"
+  },
+  {
+   "s": "Lena",
+   "de": "Mach es schnell auf! Ist es noch kalt?",
+   "en": "Open it, quick! Is it still cold?"
+  },
+  {
+   "s": "Jonas",
+   "de": "Ja, kalt ist es noch. Aber das ist kein Eis mehr, das ist Suppe!",
+   "en": "Yes, it's still cold. But that's not ice cream any more, that's soup!"
+  },
+  {
+   "s": "Lena",
+   "de": "Lass mich mal probieren! Nein, das ist Vanillesoße! Und zum Glück habe ich einen warmen Apfelkuchen im Ofen.",
+   "en": "Let me try some! No, that's custard! And luckily I've got a warm apple cake in the oven."
+  },
+  {
+   "s": "Jonas",
+   "de": "Siehst du? Dann war es doch ein Geschenk!",
+   "en": "You see? So it was a present after all!"
+  }
+ ],
+ "delivery": {
+  "8": {
+   "rate": "+2%",
+   "pitch": "+6Hz"
+  },
+  "11": {
+   "rate": "-2%",
+   "pitch": "+5Hz"
+  }
+ }
+}

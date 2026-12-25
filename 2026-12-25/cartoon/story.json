@@ -1,0 +1,220 @@
+{
+ "title": "Der Igel im Nachtbus",
+ "titleEn": "The hedgehog on the night bus",
+ "level": "A2.2",
+ "parts": [
+  {
+   "from": 1,
+   "de": "Ein kleiner Fahrgast",
+   "en": "A small passenger"
+  },
+  {
+   "from": 8,
+   "de": "Nicht hier!",
+   "en": "Not here!"
+  },
+  {
+   "from": 17,
+   "de": "Der erste Schnee",
+   "en": "The first snow"
+  },
+  {
+   "from": 23,
+   "de": "Endstation",
+   "en": "The last stop"
+  }
+ ],
+ "voices": {
+  "Oskar": "Conrad",
+  "Igel": "Amala"
+ },
+ "lines": [
+  {
+   "s": "Erzähler",
+   "de": "Oskar fährt den Nachtbus. Jede Nacht fährt er allein durch die Stadt.",
+   "en": "Oskar drives the night bus. Every night he drives through the city alone."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Vorne liegt seine alte Mütze. Sie ist warm, aber viel zu klein für ihn.",
+   "en": "At the front lies his old woolly hat. It's warm, but much too small for him."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Eines Abends im Herbst wartet ein Igel an der Haltestelle.",
+   "en": "One evening in autumn a hedgehog is waiting at the bus stop."
+  },
+  {
+   "s": "Oskar",
+   "de": "Guten Abend! Haben Sie eine Fahrkarte?",
+   "en": "Good evening! Do you have a ticket?"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Der Igel hat wirklich eine Fahrkarte! Oskar macht ein kleines Loch hinein.",
+   "en": "The hedgehog really does have a ticket! Oskar punches a little hole in it."
+  },
+  {
+   "s": "Oskar",
+   "de": "Und wohin möchten Sie?",
+   "en": "And where would you like to go?"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Der Igel sagt nichts. Er schaut nur aus dem Fenster.",
+   "en": "The hedgehog says nothing. He just looks out of the window."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Am Spielplatz steigt der Igel aus. Aber dort bellt ein großer Hund.",
+   "en": "At the playground the hedgehog gets off. But a big dog is barking there."
+  },
+  {
+   "s": "Igel",
+   "de": "Nicht hier.",
+   "en": "Not here."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Der Igel nimmt ein rotes Blatt mit und steigt wieder ein.",
+   "en": "The hedgehog takes a red leaf with him and gets back on."
+  },
+  {
+   "s": "Erzähler",
+   "de": "In der zweiten Nacht fahren sie zum Bahnhof. Dort ist der Wind viel zu kalt.",
+   "en": "On the second night they drive to the station. The wind there is much too cold."
+  },
+  {
+   "s": "Igel",
+   "de": "Nicht hier.",
+   "en": "Not here."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Der Igel nimmt ein gelbes Blatt mit, und Oskar macht noch ein Loch in die Fahrkarte.",
+   "en": "The hedgehog takes a yellow leaf with him, and Oskar punches another hole in the ticket."
+  },
+  {
+   "s": "Erzähler",
+   "de": "In der dritten Nacht fahren sie zum Teich. Dort regnet es, und alles ist nass.",
+   "en": "On the third night they drive to the pond. It's raining there, and everything is wet."
+  },
+  {
+   "s": "Igel",
+   "de": "Nicht hier.",
+   "en": "Not here."
+  },
+  {
+   "s": "Oskar",
+   "de": "Was suchen Sie denn? Vielleicht kann ich Ihnen helfen.",
+   "en": "What are you looking for? Maybe I can help you."
+  },
+  {
+   "s": "Erzähler",
+   "de": "In der vierten Nacht schneit es. An der Haltestelle wartet niemand.",
+   "en": "On the fourth night it snows. Nobody is waiting at the bus stop."
+  },
+  {
+   "s": "Oskar",
+   "de": "Wo ist mein Fahrgast? Ohne ihn fahre ich nicht!",
+   "en": "Where's my passenger? I'm not driving without him!"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Oskar nimmt seine Lampe und sucht. Da sieht er kleine Spuren im Schnee.",
+   "en": "Oskar takes his lamp and searches. Then he sees little tracks in the snow."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Die Spuren gehen bis zum Spielplatz. Unter der Bank sitzt der Igel und friert.",
+   "en": "The tracks go all the way to the playground. Under the bench sits the hedgehog, freezing."
+  },
+  {
+   "s": "Igel",
+   "de": "Alle schlafen schon. Nur ich habe noch kein Bett.",
+   "en": "Everyone's asleep already. Only I don't have a bed yet."
+  },
+  {
+   "s": "Oskar",
+   "de": "Ach so! Sie suchen ein Bett für den Winter!",
+   "en": "Oh, I see! You're looking for a bed for the winter!"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Oskar trägt den Igel in den warmen Bus. Zusammen fahren sie bis zur Endstation.",
+   "en": "Oskar carries the hedgehog into the warm bus. Together they drive to the last stop."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Dort nimmt Oskar die alte Mütze. Der Igel legt seine drei Blätter hinein.",
+   "en": "There Oskar picks up the old hat. The hedgehog puts his three leaves inside."
+  },
+  {
+   "s": "Oskar",
+   "de": "Und? Ist das vielleicht etwas für Sie?",
+   "en": "Well? Could this be something for you?"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Der Igel steigt in die Mütze und dreht sich dreimal um.",
+   "en": "The hedgehog climbs into the hat and turns round three times."
+  },
+  {
+   "s": "Igel",
+   "de": "Hier.",
+   "en": "Here."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Den ganzen Winter fährt Oskar ganz leise. Und er ist nicht mehr allein.",
+   "en": "All winter long Oskar drives very quietly. And he's not alone any more."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Im Frühling wacht der Igel auf und zeigt Oskar seine Fahrkarte.",
+   "en": "In spring the hedgehog wakes up and shows Oskar his ticket."
+  },
+  {
+   "s": "Oskar",
+   "de": "Guten Morgen! Und wohin möchten Sie heute?",
+   "en": "Good morning! And where would you like to go today?"
+  },
+  {
+   "s": "Igel",
+   "de": "Nirgendwohin. Ich bin schon da.",
+   "en": "Nowhere. I'm already there."
+  }
+ ],
+ "delivery": {
+  "9": {
+   "pitch": "+38Hz",
+   "rate": "-12%"
+  },
+  "12": {
+   "pitch": "+38Hz",
+   "rate": "-12%"
+  },
+  "15": {
+   "pitch": "+38Hz",
+   "rate": "-12%"
+  },
+  "21": {
+   "pitch": "+38Hz",
+   "rate": "-12%"
+  },
+  "31": {
+   "pitch": "+38Hz",
+   "rate": "-12%"
+  },
+  "27": {
+   "pitch": "+34Hz",
+   "rate": "-24%"
+  },
+  "4": {
+   "rate": "-4%"
+  },
+  "28": {
+   "rate": "-12%"
+  }
+ }
+}

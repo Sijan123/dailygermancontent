@@ -74,6 +74,22 @@ export const BEDS = {
     const x = hiss(sr, 8, 41, 130, .8, (t) => .5 + .2 * Math.sin(t * 5) * Math.sin(t * 1.7)), r = random(12);
     for (let i = 0; i < 95; i++) { const len = .004 + r() ** 3 * .03; add(x, hiss(sr, len, 50 + i, 900 + r() * 2600, 1.2, (t) => (1 - t / len) ** 2), sr, r() * 7.8, .3 + r() ** 3 * 2.4); }
     return level(loop(sr, x), .5);
+  },
+  /* an old diesel, heard from inside: a low hum that wobbles, and road under it */
+  engine(sr) {
+    const hum = voice(sr, 7, (t) => 52 + 1.6 * Math.sin(t * 1.8), (t) => .6 + .12 * Math.sin(t * 23), [1, .55, .5, .2, .22, .08]);
+    return level(loop(sr, add(soft(sr, hum, 420), hiss(sr, 7, 171, 150, .8, .9), sr)), .5);
+  },
+  rain(sr) {
+    const x = soft(sr, hiss(sr, 8, 181, 2600, .5, .5), 4200), r = random(19);
+    for (let i = 0; i < 260; i++) { const len = .02 + r() * .03, f0 = 700 + r() * 1500; add(x, voice(sr, len, (t) => f0 * (1 + t * 7), (t) => bump(t, len, .1)), sr, r() * 7.8, .04 + r() * .13); }
+    return level(loop(sr, x), .5);
+  },
+  /* a quiet town at night: air, and a cricket or two */
+  night(sr) {
+    const x = hiss(sr, 9, 191, 240, .7, .3), r = random(23);
+    for (let at = .4; at < 8; at += .9 + r() * .9) for (let k = 0; k < 4; k++) add(x, voice(sr, .05, () => 3900 + (at % 1) * 200, (t) => bump(t, .045, .3)), sr, at + k * .075, .075);
+    return level(loop(sr, x), .5);
   }
 };
 
@@ -106,6 +122,14 @@ export const CUES = {
     return level(add(tone, hiss(sr, .18, 151, 1500, .8, (t) => .7 * bump(t, .16, .1)), sr), .5);
   },
   /* breathing in and out, asleep */
+  /* air brakes, then two door leaves folding */
+  busdoor(sr) { const x = hiss(sr, .95, 201, (t) => 3600 - 2200 * t, .7, (t) => bump(t, .5, .06)); return level(add(x, hiss(sr, .14, 202, 210, 1.2, (t) => 3 * bump(t, .13, .08)), sr, .62), .5); },
+  punch(sr) { const x = new Float32Array(Math.floor(sr * .2)); [[0, 1500, .7], [.075, 820, 1]].forEach(([at, hz, g], i) => { add(x, hiss(sr, .03, 211 + i, hz, 2.2, (t) => (1 - t / .03) ** 2), sr, at, g * 1.4); add(x, voice(sr, .06, () => hz * .3, (t) => Math.exp(-t * 70)), sr, at, g * .5); }); return level(x, .6); },
+  bark(sr) { const tone = voice(sr, .26, (t) => 250 + 190 * Math.sin(Math.min(1, t / .2) * Math.PI), (t) => bump(t, .22, .1), [1, .9, .8, .55, .4, .3, .2]); return level(add(tone, hiss(sr, .22, 221, 800, .8, (t) => 1.1 * bump(t, .19, .08)), sr), .55); },
+  /* a drop on cloth */
+  drip(sr) { return level(add(voice(sr, .12, (t) => 520 + 1900 * t, (t) => bump(t, .1, .1)), hiss(sr, .05, 231, 600, .9, (t) => .5 * bump(t, .045)), sr), .4); },
+  /* a spoon on a dish */
+  clink(sr) { return level(voice(sr, .7, () => 2150, (t) => Math.exp(-t * 11), [1, 0, .35, .12]), .35); },
   purr(sr) { return level(soft(sr, hiss(sr, 1.5, 161, 420, .9, (t) => (t < .7 ? bump(t, .7, .5) : .7 * bump(t - .8, .7, .5))), 900), .35); }
 };
 

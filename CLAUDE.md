@@ -30,7 +30,9 @@ date in Germany (`TZ=Europe/Berlin date +%F`).
   näher". The same level of German as the conversation, main clauses first.
 - Three to five places, about one for each part, and a camera that cuts between them. `engine/toons.js` draws whole
   people from a look you pass in, and a fox: add other animals there. A place goes in
-  `engine/places/`. `cabin.js` has an autumn and winter outside, night woods, a warm room.
+  `engine/places/`. `cabin.js` has an autumn and winter outside, night woods, a warm room;
+  `nightbus.js` a town at night, a bus stop, playground, station, pond and the inside of a
+  bus. The animals so far are a fox and a hedgehog. A look can have a `cap` and a `moustache`.
 - Show it, do not only say it: things leave prints, breath steams, hands do the work.
 - Sound: export `sounds(T)`; see `engine/sounds.js` and add makers there. Beds at .05 to .4,
   cues at .2 to .5, each on the word or movement it belongs to. Every place has its own bed.
@@ -69,7 +71,8 @@ date in Germany (`TZ=Europe/Berlin date +%F`).
   Lines count from 1 and words from 0.
 - They look at whoever speaks or at the thing being handled. The listener reacts.
 - Put a new place in `engine/places/` so later days can use it again: `livingroom.js`
-  is there, with its tree and snow. The train is still inside its own scene.js. Keep the train's level of light, texture and depth.
+  is there, with its tree and snow, and with `LAID` instead of `TABLE` the table is set for
+  a meal. The train is still inside its own scene.js. Keep the train's level of light, texture and depth.
 - Gradient and clip ids must be unique on the page. No SVG filters on anything that
   moves: they make playback stutter.
 - Three or four noun labels, placed so they cover no face and stay inside the shot.
@@ -90,7 +93,8 @@ Look at screenshots of at least one moment in every line, plus the front page an
 they hold, arms folded strangely, things floating, cropped signs. Then play it through:
 no console errors, every clip heard, every word timed, it reaches the end.
 
-`python tools/voices.py --test` shows which speech service answers. If the free one fails,
+The `edge-tts` command itself fails here with a certificate error, because it does not use
+the proxy; that says nothing about the service. `python tools/voices.py --test` shows which speech service answers. If the free one fails,
 voices.py uses Azure by itself when AZURE_SPEECH_KEY and AZURE_SPEECH_REGION are set
 (`pip install azure-cognitiveservices-speech`, host `<region>.tts.speech.microsoft.com`). Never
 print the key or write it into a file.

@@ -4,6 +4,8 @@
  *
  * Draw order: PAINT inside <defs>, VIEW, ROOM, chair(), the people's backs,
  * chairFront(), TABLE. Sitters have their neck 118 in front of their chair's x.
+ * LAID is the same table with a cloth and two plates, for a meal; then call
+ * `alive(nodes, calm, LAID_CANDLE)`, because its candle stands somewhere else.
  * `alive(nodes)` returns the function that moves the snow, lights and candle.
  * All ids start with "lr".
  */
@@ -179,17 +181,32 @@ export const TABLE =
   '<ellipse cx="588" cy="580" rx="28" ry="6" fill="url(#lrShadow)"/><path d="M572,532H604V576Q588,583 572,576Z" fill="url(#lrCandle)"/><ellipse cx="588" cy="532" rx="16" ry="4" fill="#fff6da"/><path d="M588,532V522" stroke="#3a2a1a" stroke-width="2"/>' +
   '<circle data-s="lrHalo" cx="588" cy="512" r="66" fill="url(#lrWarm)"/><path data-s="lrFlame" d="M0,0C-9,-8 -4,-18 0,-28C5,-18 9,-8 0,0Z" fill="#ffce58"/>';
 
+/** Laid for a meal: free between the plates, x 560 to 696 at y 592. */
+export const LAID_CANDLE = [732, 514];
+const plate = (x) => '<ellipse cx="' + (x + 3) + '" cy="588" rx="52" ry="9" fill="url(#lrShadow)"/><ellipse cx="' + x + '" cy="583" rx="48" ry="9.500" fill="#d9cfbd"/><ellipse cx="' + x + '" cy="581" rx="48" ry="9" fill="#fbf7ee"/><ellipse cx="' + x + '" cy="581" rx="31" ry="5.500" fill="#eee6d6"/><ellipse cx="' + x + '" cy="581" rx="44" ry="8" fill="none" stroke="#b8433f" stroke-width="1.6"/>';
+let folds = "";
+for (let x = 480; x < 820; x += 48) folds += "M" + x + ",606Q" + (x - 5) + ",650 " + (x + (x - 640) * .03) + ",694";
+export const LAID =
+  '<path d="M486,640H508L504,790H484ZM772,640H794L798,790H778Z" fill="#6d4627"/>' +
+  '<path d="M494,556H806L840,598H460Z" fill="#fbf5e8"/><path d="M494,556H806L812,563H488Z" fill="#fff" opacity=".7"/><path d="M520,560L500,596M640,558V596M760,560L786,596" stroke="#e3d8c2" stroke-width="2"/>' +
+  '<path d="M460,598H840L846,692Q826,704 806,694T766,694T726,694T686,694T646,694T606,694T566,694T526,694T486,694Q470,702 454,692Z" fill="#efe6d3"/><path d="' + folds + '" fill="none" stroke="#cfc2a8" stroke-width="5" opacity=".6"/><path d="M460,599H840" stroke="#fffdf6" stroke-width="3"/><path d="M456,672H845" stroke="#b8433f" stroke-width="7"/><path d="M456,661H845" stroke="#b8433f" stroke-width="2"/>' +
+  plate(508) + plate(780) +
+  // cutlery and a small fir twig
+  '<path d="M556,586L544,570M716,586L728,572" stroke="#8d949c" stroke-width="3.500" stroke-linecap="round"/>' +
+  '<ellipse cx="734" cy="569" rx="24" ry="5" fill="url(#lrShadow)"/><path d="M720,520H746V564Q733,570 720,564Z" fill="url(#lrCandle)"/><ellipse cx="733" cy="520" rx="13" ry="3.400" fill="#fff6da"/><path d="M732,520V511" stroke="#3a2a1a" stroke-width="2"/><path d="M706,570L758,564M712,569l-7,-7M722,568l-6,-8M744,566l6,-8M752,565l8,-5M728,568l-2,-7" stroke="#3f6a45" stroke-width="3.400" stroke-linecap="round"/><circle cx="716" cy="567" r="4" fill="url(#lrRed)"/><circle cx="748" cy="565" r="4" fill="url(#lrRed)"/>' +
+  '<circle data-s="lrHalo" cx="732" cy="498" r="60" fill="url(#lrWarm)"/><path data-s="lrFlame" d="M0,0C-9,-8 -4,-18 0,-28C5,-18 9,-8 0,0Z" fill="#ffce58"/>';
+
 export const GLOW = '<rect x="-80" y="-60" width="1440" height="840" fill="url(#lrGlow)" style="pointer-events:none"/>';
 
 /** `n` holds the nodes by data-s name. With `calm` they hold still. */
-export function alive(n, calm) {
+export function alive(n, calm, candle = [588, 527]) {
   return (time) => {
     const t = calm ? 0 : time;
     n.lrSnowFar.setAttribute("transform", "translate(" + n1(Math.sin(t * .5) * 8) + "," + n1(80 + (t * 24) % FALL) + ")");
     n.lrSnowNear.setAttribute("transform", "translate(" + n1(Math.sin(t * .7 + 1) * 12) + "," + n1(80 + (t * 42) % FALL) + ")");
     for (let i = 0; i < 4; i++) n["lrBulbs" + i].setAttribute("opacity", (.72 + .28 * Math.sin(t * 1.3 + i * 1.6)).toFixed(2));
     const w = Math.sin(t * 9) * .5 + Math.sin(t * 5.3) * .5;
-    n.lrFlame.setAttribute("transform", "translate(588,527) rotate(" + n1(w * 5) + ") scale(1," + (1 + w * .08).toFixed(3) + ")");
+    n.lrFlame.setAttribute("transform", "translate(" + candle + ") rotate(" + n1(w * 5) + ") scale(1," + (1 + w * .08).toFixed(3) + ")");
     n.lrHalo.setAttribute("opacity", (.7 + w * .12).toFixed(2));
   };
 }

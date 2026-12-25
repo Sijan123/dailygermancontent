@@ -3,7 +3,8 @@
  *
  * Every story brings its own people, so a scene passes a look with each name:
  *   { size, skin, blush, hair, style: "bun|long|short|tails", coat, dark, lit, trim,
- *     trousers, boots, hand, scarf, hat, hatDark, glasses: true, buttons }
+ *     trousers, boots, hand, scarf, hat, hatDark, glasses: true, buttons,
+ *     cap: a peaked cap that is always on, moustache: a colour }
  * A figure stands with its feet at 0,0 and faces right; `dir: -1` turns it round.
  * At size 1 it is about 330 units tall, a child is about .7. Arms are one curved
  * sleeve with a round hand, so there are no elbows and fingers to go wrong.
@@ -34,6 +35,8 @@ export function toon(name, c) {
         '<path d="M24,4C32,6 34,15 25,16" fill="none" stroke="#7a3c22" stroke-width="3" stroke-linecap="round" opacity=".65"/><path data-t="mouth" fill="#6b1f22" stroke="#6b2a22" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path data-t="tongue" fill="#dd7a76"/></g>' + hairFront +
       '<path d="M-57,-10C-64,-58 -28,-78 8,-72C40,-68 58,-44 52,-18C40,-40 18,-46 -4,-40C-24,-36 -44,-30 -46,4Z" fill="' + c.hair + '"/><path d="M-44,-28C-34,-52 -8,-62 14,-58M-46,-14C-36,-38 -14,-48 8,-48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".25"/>' +
       (c.glasses ? '<g fill="none" stroke="#4b3a30" stroke-width="3.6"><circle cx="9" cy="-5" r="16.5"/><circle cx="43" cy="-5" r="14.5"/><path d="M25,-7Q27,-10 29,-7M-8,-7L-46,-12"/></g>' : "") +
+      (c.moustache ? '<g data-t="stache"><path d="M25,15C16,9 4,13 -1,24C8,28 18,26 25,21C32,26 42,28 50,23C45,12 34,9 25,15Z" fill="' + c.moustache + '" stroke="#0002" stroke-width="2"/></g>' : "") +
+      (c.cap ? '<path d="M-56,-28C-66,-66 -40,-92 4,-90C46,-90 68,-68 58,-32Z" fill="' + c.cap + '"/><path d="M-50,-58C-20,-74 30,-76 58,-58" fill="none" stroke="#fff" stroke-width="4" opacity=".18"/><path d="M-57,-44C-20,-56 26,-56 59,-46L58,-26C30,-36 -20,-36 -55,-24Z" fill="' + c.dark + '"/><path d="M16,-34C44,-38 76,-34 88,-18C66,-24 40,-24 18,-22Z" fill="#1d2430"/><circle cx="30" cy="-52" r="8" fill="#e8c35c"/>' : "") +
       '<g data-t="hat"><path d="M-60,-18C-62,-74 -30,-92 4,-90C40,-88 60,-62 58,-22Z" fill="' + c.hat + '"/><path d="M-34,-26C-38,-60 -24,-80 -8,-88M0,-26C-2,-60 0,-78 4,-90M30,-26C34,-56 26,-76 14,-88" fill="none" stroke="' + c.hatDark + '" stroke-width="3" opacity=".7"/><rect x="-64" y="-36" width="126" height="24" rx="12" fill="' + c.hat + '" stroke="' + c.hatDark + '" stroke-width="3"/><circle cx="2" cy="-98" r="15" fill="' + c.scarf + '"/><circle cx="6" cy="-102" r="6" fill="#fff" opacity=".45"/></g>' +
     '</g><g data-t="scarf"><path d="M-38,-236C-14,-222 22,-222 42,-236L44,-216C20,-200 -18,-200 -42,-216Z" fill="' + c.scarf + '"/><path d="M-26,-216L-34,-160L-12,-158L-8,-212Z" fill="' + c.scarf + '"/><path d="M-32,-170L-13,-168M-38,-218C-14,-204 22,-204 42,-218" stroke="#0002" stroke-width="3" fill="none"/></g>' +
     leg("N") + '<g data-t="skirt"><path d="M-62,-100C-30,-88 34,-88 62,-100L62,-84C34,-72 -30,-72 -62,-84Z" fill="' + c.coat + '"/><path d="M-62,-92C-30,-80 34,-80 62,-92V-78C34,-66 -30,-66 -62,-78Z" fill="' + c.trim + '"/></g>' + arm("N") + '</g></g>';
@@ -48,7 +51,7 @@ function parts(root) {
 /**
  * Returns pose(p). p: x y dir; step 0..1 how much it walks, stride the phase;
  * hop (up), lean, tilt; near far: mittens, measured from the shoulder, +x ahead;
- * eyes lookX lookY brow (up) worry smile, mouth [open wide round]; hat 0 or 1 (hat and scarf).
+ * eyes lookX lookY brow (up) worry smile, mouth [open wide round]; hat 0 or 1 (hat and scarf), scarf 1 (without the hat).
  * Returns the mittens' places in the picture: { near: [x, y], far: [x, y] }.
  */
 export function toonPuppet(svg, name, look) {
@@ -58,7 +61,7 @@ export function toonPuppet(svg, name, look) {
     const step = p.step || 0, ph = p.stride || 0, bob = Math.abs(Math.sin(ph)) * 7 * step, up = (p.hop || 0) + bob;
     root.setAttribute("transform", "translate(" + f(p.x) + "," + f(p.y) + ") scale(" + size * p.dir + "," + size + ")");
     k.hat.style.display = p.hat ? "" : "none";
-    k.scarf.style.display = p.hat ? "" : "none";
+    k.scarf.style.display = p.hat || p.scarf ? "" : "none";
     set("shadow", "transform", "scale(" + f(1 - Math.min(.5, (p.hop || 0) / 160)) + ")");
     set("all", "transform", "translate(0," + f(-up) + ")");
     [["N", 0, -17], ["F", Math.PI, 15]].forEach(([s, o, hip]) => {
@@ -145,5 +148,58 @@ export function foxPuppet(svg) {
     const open = p.eyes > .25;
     k.eye.style.display = open ? "" : "none"; k.lid.style.display = open ? "none" : "";
     set("lip", "d", "M74,3C62,8 52," + f(8 - (p.smile || 0) * 2) + " 44," + f(8 - (p.smile || 0) * 7));
+  };
+}
+
+/* ---- a hedgehog ---- */
+
+const BACK = "#7a563d", BACKDARK = "#4d3324", CREAM = "#f3dcb9";
+const prickles = (rx, ry, from, to, count, depth) => {
+  let d = "";
+  for (let i = 0; i <= count * 2; i++) {
+    const a = (from + (to - from) * i / (count * 2)) * Math.PI / 180, k = i % 2 ? 1 + depth : 1;
+    d += (i ? "L" : "M") + f(Math.cos(a) * rx * k) + "," + f(Math.sin(a) * ry * k);
+  }
+  return d;
+};
+export const LEAVES = { red: ["#c4472f", "#8d2c1d"], yellow: ["#f0b93a", "#b57d1c"], brown: ["#b0713a", "#754521"] };
+/** An autumn leaf, about 44 long, its stalk at 0,0. */
+export const leafShape = ([tone, dark]) => '<path d="M0,0L-3,-10C-20,-8 -22,-20 -15,-24C-22,-32 -12,-38 -8,-34C-8,-42 -3,-46 0,-50C3,-46 8,-42 8,-34C12,-38 22,-32 15,-24C22,-20 20,-8 3,-10Z" fill="' + tone + '" stroke="' + dark + '" stroke-width="2" stroke-linejoin="round"/><path d="M0,2V-40M0,-14L-12,-20M0,-14L12,-20M0,-26L-8,-32M0,-26L8,-32" stroke="' + dark + '" stroke-width="2" stroke-linecap="round" fill="none"/>';
+
+/** Stands upright on 0,0, faces right, about 120 tall. */
+export function hedgehog() {
+  const foot = (k, x) => '<ellipse data-t="' + k + '" cx="' + x + '" cy="-5" rx="14" ry="7" fill="#c99768" stroke="' + BACKDARK + '" stroke-width="2"/>';
+  return '<g data-toon="hedgehog"><ellipse data-t="shadow" rx="50" ry="8" fill="#141c33" opacity=".35"/><g data-t="all">' + foot("f2", 16) +
+    '<path d="' + prickles(47, 52, 62, 318, 15, .17) + 'L14,-20L20,30Z" transform="translate(-6,-58)" fill="' + BACK + '" stroke="' + BACKDARK + '" stroke-width="3" stroke-linejoin="round"/>' +
+    '<g transform="translate(-6,-58)" fill="none" stroke-linecap="round" stroke-width="3">' + [[-30, -26], [-38, -4], [-32, 18], [-16, -38], [-20, -14], [-22, 6], [-14, 28], [-6, -24], [-8, -2]].map(([x, y], i) => '<path d="M' + x + "," + y + "l" + f(x * .22 - 3) + "," + f(y * .2 - 3) + '" stroke="' + (i % 2 ? "#c79a6d" : BACKDARK) + '"/>').join("") + '</g>' +
+    '<path d="M6,-74C32,-70 40,-40 32,-18C28,-6 6,-4 -4,-10C-14,-24 -12,-60 6,-74Z" fill="' + CREAM + '"/><path d="M-4,-10C6,-4 28,-6 32,-18C22,-14 6,-14 -8,-22Z" fill="#b98a5c" opacity=".35"/>' + foot("f1", 4) +
+    '<g data-t="leaves"><g data-t="lred" transform="translate(-44,-76) rotate(-62)">' + leafShape(LEAVES.red) + '</g><g data-t="lyellow" transform="translate(-48,-46) rotate(-98)">' + leafShape(LEAVES.yellow) + '</g><g data-t="lbrown" transform="translate(-26,-100) rotate(-26)">' + leafShape(LEAVES.brown) + '</g></g>' +
+    '<g data-t="arm"><path d="M10,-46L30,-40" stroke="#c99768" stroke-width="11" stroke-linecap="round"/><g data-t="ticket"><rect x="22" y="-62" width="40" height="25" rx="3" fill="#fff3cf" stroke="#c4472f" stroke-width="3" transform="rotate(-8 40 -50)"/><path d="M30,-50h22M31,-44h14" stroke="#c4472f" stroke-width="2.5"/></g><circle cx="31" cy="-40" r="7" fill="#d9ab7c"/></g>' +
+    '<g data-t="head"><circle cx="-14" cy="-22" r="11" fill="#b98a5c" stroke="' + BACKDARK + '" stroke-width="2.5"/><circle cx="-13" cy="-21" r="5.500" fill="#e0a98a"/>' +
+      '<path d="M-20,-8C-20,-30 4,-38 20,-28C32,-20 40,-10 54,-6C60,-3 58,6 50,8C36,12 20,20 2,18C-12,16 -20,6 -20,-8Z" fill="' + CREAM + '"/><path d="M-18,-22L-8,-40L2,-30L14,-42L18,-28C4,-34 -8,-30 -18,-14Z" fill="' + BACK + '" stroke="' + BACKDARK + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<ellipse cx="6" cy="6" rx="8" ry="5" fill="#e58f6c" opacity=".55"/><circle cx="55" cy="-3" r="7" fill="#2a1a14"/><circle cx="57" cy="-5.500" r="2" fill="#fff" opacity=".8"/>' +
+      '<path data-t="mouth" fill="#6b1f22" stroke="#5c3322" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<g data-t="eye"><circle cx="19" cy="-10" r="7.500" fill="#2a1a14"/><circle cx="21.500" cy="-13" r="2.6" fill="#fff"/></g><path data-t="lid" d="M11,-9Q19,-3 27,-9" fill="none" stroke="#2a1a14" stroke-width="3" stroke-linecap="round"/><path data-t="brow" d="M11,-24Q19,-28 26,-23" fill="none" stroke="' + BACKDARK + '" stroke-width="3" stroke-linecap="round"/></g></g></g>';
+}
+
+/**
+ * pose(p): x y dir size step stride; tilt, eyes, worry 0..1, smile, mouth [open wide round], cold (0..1, trembles),
+ * arm (degrees, minus is up), ticket, red yellow brown: the leaves on its back, shadow.
+ */
+export function hedgehogPuppet(svg) {
+  const root = svg.querySelector('[data-toon="hedgehog"]'), k = parts(root);
+  const set = (key, a, v) => k[key].setAttribute(a, v), show = (key, on) => { k[key].style.display = on ? "" : "none"; };
+  return function pose(p) {
+    const st = p.step || 0, ph = p.stride || 0, up = Math.abs(Math.sin(ph)) * 6 * st, shake = (p.cold || 0) * Math.sin(p.time * 46) * 1.6;
+    root.setAttribute("transform", "translate(" + f(p.x + shake) + "," + f(p.y) + ") scale(" + (p.size * p.dir).toFixed(3) + "," + p.size.toFixed(3) + ")");
+    set("all", "transform", "translate(0," + f(-up - (p.hop || 0)) + ") rotate(" + f(Math.sin(ph) * 5 * st + (p.lean || 0)) + ")");
+    set("f1", "cy", f(-5 - Math.max(0, Math.sin(ph)) * 8 * st)); set("f2", "cy", f(-5 - Math.max(0, -Math.sin(ph)) * 8 * st));
+    set("head", "transform", "translate(14,-82) rotate(" + f(p.tilt || 0) + ")");
+    set("arm", "transform", "rotate(" + f((p.arm || 0) + Math.sin(ph) * 14 * st) + ",10,-46)");
+    show("ticket", !!p.ticket); show("lred", !!p.red); show("lyellow", !!p.yellow); show("lbrown", !!p.brown); show("shadow", p.shadow !== 0);
+    show("eye", p.eyes > .25); show("lid", p.eyes <= .25);
+    set("brow", "transform", "translate(0," + f(-(p.brow || 0) * 3) + ") rotate(" + f(-(p.worry || 0) * 20) + ",19,-24)");
+    const open = (p.mouth || [0])[0], sm = (p.smile == null ? .4 : p.smile) * 4;
+    set("mouth", "d", "M28," + f(9 - sm * .4) + "Q36," + f(10 + sm - open * 2) + " 46," + f(6 - sm * .5) + "Q" + f(38) + "," + f(10 + sm * 1.1 + open * 17) + " 28," + f(9 - sm * .4) + "Z");
   };
 }

@@ -1,0 +1,210 @@
+{
+ "title": "Das Licht auf dem Meer",
+ "titleEn": "The light on the sea",
+ "level": "A2.2",
+ "parts": [
+  {
+   "from": 1,
+   "de": "Jemand antwortet",
+   "en": "Somebody answers"
+  },
+  {
+   "from": 8,
+   "de": "Einmal, zweimal, dreimal",
+   "en": "Once, twice, three times"
+  },
+  {
+   "from": 14,
+   "de": "Der Sturm",
+   "en": "The storm"
+  },
+  {
+   "from": 21,
+   "de": "Etwas im Wasser",
+   "en": "Something in the water"
+  },
+  {
+   "from": 25,
+   "de": "Zwei Lampen",
+   "en": "Two lamps"
+  }
+ ],
+ "voices": {
+  "Fenja": "Tanja"
+ },
+ "lines": [
+  {
+   "s": "Erzähler",
+   "de": "Fenja wohnt in einem Leuchtturm. Jeden Abend macht sie das große Licht an.",
+   "en": "Fenja lives in a lighthouse. Every evening she switches on the big light."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Früher hatte der Turm zwei Lampen. Aber eine ist bei einem Sturm ins Meer gefallen.",
+   "en": "The tower used to have two lamps. But one of them fell into the sea in a storm."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Abends ist es sehr still. Fenja spricht nur mit dem Meer.",
+   "en": "In the evenings it's very quiet. The sea is the only one Fenja talks to."
+  },
+  {
+   "s": "Fenja",
+   "de": "Gute Nacht, Meer! Schlaf gut!",
+   "en": "Good night, sea! Sleep well!"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Dann macht sie das Licht kurz aus und wieder an, genau einmal.",
+   "en": "Then she turns the light off for a moment and on again, exactly once."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Aber heute antwortet jemand! Weit draußen blinkt ein kleines Licht, auch einmal.",
+   "en": "But tonight somebody answers! Far out, a small light blinks, once as well."
+  },
+  {
+   "s": "Fenja",
+   "de": "Nanu? Wer ist denn da?",
+   "en": "Hello, what's this? Who's there?"
+  },
+  {
+   "s": "Erzähler",
+   "de": "In der zweiten Nacht blinkt Fenja zweimal. Und das kleine Licht blinkt auch zweimal.",
+   "en": "On the second night Fenja blinks twice. And the small light blinks twice, too."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Es ist jetzt schon näher. Aber Fenja sieht kein Schiff.",
+   "en": "It's closer now. But Fenja can't see a ship."
+  },
+  {
+   "s": "Fenja",
+   "de": "Kein Schiff und kein Boot? Das ist komisch!",
+   "en": "No ship and no boat? That's strange!"
+  },
+  {
+   "s": "Erzähler",
+   "de": "In der dritten Nacht blinkt sie dreimal. Und dreimal kommt die Antwort.",
+   "en": "On the third night she blinks three times. And three times the answer comes."
+  },
+  {
+   "s": "Fenja",
+   "de": "Bist du auch allein da draußen?",
+   "en": "Are you alone out there, too?"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Aber da geht das kleine Licht aus. Und dann kommt der Wind.",
+   "en": "But then the small light goes out. And then comes the wind."
+  },
+  {
+   "s": "Erzähler",
+   "de": "In der vierten Nacht ist der Sturm da. Die Wellen sind so hoch wie Häuser.",
+   "en": "On the fourth night the storm is here. The waves are as high as houses."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Plötzlich gibt es einen lauten Knall. Die große Lampe ist kaputt!",
+   "en": "Suddenly there's a loud bang. The big lamp is broken!"
+  },
+  {
+   "s": "Fenja",
+   "de": "Oh nein! Ohne Licht sehen die Schiffe die Felsen nicht!",
+   "en": "Oh no! Without a light the ships can't see the rocks!"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Und da kommt schon ein Schiff! Es fährt direkt auf die Felsen zu.",
+   "en": "And here comes a ship already! It's heading straight for the rocks."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Fenja nimmt ihre kleine Laterne und läuft schnell die Treppe hinunter.",
+   "en": "Fenja takes her little lantern and runs quickly down the stairs."
+  },
+  {
+   "s": "Fenja",
+   "de": "Halt! Fahren Sie nicht weiter! Hier sind Felsen!",
+   "en": "Stop! Don't go any further! There are rocks here!"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Aber ihre Laterne ist viel zu klein. Niemand sieht sie.",
+   "en": "But her lantern is much too small. Nobody sees it."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Da blinkt etwas im Wasser: einmal, zweimal, dreimal, viermal!",
+   "en": "Then something blinks in the water: once, twice, three times, four times!"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Es ist kein Schiff. Es ist ein Wal! Und in seinem Maul ist es ganz hell.",
+   "en": "It isn't a ship. It's a whale! And inside its mouth it's shining bright."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Der Wal schwimmt vor die Felsen und macht sein Maul weit auf.",
+   "en": "The whale swims in front of the rocks and opens its mouth wide."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Jetzt sieht der Kapitän die Felsen. Das Schiff fährt langsam vorbei, und alle sind in Sicherheit.",
+   "en": "Now the captain sees the rocks. The ship sails slowly past, and everyone is safe."
+  },
+  {
+   "s": "Fenja",
+   "de": "Du bist das also! Aber Moment, das ist ja meine alte Lampe!",
+   "en": "So it's you! But wait, that's my old lamp!"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Der Wal hat sie vor vielen Jahren im Meer gefunden. Jetzt bringt er sie zurück.",
+   "en": "The whale found it in the sea many years ago. Now he's bringing it back."
+  },
+  {
+   "s": "Fenja",
+   "de": "Danke! Aber jetzt hast du ja kein Licht mehr.",
+   "en": "Thank you! But now you haven't got a light any more."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Fenja denkt kurz nach. Dann gibt sie ihm ihre kleine Laterne.",
+   "en": "Fenja thinks for a moment. Then she gives him her little lantern."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Seitdem leuchtet der Turm wieder, und die Schiffe fahren sicher nach Hause.",
+   "en": "Since then the tower has been shining again, and the ships sail home safely."
+  },
+  {
+   "s": "Fenja",
+   "de": "Gute Nacht, Meer! Und gute Nacht, mein Freund!",
+   "en": "Good night, sea! And good night, my friend!"
+  },
+  {
+   "s": "Erzähler",
+   "de": "Sie macht das Licht kurz aus und wieder an. Und weit draußen blinkt es zurück, genau einmal.",
+   "en": "She turns the light off for a moment and on again. And far out something blinks back, exactly once."
+  },
+  {
+   "s": "Erzähler",
+   "de": "Das heißt: Schlaf gut, Fenja!",
+   "en": "That means: Sleep well, Fenja!"
+  }
+ ],
+ "delivery": {
+  "16": {
+   "rate": "+2%",
+   "pitch": "+5Hz"
+  },
+  "19": {
+   "rate": "+2%",
+   "pitch": "+8Hz"
+  },
+  "32": {
+   "rate": "-12%"
+  }
+ }
+}

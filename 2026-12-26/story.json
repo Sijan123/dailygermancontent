@@ -1,0 +1,108 @@
+{
+ "date": "2026-12-26",
+ "title": "Nur noch Senf",
+ "titleEn": "Nothing left but mustard",
+ "level": "A2.2",
+ "voices": {
+  "Frau Kessler": "Amala"
+ },
+ "lines": [
+  {
+   "s": "Jonas",
+   "de": "Lena, kommst du mit? Ich gehe schnell einkaufen.",
+   "en": "Lena, are you coming? I'm just popping to the shops."
+  },
+  {
+   "s": "Lena",
+   "de": "Einkaufen? Aber heute ist doch alles zu!",
+   "en": "Shopping? But everything's closed today!"
+  },
+  {
+   "s": "Jonas",
+   "de": "Quatsch, heute ist Samstag. Weihnachten war gestern!",
+   "en": "Nonsense, it's Saturday. Christmas was yesterday!"
+  },
+  {
+   "s": "Lena",
+   "de": "Gestern war der erste Weihnachtstag. Und heute ist der zweite!",
+   "en": "Yesterday was the first day of Christmas. And today is the second!"
+  },
+  {
+   "s": "Jonas",
+   "de": "Oh nein, der zweite Weihnachtstag! Den habe ich total vergessen.",
+   "en": "Oh no, the second day of Christmas! I completely forgot about it."
+  },
+  {
+   "s": "Lena",
+   "de": "Und morgen ist Sonntag. Du kannst also erst am Montag wieder einkaufen.",
+   "en": "And tomorrow's Sunday. So you can't go shopping again until Monday."
+  },
+  {
+   "s": "Jonas",
+   "de": "Erst am Montag? Aber mein Kühlschrank ist leer!",
+   "en": "Not until Monday? But my fridge is empty!"
+  },
+  {
+   "s": "Lena",
+   "de": "Ganz leer? Mach mal auf! Wenn wir Glück haben, finden wir noch etwas.",
+   "en": "Completely empty? Open it up! If we're lucky, we'll still find something."
+  },
+  {
+   "s": "Jonas",
+   "de": "Siehst du? Eine halbe Zitrone und ein großes Glas Senf.",
+   "en": "You see? Half a lemon and a big jar of mustard."
+  },
+  {
+   "s": "Lena",
+   "de": "Na toll. Wenn man nur Senf hat, hat man nichts!",
+   "en": "Oh, great. If all you've got is mustard, you've got nothing!"
+  },
+  {
+   "s": "Jonas",
+   "de": "Moment, es klingelt! Wer kann das sein?",
+   "en": "Hang on, that's the doorbell! Who could that be?"
+  },
+  {
+   "s": "Frau Kessler",
+   "de": "Hallo, hier ist Frau Kessler von nebenan! Haben Sie vielleicht etwas Senf für mich?",
+   "en": "Hello, it's Mrs Kessler from next door! Do you happen to have some mustard for me?"
+  },
+  {
+   "s": "Lena",
+   "de": "Senf? Ja! Wir haben nur Senf!",
+   "en": "Mustard? Yes! Mustard is all we have!"
+  },
+  {
+   "s": "Frau Kessler",
+   "de": "Wunderbar! Wenn Sie mir Senf geben, bringe ich Ihnen Würstchen und Kartoffelsalat. Ich habe viel zu viel gekocht!",
+   "en": "Wonderful! If you give me some mustard, I'll bring you sausages and potato salad. I've cooked far too much!"
+  },
+  {
+   "s": "Jonas",
+   "de": "Siehst du, Lena? Wenn man Senf hat, hat man alles!",
+   "en": "You see, Lena? If you've got mustard, you've got everything!"
+  }
+ ],
+ "delivery": {
+  "2": {
+   "rate": "-2%",
+   "pitch": "+5Hz"
+  },
+  "5": {
+   "rate": "-3%",
+   "pitch": "+4Hz"
+  },
+  "12": {
+   "rate": "-4%",
+   "pitch": "-6Hz"
+  },
+  "13": {
+   "rate": "+2%",
+   "pitch": "+7Hz"
+  },
+  "14": {
+   "rate": "-4%",
+   "pitch": "-6Hz"
+  }
+ }
+}

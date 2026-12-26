@@ -32,7 +32,11 @@ date in Germany (`TZ=Europe/Berlin date +%F`).
   people from a look you pass in, and a fox: add other animals there. A place goes in
   `engine/places/`. `cabin.js` has an autumn and winter outside, night woods, a warm room;
   `nightbus.js` a town at night, a bus stop, playground, station, pond and the inside of a
-  bus. The animals so far are a fox and a hedgehog. A look can have a `cap` and a `moustache`.
+  bus. `lighthouse.js` the sea in calm and storm, a lamp room, stairs, rocks and the
+  sea floor. The animals so far are a fox, a hedgehog and a whale (it can carry something in its
+  mouth). A look can have a `cap` and a `moustache`; `fringe: false` keeps hair off the eyes.
+- A near hand higher than about [50, 0] covers the face: wave, point and hold things up with
+  the far one.
 - Show it, do not only say it: things leave prints, breath steams, hands do the work.
 - Sound: export `sounds(T)`; see `engine/sounds.js` and add makers there. Beds at .05 to .4,
   cues at .2 to .5, each on the word or movement it belongs to. Every place has its own bed.
@@ -72,7 +76,8 @@ date in Germany (`TZ=Europe/Berlin date +%F`).
 - They look at whoever speaks or at the thing being handled. The listener reacts.
 - Put a new place in `engine/places/` so later days can use it again: `livingroom.js`
   is there, with its tree and snow, and with `LAID` instead of `TABLE` the table is set for
-  a meal. The train is still inside its own scene.js. Keep the train's level of light, texture and depth.
+  a meal. `kitchen.js` is for people standing at a worktop, with a fridge that opens and a flat door with
+  a bell. A third person can be a voice behind that door, with a speech bubble (2026-12-26). The train is still inside its own scene.js. Keep the train's level of light, texture and depth.
 - Gradient and clip ids must be unique on the page. No SVG filters on anything that
   moves: they make playback stutter.
 - Three or four noun labels, placed so they cover no face and stay inside the shot.

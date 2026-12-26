@@ -4,7 +4,7 @@
  * Every story brings its own people, so a scene passes a look with each name:
  *   { size, skin, blush, hair, style: "bun|long|short|tails", coat, dark, lit, trim,
  *     trousers, boots, hand, scarf, hat, hatDark, glasses: true, buttons,
- *     cap: a peaked cap that is always on, moustache: a colour }
+ *     fringe: false for a free forehead, cap: a peaked cap that is always on, moustache: a colour }
  * A figure stands with its feet at 0,0 and faces right; `dir: -1` turns it round.
  * At size 1 it is about 330 units tall, a child is about .7. Arms are one curved
  * sleeve with a round hand, so there are no elbows and fingers to go wrong.
@@ -22,7 +22,7 @@ export function toon(name, c) {
     : c.style === "tails" ? '<path d="M-44,8C-82,2 -96,34 -86,66C-70,74 -46,52 -40,28Z" fill="' + c.hair + '"/><circle cx="-47" cy="17" r="8" fill="' + c.scarf + '"/>'
     : c.style === "bun" ? '<circle data-t="bun" cx="-46" cy="-46" r="27" fill="' + c.hair + '"/><path data-t="bunline" d="M-62,-54C-52,-66 -36,-62 -34,-48M-64,-42C-54,-36 -46,-38 -42,-46" fill="none" stroke="#0002" stroke-width="3"/>' : "";
   const hairFront = c.style === "short" ? '<path d="M-54,-16C-58,6 -52,22 -44,28C-38,14 -38,-2 -34,-16Z" fill="' + c.hair + '"/>'
-    : '<path d="M-54,-16C-56,14 -52,34 -42,40C-36,18 -32,0 -20,-18Z" fill="' + c.hair + '"/><path d="M-30,-18C-8,-10 20,-12 44,-20L48,-8C40,-14 24,-6 6,-10C-6,-6 -22,-6 -32,-8Z" fill="' + c.hair + '"/>';
+    : '<path d="M-54,-16C-56,14 -52,34 -42,40C-36,18 -32,0 -20,-18Z" fill="' + c.hair + '"/><path d="M-30,-18C-8,-10 20,-12 44,-20L48,-8C40,-14 24,-6 6,-10C-6,-6 -22,-6 -32,-8Z" fill="' + (c.fringe === false ? "none" : c.hair) + '"/>';
   return '<g data-toon="' + name + '"><ellipse data-t="shadow" rx="62" ry="10" fill="#6f86ad" opacity=".35"/><g data-t="all">' +
     leg("F") + arm("F") + '<g data-t="body">' +
       '<path d="M-38,-226C-56,-190 -62,-120 -62,-84C-30,-72 34,-72 62,-84C62,-120 54,-190 36,-226C14,-238 -18,-238 -38,-226Z" fill="' + c.coat + '"' + line + '/>' +
@@ -201,5 +201,42 @@ export function hedgehogPuppet(svg) {
     set("brow", "transform", "translate(0," + f(-(p.brow || 0) * 3) + ") rotate(" + f(-(p.worry || 0) * 20) + ",19,-24)");
     const open = (p.mouth || [0])[0], sm = (p.smile == null ? .4 : p.smile) * 4;
     set("mouth", "d", "M28," + f(9 - sm * .4) + "Q36," + f(10 + sm - open * 2) + " 46," + f(6 - sm * .5) + "Q" + f(38) + "," + f(10 + sm * 1.1 + open * 17) + " 28," + f(9 - sm * .4) + "Z");
+  };
+}
+
+/* ---- a whale ---- */
+
+const HIDE = "#86a9c4", HIDEDARK = "#34557a", HIDELIT = "#c3dbea", BELLY = "#e6eef2";
+
+/** Floats with the water line at 0,0 and faces right, about 480 long; draw the water over its lower half. `holds` is what it carries in its mouth, standing on 0,0. */
+export function whale(holds = "") {
+  let folds = "";
+  for (let i = 0; i < 6; i++) folds += "M" + (62 + i * 6) + "," + (-34 + i * 13) + "Q" + (140 - i * 4) + "," + (-34 + i * 15) + " " + (206 - i * 15) + "," + (-42 + i * 15);
+  return '<defs><radialGradient id="toonWhaleGlow"><stop offset="0" stop-color="#fff6cf"/><stop offset=".35" stop-color="#ffdc7e" stop-opacity=".7"/><stop offset="1" stop-color="#ffc24d" stop-opacity="0"/></radialGradient></defs><g data-toon="whale"><g data-t="all">' +
+    '<g data-t="tail"><path d="M60,26C20,18 -6,2 -28,-22C-58,-20 -92,-36 -104,-74C-78,-84 -46,-74 -30,-52C-28,-80 -8,-106 24,-108C30,-74 16,-46 -4,-32C18,-16 44,-12 70,-14Z" fill="' + HIDE + '" stroke="' + HIDEDARK + '" stroke-width="4" stroke-linejoin="round"/><path d="M-90,-70C-70,-68 -48,-54 -34,-38M16,-98C16,-74 4,-54 -10,-42" fill="none" stroke="' + HIDELIT + '" stroke-width="4" stroke-linecap="round" opacity=".6"/></g>' +
+    '<path data-t="gullet" fill="#7a2b3c"/><circle data-t="glow" r="150" fill="url(#toonWhaleGlow)"/><g data-t="holds">' + holds + '</g>' +
+    '<g data-t="jaw"><path d="M30,-50C90,-40 170,-44 226,-62C236,-10 170,58 50,70H-60C-30,40 0,-10 30,-50Z" fill="' + BELLY + '" stroke="' + HIDEDARK + '" stroke-width="4" stroke-linejoin="round"/><path d="' + folds + '" fill="none" stroke="#a9bccb" stroke-width="3.500" stroke-linecap="round"/></g>' +
+    '<path d="M-262,-34C-196,-62 -150,-164 26,-168C152,-170 232,-122 230,-62C172,-44 92,-40 30,-50C6,-24 0,30 -20,72H-190C-214,30 -238,-4 -262,-34Z" fill="' + HIDE + '" stroke="' + HIDEDARK + '" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M-150,-110C-90,-150 -20,-156 50,-154M80,-150C110,-146 136,-138 156,-128" fill="none" stroke="' + HIDELIT + '" stroke-width="8" stroke-linecap="round" opacity=".6"/><g fill="' + HIDELIT + '" opacity=".45"><circle cx="-110" cy="-70" r="9"/><circle cx="-78" cy="-94" r="6"/><circle cx="-130" cy="-44" r="6"/><circle cx="-60" cy="-52" r="8"/></g>' +
+    '<path d="M-60,-6C-40,-20 -14,-16 -6,0C-22,44 -58,66 -92,62C-88,34 -76,10 -60,-6Z" fill="' + HIDEDARK + '"/>' +
+    '<ellipse cx="62" cy="-66" rx="17" ry="9" fill="#d98a86" opacity=".5"/><g data-t="eye"><ellipse cx="92" cy="-92" rx="11" ry="13" fill="#1c2433"/><circle cx="96" cy="-97" r="4.500" fill="#fff"/><circle cx="89" cy="-86" r="2" fill="#fff" opacity=".7"/></g><path data-t="lid" d="M80,-92Q92,-82 104,-92" fill="none" stroke="#1c2433" stroke-width="4" stroke-linecap="round"/><path data-t="brow" d="M78,-114Q92,-122 106,-115" fill="none" stroke="' + HIDEDARK + '" stroke-width="5" stroke-linecap="round"/>' +
+    '</g></g>';
+}
+
+/** pose(p): x y dir size; open 0..1 its mouth, light 0..1 how it shines inside, eyes, brow, wag (degrees), tilt. Returns where the thing in its mouth stands, in the picture. */
+export function whalePuppet(svg) {
+  const root = svg.querySelector('[data-toon="whale"]'), k = parts(root), set = (key, a, v) => k[key].setAttribute(a, v);
+  return function pose(p) {
+    const turn = (p.tilt || 0) - 15 * p.open, gape = 40 * p.open, s = p.size, rad = Math.PI / 180;
+    root.setAttribute("transform", "translate(" + f(p.x) + "," + f(p.y) + ") scale(" + (s * p.dir).toFixed(3) + "," + s.toFixed(3) + ")");
+    set("all", "transform", "rotate(" + f(turn) + ")"); set("jaw", "transform", "rotate(" + f(gape) + ",30,-50)");
+    set("tail", "transform", "translate(-258,-24) rotate(" + f(-turn * .6 + (p.wag || 0)) + ")");
+    const tip = (d, a) => [30 + d * Math.cos(a * rad), -50 + d * Math.sin(a * rad)], low = tip(190, gape), [hx, hy] = tip(128, gape * .86);
+    set("gullet", "d", "M10,-50L220,-64L" + f(low[0]) + "," + f(low[1]) + "Z");
+    k.glow.style.display = p.light > .02 && p.open > .05 ? "" : "none"; set("glow", "opacity", f(Math.min(1, p.light * p.open * 1.2))); set("glow", "transform", "translate(" + f(hx) + "," + f(hy - 30) + ") scale(" + f(.5 + p.open * .7) + ")");
+    k.holds.style.display = p.open > .3 ? "" : "none"; set("holds", "transform", "translate(" + f(hx) + "," + f(hy) + ") rotate(" + f(-turn) + ")");
+    const open = p.eyes > .25; k.eye.style.display = open ? "" : "none"; k.lid.style.display = open ? "none" : ""; set("brow", "transform", "translate(0," + f(-(p.brow || 0) * 4) + ")");
+    const c = Math.cos(turn * rad), q = Math.sin(turn * rad);
+    return [p.x + p.dir * s * (hx * c - hy * q), p.y + s * (hx * q + hy * c)];
   };
 }

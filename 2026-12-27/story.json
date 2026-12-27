@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-27",
+  "title": "Halb acht",
+  "titleEn": "Half past seven",
+  "level": "A2.2",
+  "delivery": {"2": {"rate": "-2%", "pitch": "+4Hz"}, "4": {"rate": "-4%", "pitch": "+4Hz"}, "13": {"rate": "-2%", "pitch": "+5Hz"}, "14": {"rate": "-2%", "pitch": "+6Hz"}},
+  "lines": [
+    {"s": "Jonas", "de": "Hallo, Lena! Siehst du? Heute bin ich sogar fünfzehn Minuten zu früh!", "en": "Hi, Lena! You see? Today I'm actually fifteen minutes early!"},
+    {"s": "Lena", "de": "Zu früh? Jonas, ich warte hier seit halb acht!", "en": "Early? Jonas, I've been waiting here since half past seven!"},
+    {"s": "Jonas", "de": "Seit halb acht? Aber es ist doch erst Viertel nach acht!", "en": "Since “halb acht”? But it's only quarter past eight!"},
+    {"s": "Lena", "de": "Genau! Und deshalb bist du fünfundvierzig Minuten zu spät!", "en": "Exactly! And that's why you're forty-five minutes late!"},
+    {"s": "Jonas", "de": "Quatsch! Du hast geschrieben: Wir treffen uns um halb acht. Und das ist erst in fünfzehn Minuten!", "en": "Nonsense! You wrote: Let's meet at “halb acht”. And that's not for another fifteen minutes!"},
+    {"s": "Lena", "de": "Nein, Jonas! Halb acht ist nicht acht Uhr dreißig. Halb acht ist sieben Uhr dreißig!", "en": "No, Jonas! “Halb acht” isn't eight thirty. “Halb acht” is seven thirty!"},
+    {"s": "Jonas", "de": "Oh nein, wie peinlich! Wenn meine Mutter das auf Englisch sagt, meint sie acht Uhr dreißig.", "en": "Oh no, how embarrassing! When my mum says “half eight” in English, she means eight thirty."},
+    {"s": "Lena", "de": "Auf Deutsch ist die achte Stunde dann erst halb voll. Sie geht von sieben bis acht.", "en": "In German, the eighth hour is only half full at that point. It goes from seven to eight."},
+    {"s": "Jonas", "de": "Halb voll, halb acht. Jetzt verstehe ich das! Aber hat der Film schon angefangen?", "en": "Half full, “halb acht”. Now I get it! But has the film started already?"},
+    {"s": "Lena", "de": "Na klar, um acht! Und das Popcorn ist auch weg. Ich habe alles allein gegessen, weil ich so sauer war.", "en": "Of course, at eight! And the popcorn's gone too. I ate it all by myself because I was so cross."},
+    {"s": "Jonas", "de": "Das tut mir wirklich leid. Zeig mal die Karten! Vielleicht läuft der Film heute noch einmal.", "en": "I'm really sorry. Let me see the tickets! Maybe the film's on again later today."},
+    {"s": "Lena", "de": "Hier, bitte. Nein, warte mal! Da steht ja: Beginn zwanzig Uhr dreißig!", "en": "Here you are. No, wait a minute! It says here: starts at twenty thirty!"},
+    {"s": "Jonas", "de": "Zwanzig Uhr dreißig? Das ist doch halb neun! Der Film fängt erst in fünfzehn Minuten an!", "en": "Twenty thirty? But that's half past eight! The film doesn't start for another fifteen minutes!"},
+    {"s": "Lena", "de": "Oh nein! Ich war so sicher, dass er um acht anfängt! Dann war ich ja viel zu früh!", "en": "Oh no! I was so sure that it started at eight! So I was the one who was far too early!"},
+    {"s": "Jonas", "de": "Und ich bin pünktlich! Komm, bis halb neun hole ich uns neues Popcorn. Und diesmal teilen wir!", "en": "And I'm right on time! Come on, I'll get us some new popcorn before half past eight. And this time we share!"}
+  ]
+}

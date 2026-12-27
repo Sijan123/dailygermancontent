@@ -33,7 +33,8 @@ date in Germany (`TZ=Europe/Berlin date +%F`).
   `engine/places/`. `cabin.js` has an autumn and winter outside, night woods, a warm room;
   `nightbus.js` a town at night, a bus stop, playground, station, pond and the inside of a
   bus. `lighthouse.js` the sea in calm and storm, a lamp room, stairs, rocks and the
-  sea floor. The animals so far are a fox, a hedgehog and a whale (it can carry something in its
+  sea floor. `tallhouse.js` five flats cut open above each other, a roof, a landing with a door, and a tree of
+  any height (the picture is higher than the screen, the camera moves). The animals so far are a fox, a hedgehog and a whale (it can carry something in its
   mouth). A look can have a `cap` and a `moustache`; `fringe: false` keeps hair off the eyes.
 - A near hand higher than about [50, 0] covers the face: wave, point and hold things up with
   the far one.
@@ -77,7 +78,8 @@ date in Germany (`TZ=Europe/Berlin date +%F`).
 - Put a new place in `engine/places/` so later days can use it again: `livingroom.js`
   is there, with its tree and snow, and with `LAID` instead of `TABLE` the table is set for
   a meal. `kitchen.js` is for people standing at a worktop, with a fridge that opens and a flat door with
-  a bell. A third person can be a voice behind that door, with a speech bubble (2026-12-26). The train is still inside its own scene.js. Keep the train's level of light, texture and depth.
+  a bell. `cinema.js` is a foyer with a long bar, a wall clock that can be set, a popcorn stand and `dial`/`setHands`
+  for clock cards. A third person can be a voice behind that door, with a speech bubble (2026-12-26). The train is still inside its own scene.js. Keep the train's level of light, texture and depth.
 - Gradient and clip ids must be unique on the page. No SVG filters on anything that
   moves: they make playback stutter.
 - Three or four noun labels, placed so they cover no face and stay inside the shot.

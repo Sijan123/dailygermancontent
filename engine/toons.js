@@ -4,6 +4,7 @@
  * Every story brings its own people, so a scene passes a look with each name:
  *   { size, skin, blush, hair, style: "bun|long|short|tails", coat, dark, lit, trim,
  *     trousers, boots, hand, scarf, hat, hatDark, glasses: true, buttons,
+ *     hip: -76 hides the top of the trousers under the hem (for trousers that differ from the coat),
  *     fringe: false for a free forehead, cap: a peaked cap that is always on, moustache: a colour }
  * A figure stands with its feet at 0,0 and faces right; `dir: -1` turns it round.
  * At size 1 it is about 330 units tall, a child is about .7. Arms are one curved
@@ -67,7 +68,7 @@ export function toonPuppet(svg, name, look) {
     [["N", 0, -17], ["F", Math.PI, 15]].forEach(([s, o, hip]) => {
       const swing = Math.sin(ph + o) * 32 * step, lift = Math.max(0, Math.cos(ph + o)) * 20 * step;
       const fx = hip + swing + p.lean * -.2, fy = -lift + bob;
-      set("shin" + s, "d", "M" + hip + ",-92Q" + f(hip + swing * .3 + lift * .9) + ",-58 " + f(fx) + "," + f(fy - 24));
+      set("shin" + s, "d", "M" + hip + "," + (look.hip || -92) + "Q" + f(hip + swing * .3 + lift * .9) + ",-58 " + f(fx) + "," + f(fy - 24));
       set("boot" + s, "transform", "translate(" + f(fx) + "," + f(fy - 5) + ") rotate(" + f(-swing * .35 + lift * .7) + ")");
     });
     const lean = "rotate(" + f(p.lean) + ",0,-90)";

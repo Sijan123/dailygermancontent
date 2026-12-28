@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-28",
+  "title": "Zwei Rezepte",
+  "titleEn": "Two kinds of “Rezept”",
+  "level": "A2.2",
+  "delivery": {"3": {"rate": "-3%", "pitch": "+3Hz"}, "9": {"rate": "-2%", "pitch": "+5Hz"}, "12": {"rate": "-2%", "pitch": "+6Hz"}, "14": {"rate": "-2%", "pitch": "+6Hz"}},
+  "lines": [
+    {"s": "Jonas", "de": "Da bist du ja, Lena! Und? Was hat die Ärztin gesagt?", "en": "There you are, Lena! So? What did the doctor say?"},
+    {"s": "Lena", "de": "Es ist nur eine Erkältung. Aber ich huste jetzt schon seit fünf Tagen!", "en": "It's only a cold. But I've been coughing for five days now!"},
+    {"s": "Jonas", "de": "Seit fünf Tagen? Du Arme! Und was sollst du jetzt machen?", "en": "For five days? Poor you! And what are you supposed to do now?"},
+    {"s": "Lena", "de": "Ich soll viel trinken und viel schlafen. Und ich brauche noch mein Rezept. Es soll hier liegen.", "en": "I'm supposed to drink a lot and sleep a lot. And I still need my “Rezept”. It should be here somewhere."},
+    {"s": "Jonas", "de": "Das Rezept? Das habe ich dir doch mitgebracht! Hier, bitte!", "en": "The “Rezept”? But I've brought it for you! Here you are!"},
+    {"s": "Lena", "de": "Danke! Aber Jonas, hier steht: ein Huhn, zwei Zwiebeln und drei Karotten!", "en": "Thanks! But Jonas, it says here: one chicken, two onions and three carrots!"},
+    {"s": "Jonas", "de": "Genau! Das ist die Hühnersuppe von meiner Oma. Die hilft immer, wenn man krank ist.", "en": "Exactly! That's my grandma's chicken soup. It always helps when you're ill."},
+    {"s": "Lena", "de": "Nein, nicht so ein Rezept! Ich meine das Rezept von der Ärztin. Damit gehe ich in die Apotheke und nicht in die Küche!", "en": "No, not that kind of “Rezept”! I mean the one from the doctor. I take that to the pharmacy, not to the kitchen!"},
+    {"s": "Jonas", "de": "Ach so! Dann war der andere Zettel also für die Apotheke!", "en": "Oh, I see! So the other piece of paper was for the pharmacy!"},
+    {"s": "Lena", "de": "Moment mal. Welcher andere Zettel?", "en": "Hang on. What other piece of paper?"},
+    {"s": "Jonas", "de": "Die Frau an der Anmeldung hat ihn mir für dich gegeben. Aber ich konnte kein Wort lesen!", "en": "The woman at reception gave it to me for you. But I couldn't read a word of it!"},
+    {"s": "Lena", "de": "Oh nein! Und wo ist er jetzt?", "en": "Oh no! And where is it now?"},
+    {"s": "Jonas", "de": "In der Apotheke nebenan. Ich wollte nur fragen, was da steht. Und die Apothekerin hat mir einfach diese Flasche gegeben!", "en": "At the pharmacy next door. I only wanted to ask what it said. And the pharmacist just gave me this bottle!"},
+    {"s": "Lena", "de": "Jonas, das ist ja mein Hustensaft! Du hast alles richtig gemacht!", "en": "Jonas, that's my cough syrup! You did everything right!"},
+    {"s": "Jonas", "de": "Echt? Du sollst dreimal am Tag einen Löffel nehmen. Und heute Abend nimmst du bitte zwei Teller Suppe!", "en": "Really? You're supposed to take one spoonful three times a day. And tonight, please take two bowls of soup!"}
+  ]
+}

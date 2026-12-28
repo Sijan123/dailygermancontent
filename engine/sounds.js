@@ -108,6 +108,18 @@ export const BEDS = {
   },
   /* a tall clock in a quiet room */
   clock(sr) { const x = new Float32Array(sr * 4); for (let i = 0; i < 4; i++) { add(x, hiss(sr, .03, 341 + i % 2, i % 2 ? 900 : 1300, 4, (t) => (1 - t / .03) ** 2), sr, i + .05); add(x, voice(sr, .12, () => (i % 2 ? 190 : 240), (t) => Math.exp(-t * 45)), sr, i + .05, .5); } return level(x, .5); },
+  /* a quiet office behind a wall: air, a keyboard now and then */
+  office(sr) {
+    const x = add(soft(sr, hiss(sr, 9, 411, 300, .7, .3), 700), voice(sr, 9, () => 120, () => .02), sr), r = random(413);
+    for (let at = .6; at < 8.2; at += .12 + (r() < .16 ? .9 : r() * .12)) add(x, hiss(sr, .012, 414 + Math.floor(at * 10), 1500 + r() * 900, 1.6, (t) => (1 - t / .012) ** 2), sr, at, .1 + r() * .12);
+    return level(loop(sr, x), .5);
+  },
+  /* a windmill at work: wooden cogs and a slow groan */
+  mill(sr) {
+    const x = soft(sr, hiss(sr, 6.6, 421, 180, .8, (t) => .5 + .2 * Math.sin(t * TAU / 2)), 500);
+    for (let i = 0; i < 20; i++) { const at = .05 + i * .32; add(x, voice(sr, .14, () => (i % 2 ? 128 : 150), (t) => Math.exp(-t * 32), [1, .5, .2]), sr, at, .55); add(x, hiss(sr, .03, 422 + i, 800, 1.6, (t) => (1 - t / .03) ** 2), sr, at, .5); }
+    return level(loop(sr, x), .5);
+  },
   /* a washing machine: the drum turns, the water goes with it */
   washer(sr) { const x = voice(sr, 6.6, () => 61, (t) => .3 + .12 * Math.sin(t * TAU), [1, .5, .3]); add(x, hiss(sr, 6.6, 351, (t) => 420 + 260 * Math.sin(t * TAU), .8, (t) => .3 + .5 * Math.max(0, Math.sin(t * TAU)) ** 2), sr); return level(loop(sr, soft(sr, x, 1300)), .5); },
   /* a quiet town at night: air, and a cricket or two */
@@ -191,6 +203,19 @@ export const CUES = {
     const x = new Float32Array(Math.floor(sr * 2.4));
     [[0, 392, .2], [.22, 523.3, .2], [.44, 659.3, .2], [.66, 784, .42], [1.12, 659.3, .2], [1.34, 784, .8]].forEach(([at, hz, len]) => add(x, voice(sr, len, (t) => hz * (1 + .006 * Math.sin(t * 36) * Math.min(1, t * 5)), (t) => Math.min(1, t / .025, (len - t) / .05), [.7, 1, .85, .6, .4, .25, .14, .08]), sr, at));
     return level(soft(sr, x, 3600), .5);
+  },
+  /* a telephone two rooms away */
+  phone(sr) { const x = new Float32Array(Math.floor(sr * 1.5)); [0, .62].forEach((at) => add(x, voice(sr, .42, (t) => (Math.floor(t * 22) % 2 ? 660 : 830), (t) => Math.min(1, t / .02, (.42 - t) / .05), [1, .2, .1]), sr, at)); return level(soft(sr, x, 1700), .4); },
+  /* a gust that takes something with it */
+  gust(sr) { return level(add(soft(sr, hiss(sr, 1.5, 431, (t) => 320 + 1100 * Math.sin(Math.min(1, t / 1.3) * Math.PI), 1.2, (t) => bump(t, 1.45, .4)), 1800), hiss(sr, 1.4, 432, (t) => 900 + 500 * Math.sin(t * 3), 12, (t) => .12 * bump(t, 1.35, .45)), sr), .55); },
+  /* somebody whistling who has no mouth */
+  whistle(sr) { return level(add(voice(sr, 1.9, (t) => 880 + 190 * Math.sin(t * 3.4) + 9 * Math.sin(t * 34), (t) => bump(t, 1.85, .3), [1, .06]), hiss(sr, 1.9, 441, (t) => 880 + 190 * Math.sin(t * 3.4), 9, (t) => .1 * bump(t, 1.85, .3)), sr), .4); },
+  /* four bars of a dance on a fiddle */
+  jig(sr) {
+    const notes = [[0, 587, 1], [1, 740, 1], [2, 880, 1], [3, 740, 1], [4, 880, 1], [5, 740, 1], [6, 784, 1], [7, 659, 1], [8, 784, 1], [9, 988, 1], [10, 784, 1], [11, 659, 1], [12, 740, 1], [13, 880, 1], [14, 740, 1], [15, 659, 1], [16, 554, 1], [17, 659, 1], [18, 587, 3]], step = .165, x = new Float32Array(Math.floor(sr * step * 22));
+    notes.forEach(([i, hz, len]) => add(x, voice(sr, step * len + .04, (t) => hz * (1 + .005 * Math.sin(t * 38)), (t) => Math.min(1, t / .02) * Math.exp(-t * 3 / len) * Math.min(1, (step * len + .04 - t) / .03), [1, .55, .42, .25, .14, .07]), sr, i * step));
+    for (let i = 0; i < 21; i += 3) add(x, voice(sr, .2, () => (i % 6 ? 220 : 147), (t) => Math.exp(-t * 18), [1, .4, .1]), sr, i * step, .9);
+    return level(soft(sr, x, 3800), .5);
   },
   /* a rubber seal letting go */
   fridge(sr) { return level(add(hiss(sr, .3, 311, (t) => 500 + 900 * t, .9, (t) => bump(t, .26, .1)), voice(sr, .12, () => 95, (t) => Math.exp(-t * 30)), sr, .02), .5); },

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-29",
+  "title": "Hier steht eine Mütze",
+  "titleEn": "It says “a hat” here",
+  "level": "A2.2",
+  "delivery": {"4": {"rate": "-4%"}, "6": {"rate": "-3%", "pitch": "+3Hz"}, "9": {"rate": "-5%"}, "10": {"rate": "+0%", "pitch": "+6Hz"}, "13": {"rate": "-3%", "pitch": "+5Hz"}, "15": {"rate": "-5%", "pitch": "+3Hz"}},
+  "lines": [
+    {"s": "Lena", "de": "Hallo, Jonas! Kaufen wir jetzt endlich meine Mütze? Du hast es mir versprochen!", "en": "Hi, Jonas! Are we finally going to buy my hat now? You promised me!"},
+    {"s": "Jonas", "de": "Gleich! Zuerst möchte ich diesen Pullover umtauschen. Den hat mir meine Tante geschenkt.", "en": "In a minute! First I'd like to exchange this jumper. My aunt gave it to me."},
+    {"s": "Lena", "de": "Warum denn? Passt er dir nicht?", "en": "Why? Doesn't it fit you?"},
+    {"s": "Jonas", "de": "Doch, er passt mir. Aber er steht mir nicht. Und er gefällt mir auch nicht!", "en": "Yes, it fits me. But it doesn't suit me. And I don't like it either!"},
+    {"s": "Lena", "de": "So schlimm kann er doch nicht sein. Zeig mal!", "en": "It can't be that bad. Show me!"},
+    {"s": "Jonas", "de": "Na gut. Er ist so gelb wie Senf, und vorne ist ein Elch mit einer roten Nase!", "en": "All right. It's as yellow as mustard, and there's a moose with a red nose on the front!"},
+    {"s": "Lena", "de": "Also, mir gefällt der Elch! Aber gut. Hast du den Kassenbon dabei?", "en": "Well, I like the moose! But fine. Have you got the receipt with you?"},
+    {"s": "Jonas", "de": "Na klar! Ohne Kassenbon kann ich ihn ja nicht umtauschen. Hier, bitte!", "en": "Of course! I can't exchange it without the receipt. Here you are!"},
+    {"s": "Lena", "de": "Moment mal. Hier steht kein Pullover. Hier steht: eine grüne Mütze!", "en": "Hang on. It doesn't say “jumper” here. It says: one green hat!"},
+    {"s": "Jonas", "de": "Oh nein, das ist der falsche Kassenbon! Gib ihn mir schnell zurück!", "en": "Oh no, that's the wrong receipt! Quick, give it back to me!"},
+    {"s": "Lena", "de": "Gekauft heute Morgen um zehn Uhr! Jonas, wem gehört denn diese Mütze?", "en": "Bought this morning at ten o'clock! Jonas, whose hat is this?"},
+    {"s": "Jonas", "de": "Na, dir! Das sollte eine Überraschung sein. Komm, setz sie mal auf!", "en": "Yours, of course! It was supposed to be a surprise. Come on, try it on!"},
+    {"s": "Lena", "de": "Oh, danke! Sie ist ganz weich! Und? Steht sie mir?", "en": "Oh, thank you! It's so soft! Well? Does it suit me?"},
+    {"s": "Jonas", "de": "Sie steht dir super! Aber der richtige Kassenbon liegt zu Hause. Was mache ich jetzt mit dem Pullover?", "en": "It looks great on you! But the right receipt is at home. What do I do with the jumper now?"},
+    {"s": "Lena", "de": "Gib ihn mir! Er passt mir nicht, aber er steht mir. Und der Elch gefällt mir sehr!", "en": "Give it to me! It doesn't fit me, but it suits me. And I really like the moose!"}
+  ]
+}

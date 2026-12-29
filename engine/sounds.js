@@ -217,6 +217,21 @@ export const CUES = {
     for (let i = 0; i < 21; i += 3) add(x, voice(sr, .2, () => (i % 6 ? 220 : 147), (t) => Math.exp(-t * 18), [1, .4, .1]), sr, i * step, .9);
     return level(soft(sr, x, 3800), .5);
   },
+  /* a sheep, not very interested */
+  baa(sr) { return level(soft(sr, voice(sr, .85, (t) => 300 - 60 * t + 13 * Math.sin(t * 58), (t) => bump(t, .82, .12) * (.72 + .28 * Math.sin(t * 58)), [1, .8, .75, .6, .4, .3, .18]), 2300), .45); },
+  /* up over something, light as a feather */
+  hop(sr) { return level(voice(sr, .3, (t) => 330 + 900 * Math.sin(Math.min(1, t / .26) * Math.PI / 2), (t) => bump(t, .28, .2), [1, .12]), .4); },
+  /* landing in something very soft */
+  fluff(sr) { return level(add(soft(sr, hiss(sr, .7, 451, 420, .7, (t) => bump(t, .66, .12)), 900), voice(sr, .3, (t) => 120 - 120 * t, (t) => .5 * bump(t, .28, .1)), sr), .5); },
+  yawn(sr) { return level(add(soft(sr, voice(sr, 1.3, (t) => 210 + 130 * Math.sin(Math.min(1, t / 1.1) * Math.PI), (t) => bump(t, 1.25, .35), [1, .5, .3, .14]), 1100), soft(sr, hiss(sr, 1.3, 461, 700, .8, (t) => .5 * bump(t, 1.25, .4)), 1300), sr), .4); },
+  /* a light switch */
+  click(sr) { return level(add(hiss(sr, .05, 471, 1500, 2.4, (t) => (1 - t / .05) ** 3), voice(sr, .06, () => 320, (t) => Math.exp(-t * 80)), sr, 0, .5), .45); },
+  /* a music box: eight slow bars that go to sleep */
+  musicbox(sr) {
+    const notes = [[0, 1047], [1, 1319], [2, 1568], [3, 1397], [4, 1319], [5, 1175], [6, 1319], [7, 1047], [8, 1175], [9, 988], [10, 1047]], x = new Float32Array(Math.floor(sr * 7.6));
+    notes.forEach(([i, hz]) => { const at = i * .5 + i * i * .012; add(x, voice(sr, 1.4, () => hz, (t) => Math.exp(-t * 3.6), [1, .04, .22, .03, .06]), sr, at); if (i % 3 === 0) add(x, voice(sr, 1.6, () => hz / 4, (t) => Math.exp(-t * 3), [1, .2]), sr, at, .5); });
+    return level(x, .45);
+  },
   /* a rubber seal letting go */
   fridge(sr) { return level(add(hiss(sr, .3, 311, (t) => 500 + 900 * t, .9, (t) => bump(t, .26, .1)), voice(sr, .12, () => 95, (t) => Math.exp(-t * 30)), sr, .02), .5); },
   purr(sr) { return level(soft(sr, hiss(sr, 1.5, 161, 420, .9, (t) => (t < .7 ? bump(t, .7, .5) : .7 * bump(t - .8, .7, .5))), 900), .35); }

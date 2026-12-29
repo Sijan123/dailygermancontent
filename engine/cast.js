@@ -152,7 +152,7 @@ export function figure(name, dir) {
       chest +
       '<path d="M-60,92C-44,120 -50,150 -36,176M78,88C64,108 70,130 60,150M-84,212C-60,222 -44,238 -30,240M84,206C72,220 66,226 60,240" fill="none" stroke="' + c.topDark + '" stroke-width="4" stroke-linecap="round" opacity=".45"/>' +
       '<ellipse cx="-40" cy="240" rx="80" ry="50" fill="' + ref("Soft") + '"/>' +
-    '</g>';
+      '<g data-k="print"></g></g>';
 
   const m = c.jacket;
   const head =
@@ -178,7 +178,7 @@ export function figure(name, dir) {
         '</g>' +
       '</g>' +
       '<g data-k="hairfront"><path d="' + HAIR_FRONT[name] + '" fill="' + c.shade + '" opacity=".4" transform="translate(1,5)"/><path d="' + HAIR_FRONT[name] + '" fill="' + c.hair + '"/>' +
-        strands(LOCKS[name].front, c) + strands(LOCKS[name].side, c) + '</g>' +
+        strands(LOCKS[name].front, c) + strands(LOCKS[name].side, c) + '</g><g data-k="hat"></g>' +
     '</g>';
 
   return {
@@ -199,6 +199,21 @@ function elbow(sx, sy, hx, hy, UPPER, FORE) {
   const base = Math.atan2(dy, dx);
   // the elbow hangs below the line from shoulder to hand
   return [sx + Math.cos(base + a) * UPPER, sy + Math.sin(base + a) * UPPER];
+}
+
+/**
+ * Changes what somebody wears while the scene runs. `top` is { top, topLit, topDark, topFar } or null for
+ * their own; `print` is drawn on the chest (middle about 0,150) and `hat` on the head (its brim at about y -62, 130 wide).
+ */
+export function dress(root, name, { top, print = "", hat = "" }) {
+  const c = Object.assign({}, LOOKS[name], top), all = (q, f) => root.querySelectorAll('[data-f="' + name + '"] ' + q).forEach(f), own = LOOKS[name];
+  all('linearGradient[id$="Top"] stop', (e, i) => e.setAttribute("stop-color", [c.topDark, c.top, c.topLit, c.top][i % 4]));
+  const map = { [own.top]: c.top, [own.topLit]: c.topLit, [own.topDark]: c.topDark, [own.topFar]: c.topFar };
+  all('[data-k="body"] [stroke],[data-k="body"] [fill],[data-k^="edge"],[data-k^="sleeve"],[data-k^="light"],[data-k^="fold"],[data-k^="cuff"]', (e) => ["stroke", "fill"].forEach((a) => {
+    const key = "own" + a; if (e.dataset[key] == null) e.dataset[key] = e.getAttribute(a) || "";
+    if (map[e.dataset[key]]) e.setAttribute(a, map[e.dataset[key]]);
+  }));
+  all('[data-k="print"]', (e) => { e.innerHTML = print; }); all('[data-k="hat"]', (e) => { e.innerHTML = hat; });
 }
 
 /** Binds a drawn figure to its nodes and returns the function that poses it. */

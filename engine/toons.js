@@ -31,7 +31,7 @@ export function toon(name, c) {
       '<path d="M14,-226V-76" stroke="' + c.dark + '" stroke-width="3"/><g fill="' + c.scarf + '"><circle cx="24" cy="-184" r="5"/><circle cx="25" cy="-150" r="5"/><circle cx="25" cy="-116" r="5"/></g><path d="M-62,-92C-30,-80 34,-80 62,-92V-78C34,-66 -30,-66 -62,-78Z" fill="' + c.trim + '"/>' +
     '</g><g data-t="head">' + hairBack +
       '<circle r="56" fill="' + c.skin + '"/><path d="M-54,14C-44,56 30,72 52,22C40,46 -20,50 -54,14Z" fill="#7a3c22" opacity=".14"/>' +
-      '<g data-t="face"><ellipse cx="-12" cy="18" rx="12" ry="9" fill="' + c.blush + '" opacity=".5"/><ellipse cx="46" cy="18" rx="9" ry="9" fill="' + c.blush + '" opacity=".5"/>' + eye(6) + eye(38) +
+      '<g data-t="face"><ellipse cx="-12" cy="18" rx="12" ry="9" fill="' + c.blush + '" opacity=".5"/><ellipse cx="46" cy="18" rx="9" ry="9" fill="' + c.blush + '" opacity=".5"/>' + eye(6) + eye(38) + '<path data-t="lids" d="M-4,-5Q6,5 16,-5M29,-5Q38,5 47,-5" fill="none" stroke="#3a2420" stroke-width="3.600" stroke-linecap="round" style="display:none"/>' +
         '<path data-t="browN" fill="none" stroke="' + c.hair + '" stroke-width="5" stroke-linecap="round"/><path data-t="browF" fill="none" stroke="' + c.hair + '" stroke-width="5" stroke-linecap="round"/>' +
         '<path d="M24,4C32,6 34,15 25,16" fill="none" stroke="#7a3c22" stroke-width="3" stroke-linecap="round" opacity=".65"/><path data-t="mouth" fill="#6b1f22" stroke="#6b2a22" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path data-t="tongue" fill="#dd7a76"/></g>' + hairFront +
       '<path d="M-57,-10C-64,-58 -28,-78 8,-72C40,-68 58,-44 52,-18C40,-40 18,-46 -4,-40C-24,-36 -44,-30 -46,4Z" fill="' + c.hair + '"/><path d="M-44,-28C-34,-52 -8,-62 14,-58M-46,-14C-36,-38 -14,-48 8,-48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".25"/>' +
@@ -52,7 +52,8 @@ function parts(root) {
 /**
  * Returns pose(p). p: x y dir; step 0..1 how much it walks, stride the phase;
  * hop (up), lean, tilt; near far: mittens, measured from the shoulder, +x ahead;
- * eyes lookX lookY brow (up) worry smile, mouth [open wide round]; hat 0 or 1 (hat and scarf), scarf 1 (without the hat).
+ * eyes lookX lookY brow (up) worry smile, mouth [open wide round]; hat 0 or 1 (hat and scarf), scarf 1 (without the hat);
+ * asleep 1 draws closed eyes as two curves once eyes is near 0.
  * Returns the mittens' places in the picture: { near: [x, y], far: [x, y] }.
  */
 export function toonPuppet(svg, name, look) {
@@ -75,7 +76,9 @@ export function toonPuppet(svg, name, look) {
     ["body", "skirt", "scarf"].forEach((g) => set(g, "transform", lean));
     set("head", "transform", lean + " translate(4,-272) rotate(" + f(p.tilt) + ",0,40)");
     set("face", "transform", "translate(" + f(p.lookX * 4) + "," + f(p.lookY * 4) + ")");
+    const shut = !!p.asleep && p.eyes < .16; k.lids.style.display = shut ? "" : "none";
     ["N", "F"].forEach((s) => {
+      k["eye" + s].style.display = shut ? "none" : "";
       const x = s === "N" ? 6 : 38, side = s === "N" ? -1 : 1;
       set("eye" + s, "transform", "scale(1," + f(Math.max(.08, p.eyes)) + ")");
       set("pupil" + s, "transform", "translate(" + f(p.lookX * 3.4) + "," + f(p.lookY * 4) + ")");
@@ -239,5 +242,78 @@ export function whalePuppet(svg) {
     const open = p.eyes > .25; k.eye.style.display = open ? "" : "none"; k.lid.style.display = open ? "none" : ""; set("brow", "transform", "translate(0," + f(-(p.brow || 0) * 4) + ")");
     const c = Math.cos(turn * rad), q = Math.sin(turn * rad);
     return [p.x + p.dir * s * (hx * c - hy * q), p.y + s * (hx * q + hy * c)];
+  };
+}
+
+/* ---- a sheep ---- */
+
+const FACE = "#54476b", FACEDARK = "#3a3050", FACELIT = "#7b6b96";
+const puffs = (list, grow, tone) => '<g fill="' + tone + '">' + list.map(([x, y, r]) => '<circle cx="' + x + '" cy="' + y + '" r="' + (r + grow) + '"/>').join("") + '</g>';
+const FLEECE = [[-52, -84, 23], [-34, -108, 24], [-6, -116, 25], [22, -110, 24], [44, -90, 22], [46, -66, 20], [26, -52, 21], [0, -48, 22], [-26, -50, 21], [-48, -62, 21], [-4, -80, 38]];
+const TUFT = [[-16, -26, 12], [0, -34, 14], [17, -29, 11]];
+
+/** Stands with its feet on 0,0 and faces right, about 150 tall and 170 long. Its number hangs on its side and is never mirrored. */
+export function sheep(name, number, tone = "#4f8fa8") {
+  const legOf = (k, back) => '<path data-t="' + k + '" fill="none" stroke="' + (back ? FACEDARK : FACE) + '" stroke-width="13" stroke-linecap="round"/>';
+  const eye = (k, x) => '<g transform="translate(' + x + ',-6)"><ellipse rx="11" ry="12.500" fill="#fff"/><g data-t="pupil' + k + '"><circle r="5.500" fill="#221a30"/><circle cx="1.800" cy="-2.200" r="1.800" fill="#fff"/></g><path data-t="lid' + k + '" fill="' + FACELIT + '"/><path data-t="edge' + k + '" fill="none" stroke="#221a30" stroke-width="2.800" stroke-linecap="round"/><path data-t="brow' + k + '" fill="none" stroke="#f7f1e6" stroke-width="4.500" stroke-linecap="round"/></g>';
+  return '<g data-toon="' + name + '"><ellipse data-t="shadow" rx="70" ry="9" fill="#101a3a" opacity=".35"/><g data-t="all">' + legOf("l1", true) + legOf("l2", true) + legOf("l3") + legOf("l4") +
+    '<g data-t="body"><circle cx="-74" cy="-84" r="14" fill="#f7f1e6" stroke="#8a80ac" stroke-width="3"/>' + puffs(FLEECE, 3, "#8a80ac") + puffs(FLEECE, 0, "#d9d2ea") + '<g transform="translate(3,-7)">' + puffs(FLEECE, -4, "#f9f4ea") + '</g>' +
+      '<path d="M-44,-92q8,-10 16,0M8,-106q8,-10 16,0M30,-62q7,-8 14,0M-30,-52q7,-8 14,0" fill="none" stroke="#c3bad9" stroke-width="3.500" stroke-linecap="round"/>' +
+      '<g transform="translate(-10,-78)"><g data-t="tag"><circle r="25" fill="' + tone + '" stroke="#fff" stroke-width="4"/><text y="11" font-size="' + (number > 9 ? 28 : 33) + '" font-weight="700" text-anchor="middle" fill="#fff" font-family="IBM Plex Sans,sans-serif">' + number + '</text></g></g></g>' +
+    '<g data-t="head"><path d="M-14,-10C-34,-22 -48,-12 -46,-2C-40,8 -24,8 -12,2Z" fill="' + FACE + '" stroke="' + FACEDARK + '" stroke-width="2.500"/><path d="M-20,-26C-2,-38 32,-32 42,-8C52,14 40,34 18,34C-6,34 -26,16 -26,-4Z" fill="' + FACE + '" stroke="' + FACEDARK + '" stroke-width="2.500"/><ellipse cx="25" cy="18" rx="19" ry="13" fill="' + FACELIT + '"/><path d="M20,11q3,3 5,0M31,11q3,3 5,0" fill="none" stroke="' + FACEDARK + '" stroke-width="2.800" stroke-linecap="round"/>' +
+      eye("N", 4) + eye("F", 29) + '<path data-t="mouth" fill="#8c2f45" stroke="' + FACEDARK + '" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/>' + puffs(TUFT, 2.5, "#8a80ac") + puffs(TUFT, 0, "#f9f4ea") + '</g></g></g>';
+}
+
+/**
+ * pose(p): x y dir size step stride; hop, tilt, lean (degrees, the whole animal); eyes 0..1 (.55 looks bored), lookX lookY, brow, smile,
+ * mouth [open wide round]; back 1 turns the head round; lie 0..1 lies down; breath.
+ */
+export function sheepPuppet(svg, name) {
+  const root = svg.querySelector('[data-toon="' + name + '"]'), k = parts(root), set = (key, a, v) => k[key].setAttribute(a, v);
+  return function pose(p) {
+    const st = p.step || 0, ph = p.stride || 0, lie = p.lie || 0, bob = Math.abs(Math.sin(ph)) * 7 * st, up = (p.hop || 0) + bob, air = Math.min(1, (p.hop || 0) / 60), down = lie * 40;
+    root.setAttribute("transform", "translate(" + f(p.x) + "," + f(p.y) + ") scale(" + (p.size * p.dir).toFixed(3) + "," + p.size.toFixed(3) + ")");
+    set("shadow", "transform", "scale(" + f(1 - Math.min(.6, (p.hop || 0) / 260)) + ")");
+    set("all", "transform", "translate(0," + f(-up) + ") rotate(" + f(p.lean || 0) + ",0,-70)");
+    [["l1", 40, 0], ["l3", 28, Math.PI], ["l2", -22, Math.PI], ["l4", -36, 0]].forEach(([key, hx, o]) => {
+      const sw = Math.sin(ph + o) * 22 * st * (1 - air) + (hx > 0 ? 26 : -26) * air, lift = Math.max(0, Math.cos(ph + o)) * 12 * st + 16 * air;
+      set(key, "d", "M" + hx + ",-52Q" + f(hx + sw * .2) + ",-28 " + f(hx + sw) + "," + f(-7 - lift + bob * .5)); k[key].style.display = lie > .6 ? "none" : "";
+    });
+    set("body", "transform", "translate(0," + f(down) + ") scale(1," + f(1 - lie * .08 + Math.sin(p.breath || 0) * .018) + ")"); set("tag", "transform", "scale(" + p.dir + ",1)");
+    set("head", "transform", "translate(" + f(60 + lie * 8) + "," + f(-104 + lie * 56) + ") rotate(" + f((p.tilt || 0) + lie * 8) + ") scale(" + (p.back ? -1 : 1) + ",1)");
+    ["N", "F"].forEach((s) => {
+      const c = -13 + 26 * (1 - Math.max(0, Math.min(1, p.eyes))), x = 11.6 * Math.sqrt(Math.max(0, 1 - (c / 13) ** 2)), low = p.eyes < .12;
+      set("pupil" + s, "transform", "translate(" + f((p.lookX || 0) * 4) + "," + f((p.lookY || 0) * 4) + ")");
+      set("lid" + s, "d", low ? "M-11.6,0A11.6,13 0 1 1 11.6,0A11.6,13 0 1 1 -11.6,0Z" : "M" + f(-x) + "," + f(c) + "A11.6,13 0 " + (c > 0 ? 1 : 0) + " 1 " + f(x) + "," + f(c) + "Z");
+      set("edge" + s, "d", low ? "M-10,3Q0,11 10,3" : "M" + f(-x) + "," + f(c) + "H" + f(x));
+      const b = -19 - (p.brow || 0) * 5; set("brow" + s, "d", "M-8," + f(b + 1) + "Q0," + f(b - 3) + " 8," + f(b + 1));
+    });
+    const [open] = p.mouth || [0], sm = (p.smile || 0) * 4;
+    set("mouth", "d", "M15," + f(23 - sm * .3) + "Q25," + f(24 + sm - open * 2) + " 36," + f(22 - sm * .4) + "Q26," + f(24 + sm * 1.1 + open * 17) + " 15," + f(23 - sm * .3) + "Z");
+  };
+}
+
+/* ---- a dog ---- */
+
+const COATD = "#b9794a", COATDARK = "#6b3f26", COATLIT = "#f4dfc0";
+
+/** Sits on 0,0 and faces right, about 135 tall. */
+export function dog() {
+  return '<g data-toon="dog"><ellipse data-t="shadow" rx="56" ry="8" fill="#101a3a" opacity=".35"/><g data-t="all"><path data-t="tail" d="M0,0C-22,-4 -40,-18 -44,-40" fill="none" stroke="' + COATD + '" stroke-width="13" stroke-linecap="round"/>' +
+    '<path d="M4,-88C-20,-76 -48,-44 -46,-14C-44,0 -30,2 -14,2H26C36,-20 42,-56 36,-84Z" fill="' + COATD + '" stroke="' + COATDARK + '" stroke-width="3" stroke-linejoin="round"/><path d="M36,-80C44,-54 36,-24 28,-8C14,-24 10,-58 18,-84Z" fill="' + COATLIT + '"/><path d="M-40,-14C-40,-42 -8,-44 0,-20C2,-10 0,-2 -4,2" fill="none" stroke="' + COATDARK + '" stroke-width="3" stroke-linecap="round"/><path d="M26,-44V-4H38M-22,-1H4" fill="none" stroke="' + COATLIT + '" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M0,-84Q18,-72 38,-82" fill="none" stroke="#3f8f96" stroke-width="10" stroke-linecap="round"/><circle cx="24" cy="-70" r="6" fill="#f2c02e"/>' +
+    '<g data-t="head"><g data-t="jaw"><path d="M6,12C20,14 44,12 56,8C54,24 38,32 22,30C10,28 4,20 6,12Z" fill="' + COATLIT + '" stroke="' + COATDARK + '" stroke-width="2.500"/></g><path data-t="gape" fill="#7a2433"/><path d="M-30,-4C-32,-34 -4,-46 16,-38C28,-32 34,-20 52,-14C64,-10 66,4 56,10C40,18 14,20 -6,18C-22,16 -30,8 -30,-4Z" fill="' + COATD + '" stroke="' + COATDARK + '" stroke-width="3" stroke-linejoin="round"/><path d="M26,-18C40,-14 60,-12 60,0C58,12 30,16 14,14C12,2 14,-10 26,-18Z" fill="' + COATLIT + '"/><ellipse cx="58" cy="-9" rx="8" ry="6.500" fill="#2a1a14"/>' +
+      '<g data-t="eye"><circle cx="14" cy="-16" r="6.500" fill="#2a1a14"/><circle cx="16" cy="-18.500" r="2.200" fill="#fff"/></g><path data-t="lid" d="M6,-15Q14,-8 22,-15" fill="none" stroke="#2a1a14" stroke-width="3" stroke-linecap="round"/><path d="M-14,-36C-34,-36 -44,-10 -38,16C-34,28 -18,26 -12,10C-8,-4 -4,-24 -14,-36Z" fill="' + COATDARK + '"/></g></g></g>';
+}
+
+/** pose(p): x y dir size; tilt (minus is up), eyes, open 0..1 its mouth, wag. */
+export function dogPuppet(svg) {
+  const root = svg.querySelector('[data-toon="dog"]'), k = parts(root), set = (key, a, v) => k[key].setAttribute(a, v);
+  return function pose(p) {
+    const o = p.open || 0, a = o * 34, r = a * Math.PI / 180;
+    root.setAttribute("transform", "translate(" + f(p.x) + "," + f(p.y) + ") scale(" + (p.size * p.dir).toFixed(3) + "," + p.size.toFixed(3) + ")");
+    set("head", "transform", "translate(18,-104) rotate(" + f(p.tilt || 0) + ")"); set("jaw", "transform", "rotate(" + f(a) + ",4,12)"); set("tail", "transform", "translate(-40,-12) rotate(" + f((p.wag || 0) * 14) + ")");
+    set("gape", "d", o < .05 ? "M0,0" : "M8,10L56,8L" + f(4 + 48 * Math.cos(r)) + "," + f(14 + 48 * Math.sin(r)) + "L10,22Z");
+    k.eye.style.display = p.eyes > .25 ? "" : "none"; k.lid.style.display = p.eyes > .25 ? "none" : "";
   };
 }

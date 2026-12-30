@@ -36,8 +36,9 @@ date in Germany (`TZ=Europe/Berlin date +%F`).
   sea floor. `tallhouse.js` five flats cut open above each other, a roof, a landing with a door, and a tree of
   any height (the picture is higher than the screen, the camera moves). `windmill.js` a village with a mill by day, by night and at a party, the
   inside of the mill, a bedroom at night, and a night run through a wood up a mountain. `dreams.js` a bedroom with a bed, a night meadow with a fence, a street with three big windows, and a meadow of
-  clouds. The animals so far are a fox, a hedgehog, a whale (it can carry something in its
-  mouth), a dog and numbered sheep. `asleep: 1` in a toon's pose closes its eyes properly; to lay somebody down, turn a
+  clouds. `southward.js` a snowy village, thawing hills, a spring meadow, a beach, the inside of an ice cream van and
+  the whole way from above. The animals so far are a fox, a hedgehog, a whale (it can carry something in its
+  mouth), a dog, numbered sheep, a mole and a stork; there is a snowman too. `asleep: 1` in a toon's pose closes its eyes properly; to lay somebody down, turn a
   `<g>` around the toon (2026-12-29). A look can have a `cap` and a `moustache`; `fringe: false` keeps hair off the eyes. `hip: -76`
   hides the top of trousers that have another colour than the coat. A figure without a head is in 2026-12-28.
 - A near hand higher than about [50, 0] covers the face: wave, point and hold things up with
@@ -84,6 +85,8 @@ date in Germany (`TZ=Europe/Berlin date +%F`).
   a meal. `kitchen.js` is for people standing at a worktop, with a fridge that opens and a flat door with
   a bell. `cinema.js` is a foyer with a long bar, a wall clock that can be set, a popcorn stand and `dial`/`setHands`
   for clock cards. `practice.js` is a doctor's reception with the pharmacy in the window. `clothesshop.js` is a shop with a mirror and a table.
+  `officeblock.js` is two office blocks across a street: lobby, lift, two halls, and both houses cut open for whole toons.
+  For a phone call or a split screen give each picture its own clip and camera (2026-12-30); `fig.dir` may change while the scene runs.
   `dress(svg, name, { top, print, hat })` in cast.js changes what Lena or Jonas wears during the scene.
   One scene can cut to a second place at the end: draw both and hide one (2026-12-28). A third person can be a voice behind that door, with a speech bubble (2026-12-26). The train is still inside its own scene.js. Keep the train's level of light, texture and depth.
 - Gradient and clip ids must be unique on the page. No SVG filters on anything that
@@ -98,7 +101,7 @@ date in Germany (`TZ=Europe/Berlin date +%F`).
 `node tools/check.mjs <date>` takes the pictures and plays the day; it must say "All
 checks passed". `--part cartoon` or `--part
 scene` does one half, `--at 4:6,9:2` pictures single words. `--silent` works without voices,
-for drawing only. The voices need `speech.platform.bing.com` to be allowed in the
+for drawing only. Without `--at` it plays the day in real time (about three minutes), so use `--at` while drawing. The voices need `speech.platform.bing.com` to be allowed in the
 environment's network settings.
 
 Look at screenshots of at least one moment in every line, plus the front page and a

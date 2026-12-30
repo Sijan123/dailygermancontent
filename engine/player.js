@@ -242,7 +242,8 @@ export function mountLive(root, conversation, scene, timings, soundOn = true) {
   function tick(now) {
     if (!playing) return;
     const before = t;
-    const step = Math.min(.1, (now - last) / 1000) * SPEEDS[speed];
+    // the first frame can be stamped a little before the click: never go back past 0
+    const step = Math.max(0, Math.min(.1, (now - last) / 1000)) * SPEEDS[speed];
     last = now;
 
     const active = spoken && !voice.ended && t < spoken.end + .3 ? spoken : null;

@@ -317,3 +317,86 @@ export function dogPuppet(svg) {
     k.eye.style.display = p.eyes > .25 ? "" : "none"; k.lid.style.display = p.eyes > .25 ? "none" : "";
   };
 }
+
+/* ---- a snowman ---- */
+
+/** Stands on 0,0, about 385 tall with its hat, faces right. `look`: { hat, hatDark, band, scarf, scarfDark }. */
+export function snowman(name, look) {
+  const id = "toonSnow" + name.replace(/\W/g, ""), ball = (x, y, r, squash = 1) => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + r * squash + '" fill="url(#' + id + ')" stroke="#a3bcdc" stroke-width="3"/>';
+  const twig = (k) => '<g data-t="' + k + '"><path d="M0,0Q38,-7 84,0M60,-3L82,-24M66,-1L88,18" fill="none" stroke="#6b4530" stroke-width="8" stroke-linecap="round"/><path d="M10,-4Q38,-9 66,-5" fill="none" stroke="#a57650" stroke-width="2.500" stroke-linecap="round"/></g>';
+  return '<defs><radialGradient id="' + id + '" cx=".62" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#eef4fc"/><stop offset="1" stop-color="#b9cde8"/></radialGradient></defs><g data-toon="' + name + '"><ellipse data-t="puddle" cy="2" fill="#7fc3e6" stroke="#d6f0fb" stroke-width="3" opacity=".85"/><ellipse data-t="shadow" cy="2" rx="92" ry="12" fill="#4a6590" opacity=".28"/><g data-t="all">' + twig("far") + ball(0, -76, 86, .93) + '<g data-t="upper">' + ball(2, -190, 62) +
+    '<g fill="#2c3344"><circle cx="24" cy="-212" r="6.500"/><circle cx="28" cy="-186" r="6.500"/><circle cx="25" cy="-160" r="6.500"/></g>' + twig("near") + '<g data-t="head">' + ball(0, 0, 50) + '<ellipse cx="-14" cy="14" rx="9" ry="6" fill="#f2a0a8" opacity=".5"/><ellipse cx="42" cy="14" rx="6" ry="6" fill="#f2a0a8" opacity=".5"/>' +
+      ['N,-2', 'F,30'].map((q) => { const [s, x] = q.split(","); return '<g transform="translate(' + x + ',-10)"><g data-t="eye' + s + '"><circle r="7.500" fill="#1f2434"/><circle data-t="glint' + s + '" cx="2.200" cy="-2.600" r="2.500" fill="#fff"/></g><path data-t="lid' + s + '" d="M-8,0Q0,7 8,0" fill="none" stroke="#1f2434" stroke-width="3.600" stroke-linecap="round"/><path data-t="brow' + s + '" fill="none" stroke="#1f2434" stroke-width="4.500" stroke-linecap="round"/></g>'; }).join("") +
+      '<path data-t="mouth" fill="#5a2434" stroke="#1f2434" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><g data-t="nose"><path d="M-4,-8Q26,-8 54,4Q26,12 -4,9Q-9,0 -4,-8Z" fill="#f0862e" stroke="#b5561a" stroke-width="2.500" stroke-linejoin="round"/><path d="M10,-6V0M22,8V2M32,-3V2" stroke="#b5561a" stroke-width="2.500" stroke-linecap="round"/></g>' +
+      '<g data-t="scarf"><path d="M-40,28Q0,54 42,28L45,48Q0,76 -44,48Z" fill="' + look.scarf + '"/><path d="M-30,44L-44,108L-18,112L-10,52Z" fill="' + look.scarf + '"/><path d="M-41,94L-15,98M-38,78L-14,82M-26,38L-28,58M0,45V66M26,38L29,58" stroke="' + look.scarfDark + '" stroke-width="5"/></g>' +
+      '<g data-t="hat"><path d="M-40,-34C-42,-70 -40,-92 -36,-106Q0,-118 36,-106C40,-92 42,-70 40,-34Z" fill="' + look.hat + '" stroke="' + look.hatDark + '" stroke-width="3"/><path d="M-41,-56Q0,-42 41,-56L40,-34Q0,-22 -40,-34Z" fill="' + look.band + '"/><path d="M-66,-32Q0,-54 66,-32Q58,-16 0,-16T-66,-32Z" fill="' + look.hat + '" stroke="' + look.hatDark + '" stroke-width="3"/><path d="M-26,-100Q-30,-84 -30,-68" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".25"/></g>' +
+    '</g></g><g data-t="drops" fill="#8fd0ee" stroke="#4f9ccb" stroke-width="1.500">' + '<path d="M0,-9Q8,2 0,7Q-8,2 0,-9Z"/>'.repeat(5) + '</g></g></g>';
+}
+
+/**
+ * pose(p): x y dir size; gear: how big hat, scarf and nose are for it (1, more when it has shrunk); hop, lean, tilt; near far:
+ * the angle of each arm (0 points ahead, minus is up; far 35 and near 145 hang down); eyes lookX lookY brow worry smile mouth; melt 0..1 with a clock `time`.
+ */
+export function snowmanPuppet(svg, name) {
+  const root = svg.querySelector('[data-toon="' + name + '"]'), k = parts(root), set = (key, a, v) => k[key].setAttribute(a, v), drops = [...k.drops.children];
+  return function pose(p) {
+    const melt = p.melt || 0, g = p.gear || 1, sq = p.squash || 0, shut = p.eyes < .2;
+    root.setAttribute("transform", "translate(" + f(p.x) + "," + f(p.y) + ") scale(" + (p.size * p.dir).toFixed(4) + "," + p.size.toFixed(4) + ")");
+    set("puddle", "rx", f(70 + melt * 62)); set("puddle", "ry", f(8 + melt * 9)); k.puddle.style.display = melt > .05 ? "" : "none";
+    set("shadow", "transform", "scale(" + f(1 - Math.min(.4, (p.hop || 0) / 200)) + ")");
+    set("all", "transform", "translate(0," + f(-(p.hop || 0)) + ") rotate(" + f(p.lean || 0) + ") scale(" + (1 + sq * .5).toFixed(3) + "," + (1 - sq).toFixed(3) + ")"); set("upper", "transform", "rotate(" + f((p.tilt || 0) * .3) + ",0,-140)");
+    set("head", "transform", "translate(4,-282) rotate(" + f(p.tilt || 0) + ",0,40)");
+    set("near", "transform", "translate(-46,-206) rotate(" + f(p.near == null ? 145 : p.near) + ")"); set("far", "transform", "translate(46,-206) rotate(" + f(p.far == null ? 35 : p.far) + ")");
+    set("nose", "transform", "translate(" + f(16 + (p.lookX || 0) * 3) + "," + f(6 + (p.lookY || 0) * 3) + ") scale(" + f(g) + ")"); set("hat", "transform", "translate(0," + f((g - 1) * 20) + ") scale(" + f(g) + ")"); set("scarf", "transform", "translate(0," + f(-(g - 1) * 24) + ") scale(" + f(g) + ")");
+    ["N", "F"].forEach((s) => { const side = s === "N" ? -1 : 1, w = (p.worry || 0) * 4, b = -17 - (p.brow || 0) * 4; k["eye" + s].style.display = shut ? "none" : ""; k["lid" + s].style.display = shut ? "" : "none";
+      set("eye" + s, "transform", "translate(" + f((p.lookX || 0) * 3) + "," + f((p.lookY || 0) * 4) + ") scale(1," + f(Math.max(.25, p.eyes)) + ")"); set("brow" + s, "d", "M-7," + f(b + 1 - side * w) + "Q0," + f(b - 3) + " 7," + f(b + 1 + side * w)); });
+    const [open, wide, round] = p.mouth || [0, 0, 0], sm = (p.smile || 0) * 7, w = 15 + wide * 3 - round * 5;
+    set("mouth", "d", "M" + f(12 - w) + "," + f(27 - sm * .5) + "Q12," + f(28 + sm * .8 - open * 3) + " " + f(12 + w) + "," + f(27 - sm * .5) + "Q12," + f(28 + sm + open * 26) + " " + f(12 - w) + "," + f(27 - sm * .5) + "Z");
+    k.drops.style.display = melt > .05 ? "" : "none"; drops.forEach((e, i) => { const q = ((p.time || 0) * (.5 + i * .06) + i * .37) % 1, x = [-70, 62, -34, 84, 22][i], y = [-120, -190, -160, -96, -130][i]; e.setAttribute("transform", "translate(" + f(x) + "," + f(y + q * q * -y) + ")"); e.setAttribute("opacity", f(Math.min(1, melt * 1.5) * Math.sin(Math.min(1, q * 1.15) * Math.PI))); });
+  };
+}
+
+/* ---- a mole ---- */
+
+/** Looks out of its hill at 0,0, faces left when dir is -1; about 130 tall when it is out. */
+export function mole() {
+  return '<g data-toon="mole"><ellipse rx="86" ry="12" cy="2" fill="#3a2a1c" opacity=".3"/><path d="M-60,-14Q0,-46 60,-14Z" fill="#4a3022"/><clipPath id="toonMole"><rect x="-150" y="-260" width="300" height="240"/></clipPath><g clip-path="url(#toonMole)"><g data-t="all"><path d="M-46,10C-54,-60 -44,-104 -4,-108C40,-108 52,-60 46,10Z" fill="#4c5068" stroke="#2c2f42" stroke-width="3"/><path d="M-24,10C-26,-28 -8,-46 12,-44C32,-40 36,-14 34,10Z" fill="#7b7f9a"/>' +
+      '<g data-t="head"><path data-t="gape" fill="#6b2436"/><path d="M-20,-20C-6,-34 28,-30 58,-8C64,-2 60,8 50,8C28,14 -4,14 -18,4C-26,-4 -26,-14 -20,-20Z" fill="#5d6280" stroke="#2c2f42" stroke-width="3"/><ellipse cx="58" cy="-2" rx="11" ry="9" fill="#f29aa6" stroke="#a84f60" stroke-width="2.500"/><g fill="#e6f4fa" stroke="#e0a23c" stroke-width="4"><circle cx="0" cy="-22" r="14"/><circle cx="26" cy="-22" r="12"/></g><g data-t="eye" fill="#1f2434"><circle cx="3" cy="-22" r="4.500"/><circle cx="28" cy="-22" r="4.500"/></g><path data-t="lid" d="M-5,-22Q3,-16 10,-22M21,-22Q28,-16 34,-22" fill="none" stroke="#1f2434" stroke-width="3" stroke-linecap="round"/><path d="M34,10q3,10 8,0M16,-2q0,0 0,0" fill="#fff" stroke="#2c2f42" stroke-width="1.500"/>' +
+      '<path d="M-36,-34C-36,-74 30,-80 38,-40Z" fill="#f2b92e" stroke="#a8761a" stroke-width="3"/><path d="M-42,-34Q0,-50 48,-42L46,-33Q0,-40 -40,-26Z" fill="#ffd45e" stroke="#a8761a" stroke-width="2.500"/><circle cx="18" cy="-56" r="10" fill="#fff8d0" stroke="#7d6a4a" stroke-width="3"/></g></g></g>' +
+    '<path d="M-92,4C-74,-14 -62,-28 -46,-26C-20,-14 20,-14 46,-26C62,-28 74,-14 92,4Q0,20 -92,4Z" fill="#7a5238"/><path d="M-66,-4l14,-8l14,8l18,-6l18,8l18,-8l16,6l16,-8" fill="none" stroke="#a0704c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<g data-t="paws" fill="#f2a9b2" stroke="#a84f60" stroke-width="2.500" stroke-linejoin="round"><path d="M-60,-22q-8,16 4,18l5,-7l4,9l6,-9l6,7q8,-10 -2,-20Z"/><path d="M36,-22q-8,16 4,18l5,-7l4,9l6,-9l6,7q8,-10 -2,-20Z"/></g><g data-t="arm"><path d="M0,0L52,-14" stroke="#4c5068" stroke-width="19" stroke-linecap="round"/><path d="M50,-24q20,-8 24,2l12,2l-10,7l6,8l-13,-1l-3,9q-16,0 -18,-10Z" fill="#f2a9b2" stroke="#a84f60" stroke-width="2.500" stroke-linejoin="round"/></g></g>';
+}
+
+/** pose(p): x y dir size; rise 0..1 how far it is out, tilt, eyes, mouth, arm: null or the angle at which it points ahead (minus is up). */
+export function molePuppet(svg) {
+  const root = svg.querySelector('[data-toon="mole"]'), k = parts(root), set = (key, a, v) => k[key].setAttribute(a, v);
+  return function pose(p) {
+    const down = (1 - p.rise) * 150, open = (p.mouth || [0])[0];
+    root.setAttribute("transform", "translate(" + f(p.x) + "," + f(p.y) + ") scale(" + (p.size * p.dir).toFixed(3) + "," + p.size.toFixed(3) + ")");
+    set("all", "transform", "translate(0," + f(down) + ")"); set("head", "transform", "translate(4,-84) rotate(" + f(p.tilt || 0) + ")"); set("gape", "d", "M4,4Q26," + f(14 + open * 30) + " 48,6Z");
+    k.paws.style.display = p.rise > .6 ? "" : "none"; k.arm.style.display = p.arm != null && p.rise > .9 ? "" : "none"; set("arm", "transform", "translate(34,-52) rotate(" + f(p.arm || 0) + ")");
+    k.eye.style.display = p.eyes > .25 ? "" : "none"; k.lid.style.display = p.eyes > .25 ? "none" : "";
+  };
+}
+
+/* ---- a stork ---- */
+
+/** Stands on 0,0 on long red legs, faces right, about 300 tall. */
+export function stork() {
+  const leg = (x, a) => '<g data-t="leg' + a + '"><path d="M0,0L4,64L-2,124M-2,124H20M-2,124L-14,128" fill="none" stroke="#d8492f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="64" r="7" fill="#b5371f"/></g>';
+  return '<g data-toon="stork"><ellipse rx="70" ry="9" cy="2" fill="#24482a" opacity=".3"/><g data-t="all">' + leg(0, "1") + leg(0, "2") + '<path d="M-52,-168L-122,-134L-108,-150L-126,-152L-60,-190Z" fill="#23283a"/><path d="M-84,-176C-50,-214 10,-216 44,-188C62,-170 44,-130 6,-124C-34,-120 -74,-140 -84,-176Z" fill="#fff" stroke="#9aa8bd" stroke-width="3"/>' +
+    '<g data-t="neck"><path d="M26,-180C54,-196 40,-226 52,-256" fill="none" stroke="#9aa8bd" stroke-width="35" stroke-linecap="round"/><path d="M24,-178C54,-196 40,-226 52,-256" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/><path d="M34,-164q8,18 -4,32M46,-172q12,16 4,32" fill="none" stroke="#d3dce8" stroke-width="5" stroke-linecap="round"/><g data-t="head"><path data-t="low" d="M16,6L112,8L20,16Z" fill="#c23c22" stroke="#8f2a16" stroke-width="2" stroke-linejoin="round"/><path d="M14,-10L118,4L18,9Z" fill="#e8593a" stroke="#8f2a16" stroke-width="2" stroke-linejoin="round"/><circle r="25" fill="#fff" stroke="#9aa8bd" stroke-width="3"/><path d="M-22,-14Q-36,-22 -40,-14M-20,-20Q-30,-32 -38,-28" fill="none" stroke="#9aa8bd" stroke-width="4" stroke-linecap="round"/>' +
+      '<g data-t="eye"><circle cx="8" cy="-4" r="8" fill="#23283a"/><circle cx="10" cy="-7" r="2.600" fill="#fff"/></g><path data-t="lid" d="M0,-4Q8,3 16,-4" fill="none" stroke="#23283a" stroke-width="3.500" stroke-linecap="round"/><path data-t="brow" d="M0,-18Q8,-23 16,-18" fill="none" stroke="#23283a" stroke-width="4" stroke-linecap="round"/></g></g>' +
+    '<g data-t="wing"><path d="M-6,-190C22,-190 30,-168 14,-152C-20,-134 -70,-138 -112,-132C-98,-146 -92,-150 -84,-160C-62,-186 -34,-192 -6,-190Z" fill="#f4f8fd" stroke="#9aa8bd" stroke-width="3"/><path d="M-40,-142C-66,-138 -90,-138 -112,-132C-98,-146 -92,-150 -84,-160C-66,-160 -50,-154 -40,-142Z" fill="#23283a"/><path d="M-50,-172Q-24,-182 0,-176M-40,-158Q-18,-166 4,-162" fill="none" stroke="#c3cfde" stroke-width="4" stroke-linecap="round"/></g></g></g>';
+}
+
+/** pose(p): x y dir size; tilt (its head), nod (its neck), eyes, brow, mouth, wing (degrees, plus lifts it), up 0..1 pulls one leg up, hop. */
+export function storkPuppet(svg) {
+  const root = svg.querySelector('[data-toon="stork"]'), k = parts(root), set = (key, a, v) => k[key].setAttribute(a, v);
+  return function pose(p) {
+    root.setAttribute("transform", "translate(" + f(p.x) + "," + f(p.y) + ") scale(" + (p.size * p.dir).toFixed(3) + "," + p.size.toFixed(3) + ")"); set("all", "transform", "translate(0," + f(-(p.hop || 0)) + ")");
+    set("leg1", "transform", "translate(6,-128)"); set("leg2", "transform", "translate(-16,-128) rotate(" + f((p.up || 0) * -52) + ") scale(1," + f(1 - (p.up || 0) * .35) + ")");
+    set("neck", "transform", "rotate(" + f(p.nod || 0) + ",22,-176)"); set("head", "transform", "translate(54,-264) rotate(" + f(p.tilt || 0) + ")"); set("low", "transform", "rotate(" + f((p.mouth || [0])[0] * 20) + ",14,6)");
+    set("wing", "transform", "rotate(" + f(p.wing || 0) + ",6,-176)"); set("brow", "transform", "translate(0," + f(-(p.brow || 0) * 3) + ")"); k.eye.style.display = p.eyes > .25 ? "" : "none"; k.lid.style.display = p.eyes > .25 ? "none" : "";
+  };
+}

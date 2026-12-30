@@ -122,6 +122,11 @@ export const BEDS = {
   },
   /* a washing machine: the drum turns, the water goes with it */
   washer(sr) { const x = voice(sr, 6.6, () => 61, (t) => .3 + .12 * Math.sin(t * TAU), [1, .5, .3]); add(x, hiss(sr, 6.6, 351, (t) => 420 + 260 * Math.sin(t * TAU), .8, (t) => .3 + .5 * Math.max(0, Math.sin(t * TAU)) ** 2), sr); return level(loop(sr, soft(sr, x, 1300)), .5); },
+  /* a street behind glass: cars come and go */
+  street(sr) {
+    const pass = (t, at, len) => Math.max(0, 1 - Math.abs(t - at) / len) ** 1.6, cars = (t) => .16 + .8 * pass(t, 2.1, 1.5) + .6 * pass(t, 5.2, 1.7) + .7 * pass(t, 8, 1.2);
+    return level(loop(sr, soft(sr, add(hiss(sr, 10, 481, (t) => 260 + 260 * cars(t), .7, cars), voice(sr, 10, (t) => 74 + 8 * Math.sin(t * .9), (t) => .16 * cars(t), [1, .6, .4]), sr), 700)), .5);
+  },
   /* a quiet town at night: air, and a cricket or two */
   night(sr) {
     const x = hiss(sr, 9, 191, 240, .7, .3), r = random(23);
@@ -232,6 +237,18 @@ export const CUES = {
     notes.forEach(([i, hz]) => { const at = i * .5 + i * i * .012; add(x, voice(sr, 1.4, () => hz, (t) => Math.exp(-t * 3.6), [1, .04, .22, .03, .06]), sr, at); if (i % 3 === 0) add(x, voice(sr, 1.6, () => hz / 4, (t) => Math.exp(-t * 3), [1, .2]), sr, at, .5); });
     return level(x, .45);
   },
+  /* an ice cream van on its way */
+  jingle(sr) {
+    const notes = [[0, 1047], [1, 1319], [2, 1568], [3, 1319], [4, 1760], [5, 1568], [6, 1319], [8, 1175], [9, 1319], [10, 1397], [11, 1175], [12, 1568], [14, 1047]], x = new Float32Array(Math.floor(sr * 3.5));
+    notes.forEach(([i, hz]) => { add(x, voice(sr, .8, () => hz, (t) => Math.exp(-t * 6), [1, .1, .3, .05, .12]), sr, i * .185); if (i % 4 === 0) add(x, voice(sr, .6, () => hz / 2, (t) => Math.exp(-t * 7), [1, .2]), sr, i * .185, .4); });
+    return level(x, .45);
+  },
+  /* a stork says hello with its beak */
+  clatter(sr) { const x = new Float32Array(Math.floor(sr * .95)); for (let i = 0; i < 13; i++) { const at = i * .062; add(x, voice(sr, .05, () => 620 + (i % 3) * 40, (t) => Math.exp(-t * 90), [1, .6, .3]), sr, at, 1 - i * .045); add(x, hiss(sr, .02, 491 + i, 1500, 2, (t) => (1 - t / .02) ** 2), sr, at, .9 - i * .04); } return level(x, .5); },
+  /* a lift has arrived */
+  ding(sr) { return level(voice(sr, 1.4, () => 880, (t) => Math.exp(-t * 3.4), [1, .25, .1, .06]), .45); },
+  /* its two doors slide */
+  slide(sr) { return level(add(soft(sr, hiss(sr, .9, 501, (t) => 500 + 500 * t, .7, (t) => bump(t, .85, .35)), 1400), hiss(sr, .08, 502, 260, 1.2, (t) => 1.6 * bump(t, .07, .08)), sr, .78), .45); },
   /* a rubber seal letting go */
   fridge(sr) { return level(add(hiss(sr, .3, 311, (t) => 500 + 900 * t, .9, (t) => bump(t, .26, .1)), voice(sr, .12, () => 95, (t) => Math.exp(-t * 30)), sr, .02), .5); },
   purr(sr) { return level(soft(sr, hiss(sr, 1.5, 161, 420, .9, (t) => (t < .7 ? bump(t, .7, .5) : .7 * bump(t - .8, .7, .5))), 900), .35); }

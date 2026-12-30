@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-30",
+  "title": "Im ersten Stock",
+  "titleEn": "On the first floor",
+  "level": "A2.2",
+  "voices": {"Frau Vega": "Tanja"},
+  "delivery": {"3": {"rate": "-4%", "pitch": "+3Hz"}, "5": {"rate": "-4%", "pitch": "+4Hz"}, "10": {"rate": "-4%", "pitch": "+3Hz"}, "11": {"rate": "-2%", "pitch": "+7Hz"}, "14": {"rate": "-5%", "pitch": "+4Hz"}, "15": {"rate": "-2%", "pitch": "+7Hz"}},
+  "lines": [
+    {"s": "Lena", "de": "Jonas, wo bist du? Unser Spanischkurs fängt in fünf Minuten an!", "en": "Jonas, where are you? Our Spanish class starts in five minutes!"},
+    {"s": "Jonas", "de": "Ich bin schon da! Ich stehe im ersten Stock, direkt vor dem Aufzug.", "en": "I'm already here! I'm on the first floor, right in front of the lift."},
+    {"s": "Lena", "de": "Im ersten Stock? Da stehe ich auch. Aber ich sehe dich nicht!", "en": "On the first floor? So am I. But I can't see you!"},
+    {"s": "Jonas", "de": "Komisch. Hier ist eine große Glastür, und draußen fahren Autos.", "en": "That's odd. There's a big glass door here, and there are cars going past outside."},
+    {"s": "Lena", "de": "Autos? Jonas, dann bist du im Erdgeschoss! Der erste Stock ist eine Treppe höher.", "en": "Cars? Jonas, then you're on the ground floor! The first floor is one flight of stairs up."},
+    {"s": "Jonas", "de": "Ach so! Im Sommer war ich in Amerika, und da ist der erste Stock ganz unten.", "en": "Oh, I see! I was in America in the summer, and there the first floor is right at the bottom."},
+    {"s": "Lena", "de": "Aber hier nicht! Fahr schnell in den ersten Stock. Ich warte am Fenster.", "en": "But not here! Quick, take the lift up to the first floor. I'll wait by the window."},
+    {"s": "Jonas", "de": "So, jetzt bin ich wirklich im ersten Stock. Aber wo bist du?", "en": "Right, now I really am on the first floor. But where are you?"},
+    {"s": "Lena", "de": "Ich stehe immer noch am Fenster. Geh doch auch mal ans Fenster!", "en": "I'm still standing by the window. Why don't you go to the window too?"},
+    {"s": "Jonas", "de": "Moment mal. Im Haus gegenüber steht eine Frau. Und ihr Pullover ist so gelb wie Senf!", "en": "Hang on. There's a woman in the building across the street. And her jumper is as yellow as mustard!"},
+    {"s": "Lena", "de": "Mit einem Elch? Jonas, das bin ich! Du bist im falschen Haus!", "en": "With a moose on it? Jonas, that's me! You're in the wrong building!"},
+    {"s": "Frau Vega", "de": "Entschuldigung, wohin muss ich? Ich suche den Spanischkurs.", "en": "Excuse me, where do I need to go? I'm looking for the Spanish class."},
+    {"s": "Jonas", "de": "Auf die andere Straßenseite, und dann in den ersten Stock. Lernen Sie auch Spanisch?", "en": "Across the street, and then up to the first floor. Are you learning Spanish too?"},
+    {"s": "Frau Vega", "de": "Nein, nein. Ich bin die Lehrerin!", "en": "No, no. I'm the teacher!"},
+    {"s": "Lena", "de": "Die Lehrerin? Jonas, bring sie schnell mit! Ohne sie fängt der Kurs nicht an!", "en": "The teacher? Jonas, bring her with you, quick! The class can't start without her!"}
+  ]
+}

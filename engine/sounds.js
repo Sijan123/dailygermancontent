@@ -46,6 +46,29 @@ function voice(sr, seconds, pitch, loud, tones = [1]) {
 }
 const bump = (t, len, attack = .15) => (t < 0 || t > len ? 0 : t < len * attack ? t / (len * attack) : Math.pow(Math.max(0, 1 - (t - len * attack) / (len * (1 - attack))), 1.6));
 
+/* What the bread sings: [seconds, pitch, length, who]; who is 0 for the big loaf, 1 for the rolls. */
+const LOW = [131, 165, 196, 175, 147, 131], BEAT = .42;
+export const BREADSONGS = {
+  breadhello: [[0, 131, .5, 0], [.5, 165, .5, 0], [1, 196, .8, 0], [1.9, 523, .28, 1], [2.2, 659, .28, 1], [2.5, 784, .7, 1]],
+  breadlow: [[0, 131, 1, 0]], breadhigh: [[0, 659, .22, 1], [.24, 784, .22, 1], [.48, 659, .5, 1]],
+  breadrow: Array.from({ length: 30 }, (_, i) => [i * .15, i % 3 ? [523, 622, 740, 554, 831][i % 5] : LOW[i % 6] * 1.06, .4, i % 3 ? 1 : 0]),
+  breadask: [[0, 131, .5, 0], [.5, 165, .5, 0], [1, 196, 1, 0], [2.4, 523, .4, 1], [2.8, 659, .4, 1], [3.2, 784, 1, 1]],
+  breadsong: [...[131, 165, 196, 165].map((h, i) => [i * BEAT, h, .5, 0]), ...[523, 659, 784].map((h, i) => [(4 + i) * BEAT, h, i < 2 ? .4 : .75, 1]), ...[175, 220, 196, 165].map((h, i) => [(8 + i) * BEAT, h, .5, 0]), ...[698, 659, 587].map((h, i) => [(12 + i) * BEAT, h, i < 2 ? .4 : .75, 1]), [16 * BEAT, 131, 1.9, 0], [16 * BEAT, 196, 1.9, 0], [16 * BEAT, 523, 1.9, 1], [16 * BEAT, 659, 1.9, 1]]
+};
+/** The effects play a little faster or slower each time; this is by how much, for mouths that sing along. */
+export const speedAt = (at) => .92 + ((at * 7.3) % 1) * .16;
+/** A round "oh" for the big loaf and a small "ee-ah" for the rolls: overtones that are loud where a voice has them. */
+function choir(sr, notes) {
+  const x = new Float32Array(Math.floor(sr * (Math.max(...notes.map((q) => q[0] + q[2])) + .35)));
+  notes.forEach(([at, hz, len, who]) => {
+    const form = who ? [[850, 260], [1900, 420]] : [[430, 150], [820, 200]], tones = [];
+    for (let k = 1; k * hz < 3600; k++) tones.push(form.reduce((s, [mid, w], i) => s + Math.exp(-(((k * hz - mid) / w) ** 2)) * (i ? .5 : 1), .1 / k));
+    const sum = tones.reduce((a, b) => a + b, 0);
+    add(x, voice(sr, len + .3, (t) => hz * (1 + .008 * Math.sin(t * 34) * Math.min(1, t * 4) - .03 * Math.exp(-t * 30)), (t) => Math.min(1, t / .05, Math.max(0, (len + .25 - t) / .25)), tones.map((v) => v / sum)), sr, at, who ? .75 : 1);
+  });
+  return level(soft(sr, x, 4200), .5);
+}
+
 export const BEDS = {
   /* gusts, with a thin whistle on top */
   wind(sr) {
@@ -127,6 +150,13 @@ export const BEDS = {
     const pass = (t, at, len) => Math.max(0, 1 - Math.abs(t - at) / len) ** 1.6, cars = (t) => .16 + .8 * pass(t, 2.1, 1.5) + .6 * pass(t, 5.2, 1.7) + .7 * pass(t, 8, 1.2);
     return level(loop(sr, soft(sr, add(hiss(sr, 10, 481, (t) => 260 + 260 * cars(t), .7, cars), voice(sr, 10, (t) => 74 + 8 * Math.sin(t * .9), (t) => .16 * cars(t), [1, .6, .4]), sr), 700)), .5);
   },
+  /* a party behind a door: a bass, a soft beat, people talking */
+  party(sr) {
+    const step = .25, x = soft(sr, hiss(sr, 8.6, 521, 420, .7, .1), 800), r = random(523), bass = [110, 110, 165, 110, 87.3, 87.3, 131, 87.3];
+    for (let i = 0; i < 32; i++) { if (i % 2 === 0) add(x, voice(sr, .3, () => bass[(i / 2) % 8] * (i < 16 ? 1 : .89), (t) => Math.min(1, t / .01) * Math.exp(-t * 9), [1, .4, .15]), sr, i * step, .5); if (i % 4 === 0) add(x, voice(sr, .16, (t) => 95 - 260 * t, (t) => Math.exp(-t * 26)), sr, i * step, .7); }
+    for (let i = 0; i < 46; i++) { const f0 = 130 + r() * 150, len = .12 + r() * .2; add(x, voice(sr, len, (t) => f0 + 40 * Math.sin(t * 9), (t) => bump(t, len, .3), [1, .6, .5, .3]), sr, r() * 8, .05 + r() * .06); }
+    return level(loop(sr, soft(sr, x, 700)), .5);
+  },
   /* a quiet town at night: air, and a cricket or two */
   night(sr) {
     const x = hiss(sr, 9, 191, 240, .7, .3), r = random(23);
@@ -136,6 +166,19 @@ export const BEDS = {
 };
 
 export const CUES = {
+  breadhello: (sr) => choir(sr, BREADSONGS.breadhello), breadlow: (sr) => choir(sr, BREADSONGS.breadlow), breadhigh: (sr) => choir(sr, BREADSONGS.breadhigh),
+  breadrow: (sr) => choir(sr, BREADSONGS.breadrow), breadask: (sr) => choir(sr, BREADSONGS.breadask), breadsong: (sr) => choir(sr, BREADSONGS.breadsong),
+  /* a rocket: up with a whistle, a bang behind the window, and sparks */
+  rocket(sr) {
+    const x = new Float32Array(Math.floor(sr * 2.4)), r = random(531);
+    add(x, voice(sr, .7, (t) => 700 + 900 * t, (t) => .12 * bump(t, .7, .6)), sr); add(x, soft(sr, hiss(sr, .9, 532, 190, .8, (t) => 1.6 * Math.exp(-t * 7)), 700), sr, .72);
+    for (let i = 0; i < 60; i++) add(x, hiss(sr, .012, 533 + i, 1500 + r() * 2000, 1.4, (t) => (1 - t / .012) ** 2), sr, .95 + r() ** 1.5 * 1.3, .12 + r() * .16);
+    return level(x, .6);
+  },
+  /* somebody loses his footing on ice, and sits down */
+  slip(sr) { const x = new Float32Array(Math.floor(sr * .95)); add(x, voice(sr, .4, (t) => 420 + 1300 * t, (t) => .5 * bump(t, .38, .5), [1, .2]), sr); add(x, soft(sr, hiss(sr, .4, 541, 200, .8, (t) => 2.4 * bump(t, .36, .05)), 800), sr, .5); return level(x, .55); },
+  /* a bowl on ice */
+  glide(sr) { return level(soft(sr, hiss(sr, 1.9, 551, (t) => 900 + 500 * Math.sin(t * 2), 1.6, (t) => bump(t, 1.85, .15) * (.8 + .2 * Math.sin(t * 40))), 2200), .4); },
   /* a boot in deep snow: many tiny cracks under a dull press */
   snow(sr) {
     const x = hiss(sr, .3, 61, 300, .9, (t) => .8 * bump(t, .26, .25)), r = random(62);

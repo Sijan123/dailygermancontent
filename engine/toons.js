@@ -400,3 +400,39 @@ export function storkPuppet(svg) {
     set("wing", "transform", "rotate(" + f(p.wing || 0) + ",6,-176)"); set("brow", "transform", "translate(0," + f(-(p.brow || 0) * 3) + ")"); k.eye.style.display = p.eyes > .25 ? "" : "none"; k.lid.style.display = p.eyes > .25 ? "none" : "";
   };
 }
+
+/* ---- bread with a face ---- */
+
+const LOAVES = {
+  big: { w: 116, h: 150, face: [4, -64, 1.3], body: "M-104,-8C-120,-90 -62,-150 0,-150S120,-90 104,-8Q0,12 -104,-8Z", tone: ["#e0a25a", "#b46a30", "#7d431c"], cuts: "M-62,-126Q-20,-104 6,-146Q-6,-104 -62,-126ZM18,-146Q34,-108 74,-116Q26,-98 18,-146Z", shine: "M-84,-58C-80,-94 -62,-118 -40,-130", flour: [[-70, -94], [-50, -108], [60, -96], [80, -72], [-86, -40], [88, -40], [34, -120], [-20, -122]] },
+  roll: { w: 52, h: 66, face: [2, -27, .72], body: "M-46,-4C-58,-40 -34,-66 0,-66S58,-40 46,-4Q0,7 -46,-4Z", tone: ["#ffd488", "#e39a42", "#ad6521"], cuts: "M-30,-56Q0,-40 30,-57Q2,-50 -30,-56Z", shine: "M-38,-26C-38,-40 -32,-50 -24,-55", flour: [] },
+  small: { w: 72, h: 100, face: [3, -42, 1.02], body: "M-64,-6C-80,-58 -46,-100 0,-100S80,-58 64,-6Q0,9 -64,-6Z", tone: ["#f7c67c", "#cf8640", "#955322"], cuts: "M-40,-82Q-26,-76 -20,-94Q-24,-72 -40,-82ZM-8,-84Q8,-78 14,-98Q12,-74 -8,-84ZM26,-80Q42,-74 46,-84Q42,-68 26,-80Z", shine: "M-54,-36C-54,-60 -44,-76 -32,-84", flour: [[-50, -58], [52, -58], [58, -36], [-58, -28]] }
+};
+/** A loaf, standing on 0,0. `kind`: big (232 wide), roll (104) or small (144). It looks at us, a little to the right. */
+export function loaf(name, kind) {
+  const l = LOAVES[kind], id = "toonLoaf" + name.replace(/\W/g, ""), [fx, fy, fs] = l.face;
+  const eye = (s, x) => '<g transform="translate(' + x + ',0)"><g data-t="eye' + s + '"><ellipse rx="7.500" ry="9" fill="#2f1a10"/><g data-t="glint' + s + '"><circle cx="2.400" cy="-3" r="2.700" fill="#fff"/><circle cx="-2.200" cy="3.400" r="1.300" fill="#fff" opacity=".8"/></g></g><path data-t="lid' + s + '" d="M-9,-1Q0,8 9,-1" fill="none" stroke="#2f1a10" stroke-width="3.600" stroke-linecap="round"/><path data-t="brow' + s + '" fill="none" stroke="#5a2f14" stroke-width="4" stroke-linecap="round"/></g>';
+  return '<defs><radialGradient id="' + id + '" cx=".6" cy=".28" r=".85">' + l.tone.map((c, i) => '<stop offset="' + [0, .55, 1][i] + '" stop-color="' + c + '"/>').join("") + '</radialGradient></defs><g data-toon="' + name + '"><ellipse data-t="shadow" cy="2" rx="' + l.w * .95 + '" ry="' + l.w * .1 + '" fill="#2a150a" opacity=".3"/><g data-t="all">' +
+    '<g data-t="steam" fill="none" stroke="#fff" stroke-width="' + (l.w > 60 ? 6 : 4) + '" stroke-linecap="round">' + [-.4, 0, .4].map((x) => '<path d="M' + f(l.w * x) + "," + (-l.h - 12) + "q" + (-l.w * .12).toFixed(1) + "," + (-l.h * .1).toFixed(1) + " 0," + (-l.h * .2).toFixed(1) + "t0," + (-l.h * .2).toFixed(1) + '"/>').join("") + '</g>' +
+    '<path d="' + l.body + '" fill="url(#' + id + ')" stroke="#5e3214" stroke-width="3.500" stroke-linejoin="round"/><path d="' + l.cuts + '" fill="#fbe6b8" stroke="#a86a30" stroke-width="1.600" stroke-linejoin="round"/><path d="' + l.shine + '" fill="none" stroke="#fff3cf" stroke-width="' + (l.w > 60 ? 7 : 4) + '" stroke-linecap="round" opacity=".55"/><g fill="#fff6e0" opacity=".7">' + l.flour.map(([x, y], i) => '<circle cx="' + x + '" cy="' + y + '" r="' + (2 + i % 3) + '"/>').join("") + '</g>' +
+    '<g transform="translate(' + fx + "," + fy + ") scale(" + fs + ')"><g data-t="face"><ellipse cx="-34" cy="15" rx="10" ry="6.500" fill="#e2573c" opacity=".38"/><ellipse cx="34" cy="15" rx="10" ry="6.500" fill="#e2573c" opacity=".38"/>' + eye("N", -19) + eye("F", 19) + '<path data-t="mouth" fill="#6b1f22" stroke="#4a2110" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g>';
+}
+
+/** pose(p): x y size; tilt (it rocks on its base), squash, hop, nod (its face goes down); eyes, lookX, lookY, brow, worry, smile, mouth [open wide round], steam 0..1, time. */
+export function loafPuppet(svg, name) {
+  const root = svg.querySelector('[data-toon="' + name + '"]'), k = parts(root), set = (key, a, v) => k[key].setAttribute(a, v);
+  return function pose(p) {
+    root.setAttribute("transform", "translate(" + f(p.x) + "," + f(p.y) + ") scale(" + p.size.toFixed(3) + ")");
+    set("shadow", "transform", "scale(" + f(1 - Math.min(.5, (p.hop || 0) / 160)) + ")"); k.shadow.style.display = p.shadow === 0 ? "none" : "";
+    const q = p.squash || 0; set("all", "transform", "translate(0," + f(-(p.hop || 0)) + ") rotate(" + f(p.tilt || 0) + ") scale(" + (1 + q * .6).toFixed(3) + "," + (1 - q).toFixed(3) + ")");
+    set("face", "transform", "translate(" + f((p.lookX || 0) * 7) + "," + f((p.lookY || 0) * 5 + (p.nod || 0)) + ")");
+    const open = p.eyes > .25, w = p.worry || 0;
+    [["N", -1], ["F", 1]].forEach(([s, side]) => {
+      k["eye" + s].style.display = open ? "" : "none"; k["lid" + s].style.display = open ? "none" : ""; set("eye" + s, "transform", "scale(" + f(Math.min(1.15, .85 + p.eyes * .15)) + "," + f(Math.max(.3, p.eyes)) + ")"); set("glint" + s, "transform", "translate(" + f((p.lookX || 0) * 1.6) + "," + f((p.lookY || 0) * 1.6) + ")");
+      const y = -17 - (p.brow || 0) * 5; set("brow" + s, "d", "M-8," + f(y + (side < 0 ? w * 4 : -w * 4)) + "Q0," + f(y - 4) + " 8," + f(y + (side < 0 ? -w * 4 : w * 4)));
+    });
+    const [o, wide, rnd] = p.mouth || [0, 0, 0], mw = 11 + (wide || 0) * 3 - (rnd || 0) * 4, sm = (p.smile || 0) * 6, h = o * 17;
+    set("mouth", "d", "M" + f(-mw) + "," + f(16 - sm * .4) + "Q0," + f(16 + sm * .7 - h * .35) + " " + f(mw) + "," + f(16 - sm * .4) + "Q0," + f(16 + sm * .9 + h * 1.8) + " " + f(-mw) + "," + f(16 - sm * .4) + "Z");
+    const st = p.steam || 0; k.steam.style.display = st > .02 ? "" : "none"; const c = ((p.time || 0) * .45 + p.x * .01) % 1; set("steam", "opacity", f(st * .75 * Math.sin(c * Math.PI))); set("steam", "transform", "translate(0," + f(-c * 16) + ")");
+  };
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-31",
+  "title": "Ein guter Rutsch",
+  "titleEn": "A good slide",
+  "level": "A2.2",
+  "delivery": {"3": {"rate": "-2%", "pitch": "+3Hz"}, "4": {"rate": "-2%", "pitch": "+5Hz"}, "8": {"rate": "-3%", "pitch": "+3Hz"}, "12": {"rate": "-3%", "pitch": "+5Hz"}, "14": {"rate": "-2%", "pitch": "+5Hz"}, "15": {"rate": "-5%", "pitch": "+4Hz"}},
+  "lines": [
+    {"s": "Lena", "de": "Jonas, da bist du ja endlich! Du bist ja ganz weiß! Was ist denn passiert?", "en": "Jonas, there you are at last! You're all white! What happened?"},
+    {"s": "Jonas", "de": "Ich bin vor deinem Haus ausgerutscht. Und jetzt ist mein Nudelsalat weg!", "en": "I slipped outside your building. And now my pasta salad is gone!"},
+    {"s": "Lena", "de": "Du hast Nudelsalat gemacht? Und der ist jetzt weg? Zum Glück!", "en": "You made pasta salad? And now it's gone? Thank goodness!"},
+    {"s": "Jonas", "de": "Zum Glück? Ich habe ihn eine halbe Stunde im Schnee gesucht!", "en": "Thank goodness? I spent half an hour looking for it in the snow!"},
+    {"s": "Lena", "de": "Du Armer! Aber schau mal auf den Tisch. Alle haben Nudelsalat mitgebracht!", "en": "You poor thing! But take a look at the table. Everybody brought pasta salad!"},
+    {"s": "Jonas", "de": "Eins, zwei, drei, vier, fünf, sechs! Sechs Schüsseln? Wie ist das denn passiert?", "en": "One, two, three, four, five, six! Six bowls? How did that happen?"},
+    {"s": "Lena", "de": "Ich habe doch nur geschrieben: Bringt etwas mit, zum Beispiel einen Nudelsalat!", "en": "All I wrote was: bring something along, a pasta salad for example!"},
+    {"s": "Jonas", "de": "Zum Beispiel? Ach so! Das habe ich gar nicht gelesen. Ich habe nur Nudelsalat gelesen!", "en": "For example? Oh, I see! I didn't read that bit at all. All I read was pasta salad!"},
+    {"s": "Lena", "de": "Genau wie alle anderen. Na gut, dann probier mal! Welcher schmeckt dir am besten?", "en": "Just like everybody else. Oh well, have a taste then! Which one do you like best?"},
+    {"s": "Jonas", "de": "Der hier, in der blauen Schüssel! Der ist wirklich fantastisch. Wer hat den denn gemacht?", "en": "This one, in the blue bowl! It's really fantastic. Who made it?"},
+    {"s": "Lena", "de": "Das weiß ich nicht. Die blaue Schüssel hat vorhin ganz allein vor der Haustür gestanden.", "en": "I don't know. The blue bowl was standing outside the front door earlier, all by itself."},
+    {"s": "Jonas", "de": "Ganz allein vor der Haustür? Moment mal. Lena, das ist ja meine Schüssel!", "en": "All by itself outside the front door? Hang on. Lena, that's my bowl!"},
+    {"s": "Lena", "de": "Deine? Dann ist sie über das Eis gerutscht, genau bis vor meine Tür!", "en": "Yours? Then it slid across the ice, right up to my door!"},
+    {"s": "Jonas", "de": "Und der Deckel ist drauf geblieben! Das war wirklich ein guter Rutsch!", "en": "And the lid stayed on! That really was a good slide!"},
+    {"s": "Lena", "de": "Stimmt! Und gleich ist es zwölf. Also: Guten Rutsch ins neue Jahr, Jonas!", "en": "True! And it's nearly midnight. So: have a good slide into the new year, Jonas!"}
+  ]
+}

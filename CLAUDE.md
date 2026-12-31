@@ -37,7 +37,9 @@ date in Germany (`TZ=Europe/Berlin date +%F`).
   any height (the picture is higher than the screen, the camera moves). `windmill.js` a village with a mill by day, by night and at a party, the
   inside of the mill, a bedroom at night, and a night run through a wood up a mountain. `dreams.js` a bedroom with a bed, a night meadow with a fence, a street with three big windows, and a meadow of
   clouds. `southward.js` a snowy village, thawing hills, a spring meadow, a beach, the inside of an ice cream van and
-  the whole way from above. The animals so far are a fox, a hedgehog, a whale (it can carry something in its
+  the whole way from above. `bakery.js` a bakery inside, the view out of its oven, the street in front of it (day and evening) and a
+  stage with an audience. `loaf()` in toons.js is bread with a face (big, roll, small); it can sing: the `bread…` cues with
+  `BREADSONGS` and `speedAt` give the notes, so that mouths move with them. The animals so far are a fox, a hedgehog, a whale (it can carry something in its
   mouth), a dog, numbered sheep, a mole and a stork; there is a snowman too. `asleep: 1` in a toon's pose closes its eyes properly; to lay somebody down, turn a
   `<g>` around the toon (2026-12-29). A look can have a `cap` and a `moustache`; `fringe: false` keeps hair off the eyes. `hip: -76`
   hides the top of trousers that have another colour than the coat. A figure without a head is in 2026-12-28.
@@ -85,6 +87,8 @@ date in Germany (`TZ=Europe/Berlin date +%F`).
   a meal. `kitchen.js` is for people standing at a worktop, with a fridge that opens and a flat door with
   a bell. `cinema.js` is a foyer with a long bar, a wall clock that can be set, a popcorn stand and `dial`/`setHands`
   for clock cards. `practice.js` is a doctor's reception with the pharmacy in the window. `clothesshop.js` is a shop with a mirror and a table.
+  `party.js` is a room at night with a buffet, a window with fireworks (`burst`, `spark`) and a clock. Leave the
+  tabletop free where hands rest (x 420 to 560 and 740 to 850), or they lie in the food.
   `officeblock.js` is two office blocks across a street: lobby, lift, two halls, and both houses cut open for whole toons.
   For a phone call or a split screen give each picture its own clip and camera (2026-12-30); `fig.dir` may change while the scene runs.
   `dress(svg, name, { top, print, hat })` in cast.js changes what Lena or Jonas wears during the scene.

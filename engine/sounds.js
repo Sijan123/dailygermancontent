@@ -157,6 +157,15 @@ export const BEDS = {
     for (let i = 0; i < 46; i++) { const f0 = 130 + r() * 150, len = .12 + r() * .2; add(x, voice(sr, len, (t) => f0 + 40 * Math.sin(t * 9), (t) => bump(t, len, .3), [1, .6, .5, .3]), sr, r() * 8, .05 + r() * .06); }
     return level(loop(sr, soft(sr, x, 700)), .5);
   },
+  /* an old radio in a big room: a slow waltz, sixteen bars, with a crackle under it */
+  waltz(sr) {
+    const beat = .42, x = new Float32Array(Math.floor(sr * (beat * 48 + .6))), r = random(561), roots = [131, 131, 196, 196, 147, 196, 131, 131, 175, 175, 131, 131, 147, 196, 131, 131];
+    const tune = [[0, 659, 2], [2, 698, 1], [3, 784, 2], [5, 659, 1], [6, 587, 2], [8, 659, 1], [9, 494, 3], [12, 587, 2], [14, 659, 1], [15, 698, 2], [17, 587, 1], [18, 523, 2], [20, 659, 1], [21, 784, 3], [24, 880, 2], [26, 784, 1], [27, 698, 2], [29, 880, 1], [30, 784, 2], [32, 659, 1], [33, 523, 3], [36, 587, 1], [37, 698, 1], [38, 880, 1], [39, 784, 2], [41, 494, 1], [42, 523, 3], [45, 784, 1], [46, 659, 1], [47, 523, 1]];
+    roots.forEach((hz, i) => { add(x, voice(sr, .5, () => hz, (t) => Math.min(1, t / .01) * Math.exp(-t * 6), [1, .5, .2]), sr, i * 3 * beat, .7); [1, 2].forEach((k) => [2, hz === 147 || hz === 175 ? 2.4 : 2.52, 3].forEach((m) => add(x, voice(sr, .24, () => hz * m, (t) => Math.min(1, t / .01) * Math.exp(-t * 13), [1, .4, .2]), sr, (i * 3 + k) * beat, .17))); });
+    tune.forEach(([b, hz, len]) => add(x, voice(sr, len * beat + .08, (t) => hz * (1 + .006 * Math.sin(t * 34) * Math.min(1, t * 4)), (t) => Math.min(1, t / .04, Math.max(0, (len * beat + .08 - t) / .1)) * (.75 + .25 * Math.exp(-t * 3)), [1, .12, .4, .05, .16]), sr, b * beat, .42));
+    for (let i = 0; i < 60; i++) add(x, hiss(sr, .006, 562 + i, 1800, 1.2, (t) => 1 - t / .006), sr, r() * 20, .12 * r());
+    const k = Math.floor(sr * .6); return level(soft(sr, x, 2600).slice(0, x.length - k), .5);
+  },
   /* a quiet town at night: air, and a cricket or two */
   night(sr) {
     const x = hiss(sr, 9, 191, 240, .7, .3), r = random(23);
@@ -294,6 +303,13 @@ export const CUES = {
   slide(sr) { return level(add(soft(sr, hiss(sr, .9, 501, (t) => 500 + 500 * t, .7, (t) => bump(t, .85, .35)), 1400), hiss(sr, .08, 502, 260, 1.2, (t) => 1.6 * bump(t, .07, .08)), sr, .78), .45); },
   /* a rubber seal letting go */
   fridge(sr) { return level(add(hiss(sr, .3, 311, (t) => 500 + 900 * t, .9, (t) => bump(t, .26, .1)), voice(sr, .12, () => 95, (t) => Math.exp(-t * 30)), sr, .02), .5); },
+  /* a cow has an opinion */
+  moo(sr) { return level(soft(sr, voice(sr, 1.5, (t) => 118 + 46 * Math.sin(Math.min(1, t / .9) * Math.PI / 2) - 30 * Math.max(0, t - 1), (t) => bump(t, 1.45, .2) ** .7, [1, .9, .8, .55, .4, .25, .15]), 900), .5); },
+  /* something heavy that dances */
+  thump(sr) { return level(add(voice(sr, .3, (t) => 90 - 110 * t, (t) => Math.exp(-t * 15), [1, .4]), soft(sr, hiss(sr, .2, 571, 260, .9, (t) => bump(t, .18, .05)), 700), sr), .6); },
+  /* a child laughs, and then more people */
+  giggle(sr) { const x = new Float32Array(Math.floor(sr * 1.25)); [0, .15, .3, .45, .62, .8].forEach((at, i) => add(x, voice(sr, .14, (t) => 560 - i * 22 - 620 * t, (t) => bump(t, .13, .2), [1, .6, .5, .2, .1]), sr, at, 1 - i * .11)); return level(soft(sr, x, 2600), .4); },
+  laugh(sr) { const x = new Float32Array(Math.floor(sr * 2.3)), r = random(581); for (let w = 0; w < 7; w++) { const f0 = [130, 220, 260, 150, 310, 200, 420][w], from = w * .12, every = .15 + r() * .05; for (let i = 0; i < 8; i++) add(x, voice(sr, .13, (t) => f0 * (1.12 - i * .03 - t * 1.1), (t) => bump(t, .12, .2), [1, .8, .7, .45, .25, .12]), sr, from + i * every, (.8 - i * .08) * (.5 + r() * .5)); } return level(soft(sr, x, 1900), .45); },
   purr(sr) { return level(soft(sr, hiss(sr, 1.5, 161, 420, .9, (t) => (t < .7 ? bump(t, .7, .5) : .7 * bump(t - .8, .7, .5))), 900), .35); }
 };
 

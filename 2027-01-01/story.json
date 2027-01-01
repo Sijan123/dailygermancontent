@@ -1,0 +1,56 @@
+{
+  "date": "2027-01-01",
+  "title": "Ab morgen!",
+  "titleEn": "Starting tomorrow!",
+  "level": "A2.2",
+  "delivery": {
+    "1": {
+      "rate": "-3%",
+      "pitch": "+5Hz"
+    },
+    "2": {
+      "rate": "-4%",
+      "pitch": "+3Hz"
+    },
+    "8": {
+      "rate": "-8%"
+    },
+    "9": {
+      "rate": "-2%",
+      "pitch": "+5Hz"
+    },
+    "11": {
+      "rate": "-4%",
+      "pitch": "+5Hz"
+    },
+    "13": {
+      "rate": "-5%",
+      "pitch": "+3Hz"
+    },
+    "14": {
+      "rate": "-5%",
+      "pitch": "+4Hz"
+    },
+    "15": {
+      "rate": "-4%",
+      "pitch": "+5Hz"
+    }
+  },
+  "lines": [
+    {"s": "Lena", "de": "Frohes neues Jahr, Jonas! Ich bin extra früh aufgestanden, um mit dir zu frühstücken!", "en": "Happy New Year, Jonas! I got up early specially to have breakfast with you!"},
+    {"s": "Jonas", "de": "Super! Es gibt Brot, Käse und Äpfel. Und Kaffee ohne Zucker!", "en": "Great! There's bread, cheese and apples. And coffee without sugar!"},
+    {"s": "Lena", "de": "Sehr gut! Wir wollen dieses Jahr ja gesünder leben.", "en": "Very good! After all, we want to live more healthily this year."},
+    {"s": "Jonas", "de": "Genau! Ich habe unseren Zettel an den Kühlschrank gehängt, um ihn nicht zu vergessen.", "en": "Exactly! I've put our note up on the fridge so that I don't forget it."},
+    {"s": "Lena", "de": "Perfekt. Moment mal, Jonas. Was ist denn das Weiße da auf deiner Jacke?", "en": "Perfect. Hang on, Jonas. What's that white stuff on your jacket?"},
+    {"s": "Jonas", "de": "Das? Das ist nur Schnee. Ich war kurz draußen, um die Zeitung zu holen.", "en": "That? That's just snow. I popped outside to get the newspaper."},
+    {"s": "Lena", "de": "Heute ist Neujahr, Jonas. Heute gibt es gar keine Zeitung!", "en": "It's New Year's Day, Jonas. There is no newspaper today!"},
+    {"s": "Jonas", "de": "Na gut. Ich habe einen Berliner gegessen. Aber nur einen!", "en": "Oh, all right. I ate a doughnut. But only one!"},
+    {"s": "Lena", "de": "Einen Berliner? Mit Zucker? Wir wollten doch beide keinen Zucker mehr essen!", "en": "A doughnut? With sugar? We both said we didn't want to eat sugar any more!"},
+    {"s": "Jonas", "de": "Ja, ich weiß. Aber sag mal, Lena: Warum ist deine Nase eigentlich so weiß?", "en": "Yes, I know. But tell me, Lena: why is your nose so white, actually?"},
+    {"s": "Lena", "de": "Meine Nase? Oh nein! Ich bin so früh aufgestanden, um heimlich zum Bäcker zu gehen!", "en": "My nose? Oh no! I got up that early to sneak off to the baker's!"},
+    {"s": "Jonas", "de": "Das neue Jahr ist erst neun Stunden alt, und wir haben es beide nicht geschafft!", "en": "The new year is only nine hours old, and neither of us has managed it!"},
+    {"s": "Lena", "de": "Warte mal! Auf dem Zettel steht: Ab morgen kein Zucker! Wann haben wir das geschrieben?", "en": "Wait a minute! The note says: no sugar from tomorrow! When did we write that?"},
+    {"s": "Jonas", "de": "Heute Nacht, um zehn nach zwölf. Das war schon heute! Dann ist morgen ja erst morgen!", "en": "Last night, at ten past twelve. That was already today! So tomorrow isn't until tomorrow!"},
+    {"s": "Lena", "de": "Richtig! Heute dürfen wir noch. Und zum Glück habe ich noch zwei Berliner in der Tüte!", "en": "Right! Today we're still allowed. And luckily I've got two more doughnuts in the bag!"}
+  ]
+}

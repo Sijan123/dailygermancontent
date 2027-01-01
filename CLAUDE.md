@@ -38,11 +38,13 @@ date in Germany (`TZ=Europe/Berlin date +%F`).
   inside of the mill, a bedroom at night, and a night run through a wood up a mountain. `dreams.js` a bedroom with a bed, a night meadow with a fence, a street with three big windows, and a meadow of
   clouds. `southward.js` a snowy village, thawing hills, a spring meadow, a beach, the inside of an ice cream van and
   the whole way from above. `bakery.js` a bakery inside, the view out of its oven, the street in front of it (day and evening) and a
-  stage with an audience. `loaf()` in toons.js is bread with a face (big, roll, small); it can sing: the `bread…` cues with
+  stage with an audience. `museum.js` a hall with four pictures people can climb in and out of (move their nodes between its
+  groups), a ballroom the camera can enter without a cut, and the street in front by day and night. `loaf()` in toons.js is bread with a face (big, roll, small); it can sing: the `bread…` cues with
   `BREADSONGS` and `speedAt` give the notes, so that mouths move with them. The animals so far are a fox, a hedgehog, a whale (it can carry something in its
-  mouth), a dog, numbered sheep, a mole and a stork; there is a snowman too. `asleep: 1` in a toon's pose closes its eyes properly; to lay somebody down, turn a
+  mouth), a dog, numbered sheep, a mole, a stork and a cow (it can sit up, dance and wear `CROWN`); there is a snowman too. `asleep: 1` in a toon's pose closes its eyes properly; to lay somebody down, turn a
   `<g>` around the toon (2026-12-29). A look can have a `cap` and a `moustache`; `fringe: false` keeps hair off the eyes. `hip: -76`
   hides the top of trousers that have another colour than the coat. A figure without a head is in 2026-12-28.
+- A white beard with a red coat is Santa Claus, whatever he wears on his head.
 - A near hand higher than about [50, 0] covers the face: wave, point and hold things up with
   the far one.
 - Show it, do not only say it: things leave prints, breath steams, hands do the work.
@@ -92,7 +94,7 @@ date in Germany (`TZ=Europe/Berlin date +%F`).
   `officeblock.js` is two office blocks across a street: lobby, lift, two halls, and both houses cut open for whole toons.
   For a phone call or a split screen give each picture its own clip and camera (2026-12-30); `fig.dir` may change while the scene runs.
   `dress(svg, name, { top, print, hat })` in cast.js changes what Lena or Jonas wears during the scene.
-  One scene can cut to a second place at the end: draw both and hide one (2026-12-28). A third person can be a voice behind that door, with a speech bubble (2026-12-26). The train is still inside its own scene.js. Keep the train's level of light, texture and depth.
+  One scene can cut to a second place at the end: draw both and hide one (2026-12-28). A third person can be a voice behind that door, with a speech bubble (2026-12-26). The train is still inside its own scene.js. Something on a face (sugar on a nose) goes into the `nose` group, so that it moves along (2027-01-01). Keep the train's level of light, texture and depth.
 - Gradient and clip ids must be unique on the page. No SVG filters on anything that
   moves: they make playback stutter.
 - Three or four noun labels, placed so they cover no face and stay inside the shot.

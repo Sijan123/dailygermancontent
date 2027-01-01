@@ -1,0 +1,127 @@
+{
+  "title": "Die Kuh mit der Krone",
+  "titleEn": "The cow with the crown",
+  "level": "A2.2",
+  "parts": [
+    {
+      "from": 1,
+      "de": "Das Radio im Museum",
+      "en": "The radio in the museum"
+    },
+    {
+      "from": 8,
+      "de": "Jede Nacht einer mehr",
+      "en": "One more every night"
+    },
+    {
+      "from": 15,
+      "de": "Alle zurück!",
+      "en": "Everybody back!"
+    },
+    {
+      "from": 23,
+      "de": "Komisch!",
+      "en": "Strange!"
+    }
+  ],
+  "voices": {
+    "Wanda": "Amala",
+    "König": "Conrad",
+    "Direktorin": "Katja",
+    "Kind": "Amala"
+  },
+  "delivery": {
+    "5": {
+      "rate": "-8%"
+    },
+    "7": {
+      "pitch": "-12Hz",
+      "rate": "-6%"
+    },
+    "9": {
+      "rate": "-10%",
+      "pitch": "-4Hz"
+    },
+    "11": {
+      "rate": "-10%",
+      "pitch": "-2Hz"
+    },
+    "12": {
+      "rate": "-8%"
+    },
+    "14": {
+      "rate": "-4%",
+      "pitch": "+2Hz"
+    },
+    "18": {
+      "pitch": "+8Hz",
+      "rate": "+0%"
+    },
+    "19": {
+      "pitch": "-4Hz",
+      "rate": "+6%"
+    },
+    "21": {
+      "rate": "-10%"
+    },
+    "22": {
+      "rate": "-10%",
+      "pitch": "+4Hz"
+    },
+    "24": {
+      "pitch": "+34Hz",
+      "rate": "-6%"
+    },
+    "27": {
+      "rate": "-4%",
+      "pitch": "+4Hz"
+    },
+    "28": {
+      "rate": "-10%"
+    },
+    "30": {
+      "rate": "-10%"
+    },
+    "31": {
+      "rate": "-8%"
+    },
+    "32": {
+      "rate": "-10%",
+      "pitch": "+2Hz"
+    }
+  },
+  "lines": [
+    {"s": "Erzähler", "de": "Wanda ist Nachtwächterin in einem kleinen Museum. Jede Nacht ist sie dort ganz allein.", "en": "Wanda is the night guard in a little museum. Every night she is all alone there."},
+    {"s": "Erzähler", "de": "Im großen Saal hängen vier Bilder: ein König, ein Fischer, eine Kuh und ein leerer Ballsaal.", "en": "Four pictures hang in the big hall: a king, a fisherman, a cow and an empty ballroom."},
+    {"s": "Erzähler", "de": "Am Tag kommt fast niemand. Und nachts ist es so still, dass Wanda mit den Bildern spricht.", "en": "Hardly anybody comes in the daytime. And at night it's so quiet that Wanda talks to the pictures."},
+    {"s": "Erzähler", "de": "Heute hat sie ihr altes Radio mitgebracht. Sie macht es an und tanzt.", "en": "Today she has brought along her old radio. She turns it on and dances."},
+    {"s": "Wanda", "de": "Möchten Sie auch tanzen, Majestät?", "en": "Would you like to dance too, Your Majesty?"},
+    {"s": "Erzähler", "de": "Da steht der König auf und steigt aus seinem Bild.", "en": "At that, the king gets up and climbs out of his picture."},
+    {"s": "König", "de": "Endlich fragt mich jemand! Ich sitze hier seit dreihundert Jahren!", "en": "At last somebody asks me! I've been sitting here for three hundred years!"},
+    {"s": "Erzähler", "de": "Am Morgen sitzt der König wieder in seinem Bild. Aber seine Krone ist schief.", "en": "In the morning the king is sitting in his picture again. But his crown is crooked."},
+    {"s": "Direktorin", "de": "Komisch. Hier stimmt doch etwas nicht!", "en": "Strange. Something isn't right here!"},
+    {"s": "Erzähler", "de": "In der zweiten Nacht tanzt auch der Fischer mit. Und am Morgen ist der ganze Boden nass.", "en": "On the second night the fisherman dances too. And in the morning the whole floor is wet."},
+    {"s": "Direktorin", "de": "Sehr komisch. Hier stimmt doch etwas nicht!", "en": "Very strange. Something isn't right here!"},
+    {"s": "Erzähler", "de": "In der dritten Nacht tanzt sogar die Kuh. Leise ist das nicht.", "en": "On the third night even the cow dances. It isn't quiet."},
+    {"s": "Erzähler", "de": "Und am Morgen hat der König Gras im Bart.", "en": "And in the morning the king has grass in his beard."},
+    {"s": "Direktorin", "de": "Jetzt reicht es! Heute Nacht bleibe ich hier!", "en": "That's enough! Tonight I'm staying here!"},
+    {"s": "Erzähler", "de": "In der vierten Nacht steht die Direktorin hinter einer Säule und wartet.", "en": "On the fourth night the director stands behind a column and waits."},
+    {"s": "Erzähler", "de": "Um Mitternacht macht Wanda das Radio an, und einer nach dem anderen steigt aus seinem Bild.", "en": "At midnight Wanda turns on the radio, and one after another they climb out of their pictures."},
+    {"s": "Erzähler", "de": "Sie tanzen immer schneller und immer lauter. Da geht plötzlich das Licht an!", "en": "They dance faster and faster, louder and louder. Then suddenly the light goes on!"},
+    {"s": "Direktorin", "de": "Was ist denn hier los?", "en": "What's going on here?"},
+    {"s": "König", "de": "Schnell! Alle zurück in die Bilder!", "en": "Quick! Everybody back into the pictures!"},
+    {"s": "Erzähler", "de": "Alle laufen, alle springen. Und dann ist es wieder ganz still.", "en": "Everybody runs, everybody jumps. And then it's completely quiet again."},
+    {"s": "Erzähler", "de": "Aber leider hat niemand genau hingesehen.", "en": "But unfortunately nobody looked very closely."},
+    {"s": "Wanda", "de": "Oh nein. Die Kuh sitzt auf dem Thron!", "en": "Oh no. The cow is sitting on the throne!"},
+    {"s": "Erzähler", "de": "Und jetzt ist es zu spät. Denn da kommen schon die ersten Besucher.", "en": "And now it's too late. Because here come the first visitors."},
+    {"s": "Kind", "de": "Mama, schau mal! Eine Kuh mit einer Krone!", "en": "Mummy, look! A cow with a crown!"},
+    {"s": "Erzähler", "de": "Das Kind lacht. Dann lacht die Mutter. Und dann lacht sogar die Direktorin.", "en": "The child laughs. Then the mother laughs. And then even the director laughs."},
+    {"s": "Erzähler", "de": "Am Nachmittag stehen die Leute bis auf die Straße. Alle möchten die Kuh sehen.", "en": "By the afternoon people are queuing out into the street. Everybody wants to see the cow."},
+    {"s": "Direktorin", "de": "Wanda, so viele Besucher hatten wir noch nie! Wie haben Sie das gemacht?", "en": "Wanda, we've never had so many visitors! How did you do it?"},
+    {"s": "Wanda", "de": "Ich habe nur gefragt, wer tanzen möchte.", "en": "I only asked who would like to dance."},
+    {"s": "Erzähler", "de": "Seitdem sitzt jeden Morgen jemand anders auf dem Thron.", "en": "Since then there's somebody different on the throne every morning."},
+    {"s": "Erzähler", "de": "Und das vierte Bild? Am Tag ist der Ballsaal leer.", "en": "And the fourth picture? In the daytime the ballroom is empty."},
+    {"s": "Erzähler", "de": "Aber wenn nachts das Radio spielt, dann tanzen dort alle zusammen.", "en": "But when the radio plays at night, they all dance there together."},
+    {"s": "Direktorin", "de": "Komisch. Jetzt stimmt hier endlich alles!", "en": "Strange. Now everything here is right at last!"}
+  ]
+}

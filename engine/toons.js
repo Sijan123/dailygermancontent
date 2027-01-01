@@ -436,3 +436,51 @@ export function loafPuppet(svg, name) {
     const st = p.steam || 0; k.steam.style.display = st > .02 ? "" : "none"; const c = ((p.time || 0) * .45 + p.x * .01) % 1; set("steam", "opacity", f(st * .75 * Math.sin(c * Math.PI))); set("steam", "transform", "translate(0," + f(-c * 16) + ")");
   };
 }
+
+/* ---- a cow ---- */
+
+const HIDEC = "#fffaf0", LINEC = "#4a3226", SPOT = "#8a5a3c", MUZZLE = "#f2b0a4", HOOF = "#4f3a30";
+export const CROWN = '<path d="M-42,0L-50,-50L-24,-28L0,-62L24,-28L50,-50L42,0Q0,12 -42,0Z" fill="#ffd45e" stroke="#94641c" stroke-width="3" stroke-linejoin="round"/><path d="M-41,-8Q0,4 41,-8" fill="none" stroke="#b9821f" stroke-width="5"/><circle cx="-50" cy="-52" r="6" fill="#d9485a" stroke="#94641c" stroke-width="2"/><circle cy="-64" r="7" fill="#5fc0d9" stroke="#94641c" stroke-width="2"/><circle cx="50" cy="-52" r="6" fill="#d9485a" stroke="#94641c" stroke-width="2"/><path d="M-34,-12L-38,-32" stroke="#fff6cf" stroke-width="4" stroke-linecap="round"/>';
+/** Stands with its hooves on 0,0 and faces right, about 200 tall and 250 long; `sit: 1` sits up like a person. */
+export function cow() {
+  const limb = (k, back) => '<g data-t="' + k + '"><path data-t="' + k + 'l" fill="none" stroke="' + LINEC + '" stroke-width="27" stroke-linecap="round"/><path data-t="' + k + 'm" fill="none" stroke="' + (back ? "#e0d3c0" : HIDEC) + '" stroke-width="21" stroke-linecap="round"/><path data-t="' + k + 'h" d="M-13,-15H13L16,1H-16Z" fill="' + HOOF + '" stroke="' + LINEC + '" stroke-width="2"/></g>';
+  const eye = (k, x) => '<g transform="translate(' + x + ',-14)"><g data-t="eye' + k + '"><ellipse rx="11" ry="13" fill="#fff" stroke="#0002" stroke-width="1.500"/><g data-t="pupil' + k + '"><circle r="6.500" fill="#2c1b14"/><circle cx="2" cy="-2.600" r="2.200" fill="#fff"/></g></g><path data-t="lid' + k + '" d="M-11,0Q0,10 11,0" fill="none" stroke="#2c1b14" stroke-width="3.600" stroke-linecap="round"/><path d="M-9,-13L-14,-19M0,-15V-22M9,-13L14,-19" stroke="#2c1b14" stroke-width="2.600" stroke-linecap="round"/><path data-t="brow' + k + '" d="M-9,-27Q0,-33 9,-27" fill="none" stroke="' + SPOT + '" stroke-width="5" stroke-linecap="round"/></g>';
+  return '<g data-toon="cow"><ellipse data-t="shadow" rx="104" ry="12" fill="#3a2412" opacity=".3"/><g data-t="all"><g data-t="walking"><path data-t="tail" d="M0,0C-26,8 -34,40 -26,74" fill="none" stroke="' + LINEC + '" stroke-width="8" stroke-linecap="round"/><path data-t="tuft" d="M0,0q-15,16 -3,32q17,-8 3,-32Z" fill="' + SPOT + '" stroke="' + LINEC + '" stroke-width="2"/>' + limb("l1", true) + limb("l2", true) +
+      '<path d="M-48,-66Q-36,-38 -14,-44Q-4,-56 -4,-70Z" fill="' + MUZZLE + '" stroke="' + LINEC + '" stroke-width="3"/><path d="M-92,-120C-90,-158 -50,-160 -10,-154C30,-160 74,-162 84,-126C92,-90 70,-62 30,-60C-10,-54 -50,-54 -76,-66C-94,-78 -96,-98 -92,-120Z" fill="' + HIDEC + '" stroke="' + LINEC + '" stroke-width="4" stroke-linejoin="round"/><path d="M-62,-152C-76,-130 -58,-106 -34,-112C-8,-112 -6,-140 -22,-153ZM30,-157C18,-140 30,-124 48,-128C64,-130 72,-142 66,-150ZM-4,-62C-8,-84 20,-92 34,-78C42,-70 38,-62 30,-60Z" fill="' + SPOT + '"/>' + limb("l3") + limb("l4") + '</g>' +
+    '<g data-t="sitting"><path d="M-54,0C-70,-60 -58,-150 -12,-172C34,-176 62,-130 62,-70C64,-34 58,-10 48,0Z" fill="' + HIDEC + '" stroke="' + LINEC + '" stroke-width="4"/><path d="M-50,-40C-30,-50 -22,-84 -44,-104C-56,-84 -58,-60 -50,-40ZM30,-150C14,-138 24,-112 48,-116C46,-134 40,-144 30,-150ZM10,-20C0,-40 20,-58 40,-46C50,-34 40,-14 26,-12Z" fill="' + SPOT + '"/>' + limb("s1") + limb("s2") + limb("s3") + limb("s4") + '</g>' +
+    '<g data-t="head"><path d="M-34,-44C-52,-54 -56,-78 -42,-88C-44,-70 -34,-62 -18,-58ZM34,-44C52,-54 56,-78 42,-88C44,-70 34,-62 18,-58Z" fill="#f4e2b8" stroke="' + LINEC + '" stroke-width="3" stroke-linejoin="round"/><path d="M-34,-32C-62,-50 -78,-38 -76,-26C-66,-14 -46,-14 -32,-20ZM44,-34C66,-48 80,-38 78,-26C70,-16 54,-16 42,-22Z" fill="' + SPOT + '" stroke="' + LINEC + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M-38,-34C-34,-62 38,-62 44,-34C50,-4 48,20 40,34H-26C-38,18 -42,-8 -38,-34Z" fill="' + HIDEC + '" stroke="' + LINEC + '" stroke-width="4"/><path d="M-37,-36C-32,-60 -6,-60 2,-54C10,-30 -2,2 -18,4C-36,0 -42,-20 -37,-36Z" fill="' + SPOT + '"/><path data-t="jaw" fill="#8c2f45" stroke="' + LINEC + '" stroke-width="3"/><path d="M-32,22C-34,4 -8,0 10,0S54,4 52,22C50,42 30,44 10,44S-30,42 -32,22Z" fill="' + MUZZLE + '" stroke="' + LINEC + '" stroke-width="4"/><ellipse cx="-6" cy="16" rx="5" ry="7" fill="#9c4f4a"/><ellipse cx="28" cy="16" rx="5" ry="7" fill="#9c4f4a"/><path data-t="lip" fill="none" stroke="' + LINEC + '" stroke-width="3.500" stroke-linecap="round"/>' +
+      eye("N", -10) + eye("F", 24) + '<path d="M-12,-56Q-2,-44 2,-58Q8,-44 16,-58Q12,-72 0,-70Q-12,-70 -12,-56Z" fill="' + SPOT + '" stroke="' + LINEC + '" stroke-width="2"/><g data-t="crown" transform="translate(4,-60) rotate(7) scale(.86)">' + CROWN + '</g></g>' +
+    '<g data-t="bell"><path d="M-22,-3Q0,10 24,-3" fill="none" stroke="#b5392f" stroke-width="9" stroke-linecap="round"/><path d="M-11,6H13L18,28H-16Z" fill="#ffd45e" stroke="#94641c" stroke-width="2.500" stroke-linejoin="round"/><circle cx="1" cy="31" r="5" fill="#94641c"/></g></g></g>';
+}
+
+/**
+ * pose(p): x y dir size step stride; hop, lean (the whole animal, degrees), tilt (its head), sit 0 or 1, crown 0 or 1; eyes lookX lookY brow smile,
+ * open 0..1 its mouth, up 0..1 dances on its hind legs, swing -1..1 what the front legs do then, wag.
+ */
+export function cowPuppet(svg) {
+  const root = svg.querySelector('[data-toon="cow"]'), k = parts(root), set = (key, a, v) => k[key].setAttribute(a, v);
+  const limb = (key, x0, y0, mx, my, x, y, r) => { const d = "M" + f(x0) + "," + f(y0) + "Q" + f(mx) + "," + f(my) + " " + f(x) + "," + f(y); set(key + "l", "d", d); set(key + "m", "d", d); set(key + "h", "transform", "translate(" + f(x) + "," + f(y + 7) + ") rotate(" + f(r || 0) + ",0,-8)"); };
+  return function pose(p) {
+    const st = p.step || 0, ph = p.stride || 0, sit = p.sit > .5, upr = p.up || 0, sw = p.swing || 0, bob = Math.abs(Math.sin(ph)) * 7 * st;
+    root.setAttribute("transform", "translate(" + f(p.x) + "," + f(p.y) + ") scale(" + (p.size * p.dir).toFixed(3) + "," + p.size.toFixed(3) + ")");
+    k.walking.style.display = sit ? "none" : ""; k.sitting.style.display = sit ? "" : "none"; k.crown.style.display = p.crown ? "" : "none"; k.shadow.style.display = sit ? "none" : "";
+    set("shadow", "transform", "scale(" + f(1 - Math.min(.5, (p.hop || 0) / 160)) + ")"); set("all", "transform", "translate(0," + f(-(p.hop || 0) - bob) + ") rotate(" + f((p.lean || 0) - upr * 58) + ",-50,-16)");
+    let hx = 82, hy = -158;
+    if (sit) {
+      hx = 6; hy = -212; limb("s1", -36, -130, -70, -96, -48, -68, 20); limb("s2", 40, -130, 82, -100, 62, -68, -20); limb("s3", -26, -18, -40, 4, -34, 14); limb("s4", 30, -18, 44, 4, 38, 14);
+    } else {
+      [["l1", 58, 0], ["l3", 40, Math.PI], ["l2", -52, Math.PI], ["l4", -70, 0]].forEach(([key, x0, o]) => {
+        const s = Math.sin(ph + o) * 26 * st, l = Math.max(0, Math.cos(ph + o)) * 16 * st, front = x0 > 0;
+        if (front && upr > .02) limb(key, x0, -84, x0 + 30, -62 + sw * (o ? 16 : -16), x0 + 8 + 30 * upr, -40 + sw * (o ? 26 : -26), -40 * upr);
+        else if (upr > .02) { const a = upr * 58 * Math.PI / 180, dx = x0 + 50 + s * .6, dy = 56 - 8; limb(key, x0, -84, x0 - 14 * upr, -46, -50 + (x0 + 50) * .7 + Math.cos(a) * s * .5 - Math.sin(a) * 30 - 0 * dx, -12 + Math.sin(a) * 6 - l - 0 * dy, upr * 58); }
+        else limb(key, x0, -84, x0 + s * .3 + (front ? 2 : -8), -44, x0 + s, -14 - l + bob);
+      });
+      set("tail", "transform", "translate(-88,-134) rotate(" + f((p.wag || 0) * 16) + ")"); const w = (p.wag || 0) * 16 * Math.PI / 180; set("tuft", "transform", "translate(" + f(-88 - 26 * Math.cos(w) - 74 * Math.sin(w)) + "," + f(-134 + 74 * Math.cos(w) - 26 * Math.sin(w)) + ")");
+    }
+    set("head", "transform", "translate(" + hx + "," + hy + ") rotate(" + f((p.tilt || 0) + upr * 50) + ",0,20)"); set("bell", "transform", sit ? "translate(4,-160)" : "translate(66,-112) rotate(" + f(-14 + sw * 8) + ")");
+    const shut = p.eyes < .25, o = p.open || 0, sm = (p.smile == null ? .5 : p.smile) * 7;
+    ["N", "F"].forEach((s) => { k["eye" + s].style.display = shut ? "none" : ""; k["lid" + s].style.display = shut ? "" : "none"; set("eye" + s, "transform", "scale(1," + f(Math.max(.3, p.eyes)) + ")"); set("pupil" + s, "transform", "translate(" + f((p.lookX || 0) * 4) + "," + f((p.lookY || 0) * 5) + ")"); set("brow" + s, "transform", "translate(0," + f(-(p.brow || 0) * 4) + ")"); });
+    k.jaw.style.display = o > .05 ? "" : "none"; set("jaw", "d", "M-18,36Q10," + f(40 + o * 52) + " 38,36Z"); set("lip", "d", "M-12," + f(31 - sm * .4) + "Q10," + f(32 + sm) + " 34," + f(31 - sm * .4));
+  };
+}

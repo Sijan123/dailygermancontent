@@ -8,8 +8,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d8a'/%3E%3Cpath d='M12 9v14l12-7z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../engine/style.css?v=4f028024cc">
-<meta name="version" content="9dca1c1ac4">
+<link rel="stylesheet" href="../engine/style.css?v=c41030204b">
+<meta name="version" content="a10523f279">
 </head>
 <body data-en="off">
 <script>try { if (localStorage.getItem("english") === "on") document.body.dataset.en = "on"; } catch {}</script>
@@ -90,21 +90,21 @@
 </details>
 <footer>Alle Figuren sind erfunden. Die Stimmen sind computergeneriert.</footer>
 </main>
-<script type="importmap">{"imports": {"../engine/cast.js": "../engine/cast.js?v=4f028024cc", "../engine/places/bakery.js": "../engine/places/bakery.js?v=4f028024cc", "../engine/places/cabin.js": "../engine/places/cabin.js?v=4f028024cc", "../engine/places/cinema.js": "../engine/places/cinema.js?v=4f028024cc", "../engine/places/clothesshop.js": "../engine/places/clothesshop.js?v=4f028024cc", "../engine/places/dreams.js": "../engine/places/dreams.js?v=4f028024cc", "../engine/places/kitchen.js": "../engine/places/kitchen.js?v=4f028024cc", "../engine/places/lighthouse.js": "../engine/places/lighthouse.js?v=4f028024cc", "../engine/places/livingroom.js": "../engine/places/livingroom.js?v=4f028024cc", "../engine/places/museum.js": "../engine/places/museum.js?v=4f028024cc", "../engine/places/nightbus.js": "../engine/places/nightbus.js?v=4f028024cc", "../engine/places/officeblock.js": "../engine/places/officeblock.js?v=4f028024cc", "../engine/places/party.js": "../engine/places/party.js?v=4f028024cc", "../engine/places/practice.js": "../engine/places/practice.js?v=4f028024cc", "../engine/places/southward.js": "../engine/places/southward.js?v=4f028024cc", "../engine/places/tallhouse.js": "../engine/places/tallhouse.js?v=4f028024cc", "../engine/places/windmill.js": "../engine/places/windmill.js?v=4f028024cc", "../engine/player.js": "../engine/player.js?v=4f028024cc", "../engine/sounds.js": "../engine/sounds.js?v=4f028024cc", "../engine/timeline.js": "../engine/timeline.js?v=4f028024cc", "../engine/toons.js": "../engine/toons.js?v=4f028024cc", "./scene.js": "./scene.js?v=9dca1c1ac4", "./timings.js": "./timings.js?v=9dca1c1ac4", "./cartoon/scene.js": "./cartoon/scene.js?v=9dca1c1ac4", "./cartoon/timings.js": "./cartoon/timings.js?v=9dca1c1ac4", "./second/scene.js": "./second/scene.js?v=9dca1c1ac4", "./second/timings.js": "./second/timings.js?v=9dca1c1ac4"}}</script>
+<script type="importmap">{"imports": {"../engine/cast.js": "../engine/cast.js?v=c41030204b", "../engine/places/bakery.js": "../engine/places/bakery.js?v=c41030204b", "../engine/places/bikeshop.js": "../engine/places/bikeshop.js?v=c41030204b", "../engine/places/cabin.js": "../engine/places/cabin.js?v=c41030204b", "../engine/places/cinema.js": "../engine/places/cinema.js?v=c41030204b", "../engine/places/clothesshop.js": "../engine/places/clothesshop.js?v=c41030204b", "../engine/places/dreams.js": "../engine/places/dreams.js?v=c41030204b", "../engine/places/kitchen.js": "../engine/places/kitchen.js?v=c41030204b", "../engine/places/lake.js": "../engine/places/lake.js?v=c41030204b", "../engine/places/lighthouse.js": "../engine/places/lighthouse.js?v=c41030204b", "../engine/places/livingroom.js": "../engine/places/livingroom.js?v=c41030204b", "../engine/places/museum.js": "../engine/places/museum.js?v=c41030204b", "../engine/places/nightbus.js": "../engine/places/nightbus.js?v=c41030204b", "../engine/places/officeblock.js": "../engine/places/officeblock.js?v=c41030204b", "../engine/places/party.js": "../engine/places/party.js?v=c41030204b", "../engine/places/practice.js": "../engine/places/practice.js?v=c41030204b", "../engine/places/southward.js": "../engine/places/southward.js?v=c41030204b", "../engine/places/tallhouse.js": "../engine/places/tallhouse.js?v=c41030204b", "../engine/places/windmill.js": "../engine/places/windmill.js?v=c41030204b", "../engine/player.js": "../engine/player.js?v=c41030204b", "../engine/sounds.js": "../engine/sounds.js?v=c41030204b", "../engine/timeline.js": "../engine/timeline.js?v=c41030204b", "../engine/toons.js": "../engine/toons.js?v=c41030204b", "./scene.js": "./scene.js?v=a10523f279", "./timings.js": "./timings.js?v=a10523f279", "./cartoon/scene.js": "./cartoon/scene.js?v=a10523f279", "./cartoon/timings.js": "./cartoon/timings.js?v=a10523f279", "./second/scene.js": "./second/scene.js?v=a10523f279", "./second/timings.js": "./second/timings.js?v=a10523f279"}}</script>
 <script type="module">
 import { mountLive } from "../engine/player.js";
 import * as scene from "./scene.js";
 import * as timings from "./timings.js";
-const story = await (await fetch("story.json?v=9dca1c1ac4")).json();
-story.version = "9dca1c1ac4";
+const story = await (await fetch("story.json?v=a10523f279")).json();
+story.version = "a10523f279";
 mountLive(document.getElementById("scene"), story, scene, timings);
 {
-  const [scene, timings, story] = await Promise.all([import("./cartoon/scene.js"), import("./cartoon/timings.js"), fetch("cartoon/story.json?v=9dca1c1ac4").then((r) => r.json())]);
-  mountLive(document.getElementById("cartoon"), Object.assign(story, { version: "9dca1c1ac4", base: "cartoon/" }), scene, timings);
+  const [scene, timings, story] = await Promise.all([import("./cartoon/scene.js"), import("./cartoon/timings.js"), fetch("cartoon/story.json?v=a10523f279").then((r) => r.json())]);
+  mountLive(document.getElementById("cartoon"), Object.assign(story, { version: "a10523f279", base: "cartoon/" }), scene, timings);
 }
 {
-  const [scene, timings, story] = await Promise.all([import("./second/scene.js"), import("./second/timings.js"), fetch("second/story.json?v=9dca1c1ac4").then((r) => r.json())]);
-  mountLive(document.getElementById("second"), Object.assign(story, { version: "9dca1c1ac4", base: "second/" }), scene, timings);
+  const [scene, timings, story] = await Promise.all([import("./second/scene.js"), import("./second/timings.js"), fetch("second/story.json?v=a10523f279").then((r) => r.json())]);
+  mountLive(document.getElementById("second"), Object.assign(story, { version: "a10523f279", base: "second/" }), scene, timings);
 }
 const en = document.getElementById("en");
 const label = () => {

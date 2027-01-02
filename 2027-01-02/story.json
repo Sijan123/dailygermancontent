@@ -1,0 +1,70 @@
+{
+  "date": "2027-01-02",
+  "title": "Falsch verbunden",
+  "titleEn": "Wrong number",
+  "level": "A2.2",
+  "voices": {
+    "Oma": "Tanja"
+  },
+  "delivery": {
+    "2": {
+      "rate": "-5%"
+    },
+    "5": {
+      "rate": "+8%"
+    },
+    "6": {
+      "rate": "-5%",
+      "pitch": "+3Hz"
+    },
+    "7": {
+      "rate": "-10%",
+      "pitch": "+3Hz"
+    },
+    "8": {
+      "rate": "-5%",
+      "pitch": "+3Hz"
+    },
+    "10": {
+      "rate": "-4%",
+      "pitch": "-14Hz"
+    },
+    "11": {
+      "rate": "-4%",
+      "pitch": "+6Hz"
+    },
+    "12": {
+      "rate": "-10%",
+      "pitch": "-14Hz"
+    },
+    "13": {
+      "rate": "-3%",
+      "pitch": "+5Hz"
+    },
+    "14": {
+      "rate": "-6%",
+      "pitch": "+2Hz"
+    },
+    "15": {
+      "rate": "-4%",
+      "pitch": "+5Hz"
+    }
+  },
+  "lines": [
+    {"s": "Lena", "de": "Guten Tag! Mein Fahrrad macht komische Geräusche. Könnten Sie es bitte reparieren?", "en": "Hello! My bike is making funny noises. Could you repair it, please?"},
+    {"s": "Jonas", "de": "Ja, gern! Aber heute schaffe ich das nicht mehr. Ich rufe Sie an, wenn es fertig ist.", "en": "Yes, of course! But I won't manage it today. I'll call you when it's ready."},
+    {"s": "Lena", "de": "Super! Dann gebe ich Ihnen meine Telefonnummer.", "en": "Great! Then I'll give you my phone number."},
+    {"s": "Jonas", "de": "Einen Moment, bitte. So! Wie ist Ihre Nummer?", "en": "Just a moment, please. Right! What's your number?"},
+    {"s": "Lena", "de": "Null eins sieben eins, drei neun zwei, null null, zweiundvierzig.", "en": "Zero one seven one, three nine two, zero zero, forty-two."},
+    {"s": "Jonas", "de": "Entschuldigung, das war zu schnell für mich. Könnten Sie das Ende bitte wiederholen?", "en": "Sorry, that was too fast for me. Could you repeat the end, please?"},
+    {"s": "Lena", "de": "Natürlich! Null null, zweiundvierzig.", "en": "Of course! Zero zero, forty-two."},
+    {"s": "Jonas", "de": "Zweiundvierzig, alles klar! Ich rufe Sie kurz an, zur Probe.", "en": "Forty-two, got it! I'll give you a quick call, just to test it."},
+    {"s": "Lena", "de": "Komisch. Bei mir klingelt nichts.", "en": "That's odd. Mine isn't ringing."},
+    {"s": "Oma", "de": "Jonas! Endlich rufst du mich mal wieder an!", "en": "Jonas! At last you're calling me again!"},
+    {"s": "Jonas", "de": "Oma? Warum hast du denn das Handy von meiner Kundin?", "en": "Grandma? Why have you got my customer's phone?"},
+    {"s": "Oma", "de": "Das ist mein Handy, mein Junge! Null null, vierundzwanzig!", "en": "This is my phone, my boy! Zero zero, twenty-four!"},
+    {"s": "Lena", "de": "Vierundzwanzig? Zeigen Sie mal! Sie haben die Zahlen vertauscht. Die Vier kommt zuerst!", "en": "Twenty-four? Let me see! You've swapped the numbers round. The four comes first!"},
+    {"s": "Jonas", "de": "Ach so! Ich höre zuerst die Zwei, aber ich muss zuerst die Vier schreiben. Moment, ich probiere es noch einmal!", "en": "Oh, I see! I hear the two first, but I have to write the four first. Hang on, I'll try again!"},
+    {"s": "Lena", "de": "Jetzt klingelt es bei mir! Und bitte rufen Sie auch Ihre Oma öfter an. Die Nummer haben Sie ja jetzt!", "en": "Now mine is ringing! And please call your grandma more often, too. After all, you've got her number now!"}
+  ]
+}

@@ -310,6 +310,30 @@ export const CUES = {
   /* a child laughs, and then more people */
   giggle(sr) { const x = new Float32Array(Math.floor(sr * 1.25)); [0, .15, .3, .45, .62, .8].forEach((at, i) => add(x, voice(sr, .14, (t) => 560 - i * 22 - 620 * t, (t) => bump(t, .13, .2), [1, .6, .5, .2, .1]), sr, at, 1 - i * .11)); return level(soft(sr, x, 2600), .4); },
   laugh(sr) { const x = new Float32Array(Math.floor(sr * 2.3)), r = random(581); for (let w = 0; w < 7; w++) { const f0 = [130, 220, 260, 150, 310, 200, 420][w], from = w * .12, every = .15 + r() * .05; for (let i = 0; i < 8; i++) add(x, voice(sr, .13, (t) => f0 * (1.12 - i * .03 - t * 1.1), (t) => bump(t, .12, .2), [1, .8, .7, .45, .25, .12]), sr, from + i * every, (.8 - i * .08) * (.5 + r() * .5)); } return level(soft(sr, x, 1900), .45); },
+  /* a wheel that needs oil */
+  squeak(sr) { const x = new Float32Array(Math.floor(sr * 2.3)); [0, .34, .74, 1.2, 1.76].forEach((at, i) => { add(x, voice(sr, .2, (t) => 980 + 420 * Math.sin(t * 17) - i * 40, (t) => bump(t, .18, .4), [1, .5, .35, .15]), sr, at, 1 - i * .17); add(x, hiss(sr, .05, 601 + i, 1300, 1.4, (t) => (1 - t / .05) ** 2), sr, at + .17, .5 - i * .08); }); return level(soft(sr, x, 3000), .4); },
+  /* a pencil writes one figure */
+  scratch(sr) { return level(hiss(sr, .24, 611, (t) => 2700 + 800 * Math.sin(t * 30), 1.1, (t) => bump(t, .23, .2) * (.6 + .4 * Math.sin(t * 40))), .45); },
+  /* ten keys of a telephone, pressed fast */
+  keys(sr) { const x = new Float32Array(Math.floor(sr * 1.25)); [[697, 1336], [697, 1209], [852, 1209], [697, 1209], [697, 1477], [852, 1477], [697, 1336], [941, 1336], [941, 1336]].forEach(([a, b], i) => { [a, b].forEach((hz) => add(x, voice(sr, .1, () => hz, (t) => Math.min(1, t / .008, (.1 - t) / .015)), sr, i * .13, .5)); }); return level(soft(sr, x, 2400), .4); },
+  /* what you hear while it rings at the other end, twice */
+  dialtone(sr) { const x = new Float32Array(Math.floor(sr * 3.1)); [0, 2].forEach((at) => add(x, voice(sr, 1, () => 425, (t) => Math.min(1, t / .02, (1 - t) / .04), [1, .15]), sr, at)); return level(soft(sr, x, 1500), .35); },
+  /* an old telephone with a bell in it */
+  oldphone(sr) { const x = new Float32Array(Math.floor(sr * 2.2)); [0, .95].forEach((at) => { for (let i = 0; i < 15; i++) add(x, voice(sr, .3, () => (i % 2 ? 1320 : 1570), (t) => Math.exp(-t * 16), [1, .3, .2]), sr, at + i * .045, .5); }); return level(soft(sr, x, 3200), .45); },
+  /* a duck has something to say */
+  quack(sr) { const x = new Float32Array(Math.floor(sr * .5)); [0, .2].forEach((at, i) => add(x, voice(sr, .17, (t) => 330 - 420 * t, (t) => bump(t, .16, .12), [.6, 1, .9, .8, .6, .5, .35, .2]), sr, at, 1 - i * .3)); return level(soft(sr, x, 2600), .45); },
+  /* wild geese, high up */
+  geese(sr) { const x = new Float32Array(Math.floor(sr * 2.8)), r = random(621); for (let i = 0; i < 9; i++) { const f0 = 420 + r() * 160; add(x, voice(sr, .22, (t) => f0 * (t < .07 ? .8 : 1.15 - t * .6), (t) => bump(t, .21, .2), [1, .9, .6, .4, .2]), sr, i * .27 + r() * .1, .4 + r() * .6); } return level(soft(sr, x, 1700), .4); },
+  /* a balloon goes off */
+  pop(sr) { return level(add(hiss(sr, .14, 631, 900, .7, (t) => 2 * Math.exp(-t * 38)), voice(sr, .1, (t) => 260 - 900 * t, (t) => Math.exp(-t * 42)), sr, 0, .6), .6); },
+  /* small wheels on a track, faster and faster */
+  rolling(sr) { const x = soft(sr, hiss(sr, 3.2, 641, (t) => 180 + 110 * t, .8, (t) => .25 + .2 * t), 900); for (let t = .05, k = 0; t < 3.1; t += .3 - t * .066, k++) add(x, hiss(sr, .05, 642 + k, 380, 1.5, (u) => 1.4 * (1 - u / .05) ** 2), sr, t); for (let i = 0; i < sr * .15; i++) x[x.length - 1 - i] *= i / (sr * .15); return level(x, .5); },
+  /* a boat goes through a wooden wall */
+  smash(sr) { const x = hiss(sr, 1.2, 661, 260, .8, (t) => 2 * bump(t, .5, .02)); [0, .06, .15, .3, .48, .7].forEach((at, i) => { add(x, hiss(sr, .07, 662 + i, 500 + i * 160, 1.5, (t) => (1 - t / .07) ** 2), sr, at, 1.8 - i * .22); add(x, voice(sr, .16, () => 170 - i * 9, (t) => Math.exp(-t * 30), [1, .5, .3]), sr, at, .8 - i * .1); }); return level(soft(sr, x, 2200), .65); },
+  hammer(sr) { return level(add(voice(sr, .2, () => 240, (t) => Math.exp(-t * 32), [1, .6, .4, .2]), hiss(sr, .04, 671, 1300, 1.6, (t) => (1 - t / .04) ** 2), sr), .5); },
+  /* many people breathe in, and then blow */
+  breath(sr) { return level(soft(sr, hiss(sr, 1.2, 681, (t) => 700 + 900 * t, .7, (t) => bump(t, 1.15, .8)), 2600), .4); },
+  puff(sr) { return level(soft(sr, hiss(sr, 2.6, 691, (t) => 900 - 180 * t, .7, (t) => bump(t, 2.5, .1) ** .7), 2000), .5); },
   purr(sr) { return level(soft(sr, hiss(sr, 1.5, 161, 420, .9, (t) => (t < .7 ? bump(t, .7, .5) : .7 * bump(t - .8, .7, .5))), 900), .35); }
 };
 

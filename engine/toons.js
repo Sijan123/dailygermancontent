@@ -484,3 +484,71 @@ export function cowPuppet(svg) {
     k.jaw.style.display = o > .05 ? "" : "none"; set("jaw", "d", "M-18,36Q10," + f(40 + o * 52) + " 38,36Z"); set("lip", "d", "M-12," + f(31 - sm * .4) + "Q10," + f(32 + sm) + " 34," + f(31 - sm * .4));
   };
 }
+
+/* ---- a boat with a face ---- */
+
+const BALLOONS = ["#e0533f", "#f2b632", "#4f9fc4", "#e77fa6", "#6fb262", "#9a74c9"];
+/** Balloons on strings that end in 0,0. Each is a child, so that they can go off one after the other. */
+export function balloons(count, seed = 1, string = 150) {
+  let out = "", s = seed * 7919; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  for (let i = 0; i < count; i++) {
+    const row = Math.floor(i / 4), x = ((i % 4) - 1.5) * 42 + (row % 2 ? 20 : -4) + r() * 10, y = -string - row * 46 - r() * 14, c = BALLOONS[Math.floor(r() * 6 + i) % 6];
+    out += '<g><path d="M' + f(x) + "," + f(y + 36) + "Q" + f(x * .3) + "," + f(y * .5) + ' 0,0" fill="none" stroke="#5b5348" stroke-width="1.600"/><ellipse cx="' + f(x) + '" cy="' + f(y) + '" rx="27" ry="33" fill="' + c + '" stroke="#0003" stroke-width="2"/><path d="M' + f(x - 5) + "," + f(y + 40) + "L" + f(x) + "," + f(y + 32) + "L" + f(x + 5) + "," + f(y + 40) + 'Z" fill="' + c + '"/><path d="M' + f(x - 14) + "," + f(y - 8) + "q2,-12 11,-15" + '" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>';
+  }
+  return out;
+}
+
+/** An old rowing boat, its water line at 0,0, about 340 long; faces right and is never mirrored. Passengers go into its [data-t="seat"]. */
+export function boat(name = "BERTA") {
+  const wing = (k, far) => '<g data-t="' + k + '"><path d="M0,0C-30,-60 -86,-118 -190,-148C-176,-122 -184,-106 -196,-92C-172,-88 -168,-70 -176,-54C-150,-56 -140,-40 -142,-26C-116,-32 -100,-18 -98,-4C-70,-14 -40,-6 0,0Z" fill="' + (far ? "#d8d3c2" : "#fffaf0") + '" stroke="#8d8570" stroke-width="3" stroke-linejoin="round"/><path d="M0,0C-40,-64 -96,-116 -190,-148M-20,-24L-176,-54M-10,-10L-98,-4M-40,-50L-196,-92" fill="none" stroke="#a9713f" stroke-width="6" stroke-linecap="round"/><rect x="-128" y="-92" width="24" height="24" fill="#e77f6c" opacity=".8" transform="rotate(20 -116 -80)"/><path d="M-76,-44h22v20h-22z" fill="#7fb0c9" opacity=".8"/></g>';
+  const eye = (k, x) => '<g transform="translate(' + x + ',-30)"><g data-t="eye' + k + '"><ellipse rx="14" ry="16" fill="#fff" stroke="#24505c" stroke-width="2.500"/><g data-t="pupil' + k + '"><circle r="7.500" fill="#2c1b14"/><circle cx="2.400" cy="-3" r="2.700" fill="#fff"/></g></g><path data-t="lid' + k + '" d="M-13,0Q0,11 13,0" fill="none" stroke="#173a44" stroke-width="4.500" stroke-linecap="round"/><path data-t="brow' + k + '" fill="none" stroke="#173a44" stroke-width="5" stroke-linecap="round"/></g>';
+  const wheel = (x) => '<g transform="translate(' + x + ',52)"><g data-w="1"><circle r="19" fill="#8a5f3a" stroke="#4a2f1a" stroke-width="4"/><path d="M-15,0H15M0,-15V15" stroke="#4a2f1a" stroke-width="4"/></g><circle r="4" fill="#4a2f1a"/></g>';
+  return '<g data-toon="boat"><g data-t="tied"></g>' + wing("wingF", true) + '<path d="M-162,-66Q10,-62 184,-92Q20,-20 -158,-50Z" fill="#6b4526" stroke="#3f2614" stroke-width="3"/><g data-t="pole"><path d="M-140,-54V-176" stroke="#5f3f26" stroke-width="8" stroke-linecap="round"/><path d="M-140,-172H-112" stroke="#5f3f26" stroke-width="6" stroke-linecap="round"/><g transform="translate(-112,-168)"><g data-t="shine"><circle cy="26" r="120" fill="url(#toonBoatGlow)"/></g><path d="M-11,8Q0,-10 11,8" fill="none" stroke="#2c3040" stroke-width="4"/><path data-t="pane" d="M-14,9H14L17,42H-17Z" stroke="#2c3040" stroke-width="4" stroke-linejoin="round"/><path d="M-19,40H19V48H-19Z" fill="#2c3040"/></g></g><defs><radialGradient id="toonBoatGlow"><stop offset="0" stop-color="#fff0b8" stop-opacity=".9"/><stop offset=".35" stop-color="#ffd67a" stop-opacity=".4"/><stop offset="1" stop-color="#ffc65a" stop-opacity="0"/></radialGradient></defs>' +
+    '<g data-t="seat"></g><g data-t="wheels"><path d="M-112,40H92V50H-112Z" fill="#a9713f" stroke="#4a2f1a" stroke-width="3"/>' + wheel(-88) + wheel(-10) + wheel(68) + '</g>' +
+    '<path d="M-162,-62Q10,-24 186,-94C184,-28 128,32 76,38H-102C-144,32 -160,-16 -162,-62Z" fill="#3f93a3" stroke="#1f4f5b" stroke-width="4" stroke-linejoin="round"/><path d="M-154,-22Q-6,12 166,-34C150,4 112,34 76,38H-102C-132,34 -148,8 -154,-22Z" fill="#2f7685"/><path d="M-161,-44Q4,-6 182,-64L178,-50Q4,8 -158,-30Z" fill="#fff3d8"/><path d="M-140,14Q-20,32 122,10M-120,30Q-20,38 92,28" fill="none" stroke="#1f4f5b" stroke-width="3" opacity=".45"/>' +
+    '<path d="M-166,-64Q10,-24 190,-96" fill="none" stroke="#5f3a1c" stroke-width="13" stroke-linecap="round"/><path d="M-162,-66Q10,-28 186,-97" fill="none" stroke="#c98d52" stroke-width="6" stroke-linecap="round"/><text x="-108" y="6" font-size="25" font-weight="700" fill="#fff3d8" font-family="IBM Plex Sans,sans-serif" transform="rotate(6 -108 6)">' + name + '</text>' +
+    '<g data-t="hole"><path d="M-46,10L-34,-6L-18,-2L-4,-12L10,0L24,-2L22,14L32,24L12,28L0,36L-16,28L-34,30L-36,18Z" fill="#1d1410" stroke="#123842" stroke-width="3" stroke-linejoin="round"/><path d="M-46,10L-58,4M24,-2L36,-12M-34,30L-44,34" stroke="#123842" stroke-width="3" stroke-linecap="round"/></g><g data-t="patch" transform="rotate(-5)"><rect x="-58" y="-8" width="96" height="36" rx="3" fill="#d9a264" stroke="#6b4526" stroke-width="3"/><path d="M-50,4H28M-46,16H20" stroke="#a9713f" stroke-width="2.500"/><g fill="#4b4a50"><circle cx="-49" cy="0" r="3.500"/><circle cx="29" cy="0" r="3.500"/><circle cx="-49" cy="20" r="3.500"/><circle cx="29" cy="20" r="3.500"/></g></g>' +
+    '<g data-t="face"><ellipse cx="76" cy="0" rx="13" ry="8" fill="#ef8f7c" opacity=".6"/><ellipse cx="146" cy="-14" rx="9" ry="8" fill="#ef8f7c" opacity=".6"/>' + eye("N", 92) + eye("F", 130) + '<path data-t="mouth" fill="#6b1f22" stroke="#173a44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>' + wing("wingN", false) + '</g>';
+}
+
+/**
+ * pose(p): x y size rot (degrees); eyes lookX lookY brow worry smile mouth [open wide round]; wings 0 or 1 and flap (degrees, plus is up),
+ * wheels 0 or 1 and roll (degrees), hole, patch, pole 0 or 1, light 0..1.
+ */
+export function boatPuppet(svg) {
+  const root = svg.querySelector('[data-toon="boat"]'), k = parts(root), set = (key, a, v) => k[key].setAttribute(a, v), show = (key, on) => { k[key].style.display = on ? "" : "none"; }, wheels = [...root.querySelectorAll("[data-w]")];
+  return function pose(p) {
+    root.setAttribute("transform", "translate(" + f(p.x) + "," + f(p.y) + ") rotate(" + f(p.rot || 0) + ") scale(" + p.size.toFixed(3) + ")"); set("seat", "transform", "scale(" + (1 / p.size).toFixed(3) + ")");
+    show("wingN", p.wings); show("wingF", p.wings); set("wingN", "transform", "translate(20,-40) rotate(" + f(24 - (p.flap || 0)) + ")"); set("wingF", "transform", "translate(50,-62) rotate(" + f(44 - (p.flap || 0) * .8) + ") scale(.9)");
+    show("wheels", p.wheels); wheels.forEach((w) => w.setAttribute("transform", "rotate(" + f(p.roll || 0) + ")")); show("hole", p.hole); show("patch", p.patch); show("pole", p.pole); show("shine", p.light > .02); set("shine", "opacity", f(p.light || 0)); set("pane", "fill", p.light > .3 ? "#fff0b8" : "#55627a");
+    const shut = p.eyes < .22, w = p.worry || 0; set("face", "transform", "translate(" + f((p.lookX || 0) * 2) + "," + f((p.lookY || 0) * 2) + ")");
+    [["N", -1], ["F", 1]].forEach(([s, side]) => { show("eye" + s, !shut); show("lid" + s, shut); set("eye" + s, "transform", "scale(1," + f(Math.max(.25, p.eyes)) + ")"); set("pupil" + s, "transform", "translate(" + f((p.lookX || 0) * 5) + "," + f((p.lookY || 0) * 6.500) + ")"); const y = -23 - (p.brow || 0) * 5; set("brow" + s, "d", "M-11," + f(y + 2 - side * w * 6) + "Q0," + f(y - 4) + " 11," + f(y + 2 + side * w * 6)); });
+    const [o, wide, rnd] = p.mouth || [0, 0, 0], sm = (p.smile || 0) * 9, mw = 19 + (wide || 0) * 4 - (rnd || 0) * 7, h = o * 22;
+    set("mouth", "d", "M" + f(114 - mw) + "," + f(6 - sm * .5) + "Q114," + f(5 + sm * .8 - h * .2) + " " + f(114 + mw) + "," + f(2 - sm * .5) + "Q114," + f(6 + sm + h * 1.7) + " " + f(114 - mw) + "," + f(6 - sm * .5) + "Z");
+  };
+}
+
+/* ---- a duck ---- */
+
+/** White, about 130 tall, with a stopwatch round its neck; stands or swims on 0,0 and faces right. */
+export function duck() {
+  return '<g data-toon="duck"><g data-t="all"><g data-t="feet"><path d="M-6,-12V-2M16,-12V-2" stroke="#e8862c" stroke-width="7"/><path d="M-10,0L14,0L2,-9ZM12,0L36,0L24,-9Z" fill="#f09a3a" stroke="#a85a14" stroke-width="2" stroke-linejoin="round"/></g>' +
+    '<path d="M-60,-36C-76,-50 -92,-58 -84,-72C-64,-68 -40,-58 -14,-70C2,-76 6,-90 12,-112H50C52,-88 62,-62 56,-36C50,-10 20,-6 -10,-7C-40,-8 -56,-18 -60,-36Z" fill="#fff" stroke="#7d8a9c" stroke-width="3" stroke-linejoin="round"/><path d="M-50,-26C-30,-6 30,-6 52,-32" fill="none" stroke="#c9d3de" stroke-width="7" stroke-linecap="round" opacity=".8"/>' +
+    '<g data-t="wing"><path d="M14,-54C-6,-66 -40,-60 -68,-46C-58,-42 -58,-36 -62,-32C-50,-32 -46,-26 -48,-20C-20,-16 12,-24 14,-54Z" fill="#f1f5f9" stroke="#7d8a9c" stroke-width="3" stroke-linejoin="round"/><path d="M-44,-44Q-22,-50 -4,-46M-40,-32Q-20,-36 -2,-34" fill="none" stroke="#b7c3d1" stroke-width="3" stroke-linecap="round"/></g>' +
+    '<path d="M14,-82Q32,-66 54,-80" fill="none" stroke="#d9485a" stroke-width="6" stroke-linecap="round"/><g data-t="watch" transform="translate(38,-50)"><path d="M-3,-22H3V-16H-3Z" fill="#94641c"/><circle r="18" fill="#ffd45e" stroke="#94641c" stroke-width="3"/><circle r="13.500" fill="#fff"/><text data-t="count" y="6" font-size="17" font-weight="700" text-anchor="middle" fill="#1f2a3c" font-family="IBM Plex Sans,sans-serif"></text></g>' +
+    '<g data-t="head"><path d="M-14,-24q-16,-10 -12,-22q8,2 12,10q0,-12 8,-16q6,8 2,20" fill="#fff" stroke="#7d8a9c" stroke-width="3" stroke-linejoin="round"/><path data-t="jaw" fill="#c9661a" stroke="#a85a14" stroke-width="2"/><circle r="27" fill="#fff" stroke="#7d8a9c" stroke-width="3"/><path d="M-18,16Q0,28 20,14V24H-18Z" fill="#fff"/><path d="M20,-6C34,-10 54,-4 60,4C52,10 34,10 20,10Q16,2 20,-6Z" fill="#f5a23c" stroke="#a85a14" stroke-width="2.500" stroke-linejoin="round"/><path d="M44,0l6,1" stroke="#a85a14" stroke-width="2.500" stroke-linecap="round"/><ellipse cx="2" cy="10" rx="7" ry="5" fill="#f2a0a8" opacity=".55"/>' +
+      '<g data-t="eye"><circle cx="9" cy="-6" r="8.500" fill="#fff" stroke="#7d8a9c" stroke-width="2"/><circle data-t="pupil" cx="11" cy="-5" r="4.500" fill="#1f2434"/></g><path data-t="lid" fill="#e4eaf1" stroke="#1f2434" stroke-width="2.600" stroke-linejoin="round"/><path data-t="brow" d="M0,-20Q9,-25 17,-20" fill="none" stroke="#7d8a9c" stroke-width="4" stroke-linecap="round"/></g></g></g>';
+}
+
+/** pose(p): x y dir size; hop, rot; tilt, eyes 0..1 (.5 is not impressed), lookX lookY, brow, mouth, wing (degrees, plus is up), feet 0 or 1, count: what the watch shows. */
+export function duckPuppet(svg) {
+  const root = svg.querySelector('[data-toon="duck"]'), k = parts(root), set = (key, a, v) => k[key].setAttribute(a, v);
+  return function pose(p) {
+    root.setAttribute("transform", "translate(" + f(p.x) + "," + f(p.y) + ") scale(" + (p.size * p.dir).toFixed(3) + "," + p.size.toFixed(3) + ")"); set("all", "transform", "translate(0," + f(-(p.hop || 0)) + ") rotate(" + f(p.rot || 0) + ",0,-40)");
+    k.feet.style.display = p.feet ? "" : "none"; set("wing", "transform", "rotate(" + f(p.wing || 0) + ",12,-50)"); set("head", "transform", "translate(31,-116) rotate(" + f(p.tilt || 0) + ",0,16)");
+    k.count.textContent = p.count == null ? "" : p.count; set("count", "transform", "scale(" + p.dir + ",1)");
+    const o = (p.mouth || [0])[0]; set("jaw", "d", "M18,6L" + f(52 - o * 8) + "," + f(8 + o * 24) + "L20," + f(14 + o * 8) + "Z");
+    const c = -14.500 + 17 * (1 - Math.min(1, p.eyes)); set("lid", "d", p.eyes < .15 ? "M0,-6A9,9 0 1 1 18,-6A9,9 0 1 1 0,-6ZM1,-4Q9,3 17,-4" : p.eyes > .97 ? "M0,-9Q9,-18 18,-9" : "M0," + f(c + 2) + "Q-1,-15 9,-15Q19,-15 18," + f(c + 2) + "Z");
+    set("pupil", "transform", "translate(" + f((p.lookX || 0) * 2.500) + "," + f((p.lookY || 0) * 3) + ")"); set("brow", "transform", "translate(0," + f(-(p.brow || 0) * 4) + ")");
+  };
+}

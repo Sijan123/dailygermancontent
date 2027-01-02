@@ -1,0 +1,153 @@
+{
+  "title": "Berta will fliegen",
+  "titleEn": "Berta wants to fly",
+  "level": "A2.2",
+  "parts": [
+    {
+      "from": 1,
+      "de": "Ein Boot hat einen Traum",
+      "en": "A boat has a dream"
+    },
+    {
+      "from": 8,
+      "de": "Fast!",
+      "en": "Almost!"
+    },
+    {
+      "from": 20,
+      "de": "Nur ein Boot",
+      "en": "Only a boat"
+    },
+    {
+      "from": 25,
+      "de": "Oben und unten",
+      "en": "Above and below"
+    }
+  ],
+  "voices": {
+    "Berta": "Katja",
+    "Ole": "Conrad",
+    "Ente": "Tanja",
+    "Lotte": "Amala"
+  },
+  "delivery": {
+    "4": {
+      "rate": "-10%",
+      "pitch": "+6Hz"
+    },
+    "5": {
+      "rate": "-4%",
+      "pitch": "+10Hz"
+    },
+    "6": {
+      "rate": "-9%"
+    },
+    "7": {
+      "rate": "-9%",
+      "pitch": "-10Hz"
+    },
+    "10": {
+      "rate": "-16%",
+      "pitch": "+6Hz"
+    },
+    "11": {
+      "rate": "-4%",
+      "pitch": "+12Hz"
+    },
+    "14": {
+      "rate": "-16%",
+      "pitch": "+6Hz"
+    },
+    "15": {
+      "rate": "-4%",
+      "pitch": "+16Hz"
+    },
+    "18": {
+      "rate": "-16%",
+      "pitch": "+2Hz"
+    },
+    "19": {
+      "rate": "-10%",
+      "pitch": "-4Hz"
+    },
+    "21": {
+      "rate": "-14%",
+      "pitch": "-8Hz"
+    },
+    "22": {
+      "rate": "-9%",
+      "pitch": "-10Hz"
+    },
+    "23": {
+      "rate": "-10%"
+    },
+    "24": {
+      "rate": "-14%",
+      "pitch": "-3Hz"
+    },
+    "25": {
+      "rate": "-12%",
+      "pitch": "-3Hz"
+    },
+    "26": {
+      "rate": "-10%",
+      "pitch": "+4Hz"
+    },
+    "27": {
+      "rate": "-14%"
+    },
+    "28": {
+      "rate": "-12%",
+      "pitch": "-8Hz"
+    },
+    "29": {
+      "rate": "-12%",
+      "pitch": "+12Hz"
+    },
+    "30": {
+      "rate": "-10%"
+    },
+    "31": {
+      "rate": "-4%",
+      "pitch": "+24Hz"
+    },
+    "32": {
+      "rate": "-9%",
+      "pitch": "+10Hz"
+    }
+  },
+  "lines": [
+    {"s": "Erzähler", "de": "Berta ist ein altes Boot. Seit vierzig Jahren fährt sie mit Ole über den See.", "en": "Berta is an old boat. For forty years she has been crossing the lake with Ole."},
+    {"s": "Erzähler", "de": "Sie kennt jeden Fisch und jeden Stein. Aber am liebsten schaut sie nach oben.", "en": "She knows every fish and every stone. But most of all she likes looking up."},
+    {"s": "Erzähler", "de": "Denn da oben fliegen die Wildgänse, frei und leicht.", "en": "Because up there the wild geese are flying, free and light."},
+    {"s": "Berta", "de": "Ole? Ich möchte auch einmal fliegen.", "en": "Ole? I'd like to fly, too, just once."},
+    {"s": "Ente", "de": "Ein Boot kann nicht fliegen!", "en": "A boat can't fly!"},
+    {"s": "Erzähler", "de": "Ole denkt lange nach. Dann holt er sein Werkzeug.", "en": "Ole thinks for a long time. Then he fetches his tools."},
+    {"s": "Ole", "de": "Na gut, Berta. Wir probieren es!", "en": "All right, Berta. Let's give it a try!"},
+    {"s": "Erzähler", "de": "Am Montag baut Ole zwei große Flügel aus alten Betttüchern.", "en": "On Monday Ole builds two big wings out of old bed sheets."},
+    {"s": "Erzähler", "de": "Berta rollt den Hügel hinunter, schneller und immer schneller. Und dann springt sie!", "en": "Berta rolls down the hill, faster and faster. And then she jumps!"},
+    {"s": "Ente", "de": "Eine Sekunde.", "en": "One second."},
+    {"s": "Berta", "de": "Fast!", "en": "Almost!"},
+    {"s": "Erzähler", "de": "Am Dienstag bringt Lotte Luftballons mit. Es sind so viele, dass man sie kaum noch sieht.", "en": "On Tuesday Lotte brings balloons. There are so many that you can hardly see her."},
+    {"s": "Erzähler", "de": "Und wirklich: Berta steigt! Aber die Ente möchte sich einen Ballon genauer ansehen.", "en": "And it works: Berta is going up! But the duck would like to take a closer look at one of the balloons."},
+    {"s": "Ente", "de": "Oh! Zehn Sekunden.", "en": "Oh! Ten seconds."},
+    {"s": "Berta", "de": "Fast!", "en": "Almost!"},
+    {"s": "Erzähler", "de": "Am Mittwoch kommt das ganze Dorf. Alle holen tief Luft, und dann pusten sie.", "en": "On Wednesday the whole village comes. They all take a deep breath, and then they blow."},
+    {"s": "Erzähler", "de": "Berta fliegt über den Steg, über den Zaun und über die Wiese. Aber nicht über das Bootshaus.", "en": "Berta flies over the jetty, over the fence and over the meadow. But not over the boathouse."},
+    {"s": "Ente", "de": "Zwanzig Sekunden.", "en": "Twenty seconds."},
+    {"s": "Erzähler", "de": "Aber diesmal sagt Berta nichts. Denn in ihrem Bauch ist ein großes Loch.", "en": "But this time Berta says nothing. Because there is a big hole in her belly."},
+    {"s": "Erzähler", "de": "Ole holt ein Brett, einen Hammer und viele Nägel, und er repariert das Loch.", "en": "Ole fetches a board, a hammer and lots of nails, and he mends the hole."},
+    {"s": "Berta", "de": "Die Ente hat recht, Ole. Ich bin nur ein Boot.", "en": "The duck is right, Ole. I'm only a boat."},
+    {"s": "Ole", "de": "Nur ein Boot? Du bist das beste Boot, das ich kenne!", "en": "Only a boat? You're the best boat I know!"},
+    {"s": "Erzähler", "de": "Spät am Abend bringt er sie ins Wasser. Er möchte nur sehen, ob das Brett hält.", "en": "Late in the evening he takes her down to the water. He only wants to see whether the board will hold."},
+    {"s": "Erzähler", "de": "Kein Wind, keine Wellen. So still war der See noch nie.", "en": "No wind, no waves. The lake has never been so still."},
+    {"s": "Erzähler", "de": "Mitten auf dem See macht Ole die Laterne aus.", "en": "In the middle of the lake Ole puts out the lantern."},
+    {"s": "Berta", "de": "Ole? Wo ist denn das Wasser?", "en": "Ole? Where has the water gone?"},
+    {"s": "Erzähler", "de": "Über ihnen sind tausend Sterne. Und unter ihnen sind auch tausend Sterne.", "en": "Above them there are a thousand stars. And below them there are a thousand stars, too."},
+    {"s": "Ole", "de": "Ich sehe kein Wasser mehr. Ich sehe nur noch Himmel!", "en": "I can't see any water any more. All I can see is sky!"},
+    {"s": "Berta", "de": "Dann fliegen wir ja!", "en": "Then we're flying!"},
+    {"s": "Erzähler", "de": "Die Ente möchte die Sekunden zählen. Aber es ist so schön, dass sie es vergisst.", "en": "The duck wants to count the seconds. But it is so beautiful that she forgets."},
+    {"s": "Lotte", "de": "Guten Morgen, Berta! Bist du wieder fast geflogen?", "en": "Good morning, Berta! Did you almost fly again?"},
+    {"s": "Berta", "de": "Nicht fast, Lotte. Diesmal richtig!", "en": "Not almost, Lotte. This time for real!"}
+  ]
+}
